@@ -2225,27 +2225,7 @@
                             <input type="text" class="form-control" id="livro-paginas" data-tipo="inteiro" data-vazio="Obrigatório." data-minimo="1" data-maximo="100000" maxlength="6" inputmode="numeric" autocomplete="off">
                             <div class="invalid-feedback"></div>
                         </div>
-                        <div class="col-12 col-md-6">
-                            <label for="livro-colecao" class="form-label">Coleção</label>
-                            <input type="text" class="form-control" id="livro-colecao" maxlength="100" autocomplete="off">
-                            <div class="invalid-feedback"></div>
-                        </div>
-                        <div class="col-12 col-md-6">
-                            <label for="livro-tradutor" class="form-label">Tradutor</label>
-                            <input type="text" class="form-control" id="livro-tradutor" maxlength="200" autocomplete="off">
-                            <div class="invalid-feedback"></div>
-                        </div>
-                        <div class="col-6 col-md-4">
-                            <label for="livro-pais" class="form-label">País do autor</label>
-                            <select class="form-select" id="livro-pais" data-tipo="obrigatorio"></select>
-                            <div class="invalid-feedback"></div>
-                        </div>
-                        <div class="col-6 col-md-4">
-                            <label for="livro-genero" class="form-label">Gênero do autor</label>
-                            <select class="form-select" id="livro-genero" data-tipo="obrigatorio"></select>
-                            <div class="invalid-feedback"></div>
-                        </div>
-                        <div class="col-6 col-md-4">
+                        <div class="col-6 col-md-6">
                             <label for="livro-formato" class="form-label">Formato</label>
                             <select class="form-select" id="livro-formato" data-tipo="obrigatorio"></select>
                             <div class="invalid-feedback"></div>
@@ -11153,7 +11133,7 @@
 
         function textoBuscaLivro(livro) {
             return normalizarBuscaLivro([livro.titulo, livro.subtitulo, ...(livro.autores || []), livro.editora,
-                livro.colecao, livro.tradutor, livro.isbn].filter(Boolean).join(' '));
+                livro.isbn].filter(Boolean).join(' '));
         }
 
         function limparAbaLivros() {
@@ -11346,10 +11326,6 @@
                     ${dado('ISBN', livro.isbn)}
                     ${dado('Formato', livro.formato?.nome)}
                     ${dado('Estante', livro.estante)}
-                    ${dado('Coleção', livro.colecao)}
-                    ${dado('Tradutor', livro.tradutor)}
-                    ${dado('País do autor', livro.pais?.nome)}
-                    ${dado('Gênero do autor', livro.genero?.nome)}
                 </dl>
             `;
         }
@@ -11457,8 +11433,6 @@
             form.querySelectorAll('[data-tipo]').forEach(campo => marcarCampo(campo, null));
             document.getElementById('livro-autores-erro').textContent = '';
 
-            document.getElementById('livro-pais').innerHTML = opcoesSelectLivro(livrosOpcoes.paises, livro?.pais?.id);
-            document.getElementById('livro-genero').innerHTML = opcoesSelectLivro(livrosOpcoes.generos, livro?.genero?.id);
             document.getElementById('livro-formato').innerHTML = opcoesSelectLivro(livrosOpcoes.formatos, livro?.formato?.id);
             document.getElementById('livro-autores-lista').innerHTML = opcoesDatalistLivro(livrosOpcoes.autores);
             document.getElementById('livro-editoras-lista').innerHTML = opcoesDatalistLivro(livrosOpcoes.editoras);
@@ -11473,8 +11447,6 @@
                 'livro-editora': livro?.editora,
                 'livro-ano': livro?.anoPublicacao,
                 'livro-paginas': livro?.paginas,
-                'livro-colecao': livro?.colecao,
-                'livro-tradutor': livro?.tradutor,
                 'livro-estante': livro ? livro.estante : (estanteFiltro !== SEM_ESTANTE_LIVROS ? estanteFiltro : '')
             };
             Object.entries(valores).forEach(([id, valor]) => { document.getElementById(id).value = valor ?? ''; });
@@ -11525,10 +11497,6 @@
                 editora: valor('livro-editora'),
                 anoPublicacao: Number(valor('livro-ano')),
                 paginas: Number(valor('livro-paginas')),
-                colecao: valor('livro-colecao'),
-                tradutor: valor('livro-tradutor'),
-                paisId: Number(valor('livro-pais')),
-                generoId: Number(valor('livro-genero')),
                 formatoId: Number(valor('livro-formato')),
                 estante: valor('livro-estante')
             };
