@@ -414,6 +414,107 @@
             margin-top: 4px;
         }
 
+        /* ---------- Livros ---------- */
+        /* Cards em grade: um por linha no celular, dois no tablet, três no desktop. */
+        .livro-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            width: 100%;
+            height: 100%;
+            padding: 12px;
+            border: 1px solid #e6e8eb;
+            border-radius: 14px;
+            background: #fff;
+            text-align: left;
+            color: inherit;
+            transition: background-color .15s ease-in-out, border-color .15s ease-in-out;
+        }
+
+        @media (hover: hover) {
+            .livro-item:hover {
+                background-color: #eef6ff;
+                border-color: #b6d4fe;
+            }
+        }
+
+        .livro-capa {
+            flex: 0 0 auto;
+            width: 80px;
+            height: 120px;
+            border-radius: 4px;
+            object-fit: cover;
+            background: #eef0f2;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, .15);
+        }
+
+        div.livro-capa {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #adb5bd;
+            box-shadow: none;
+        }
+
+        div.livro-capa svg {
+            width: 32px;
+            height: 32px;
+        }
+
+        .livro-texto {
+            min-width: 0;
+            flex: 1 1 auto;
+        }
+
+        .livro-titulo {
+            font-weight: 600;
+            overflow-wrap: anywhere;
+        }
+
+        .livro-detalhe {
+            font-size: 0.85rem;
+            color: #6c757d;
+            overflow-wrap: anywhere;
+        }
+
+        .livro-capa-grande {
+            width: 120px;
+            height: 180px;
+        }
+
+        .livro-dados dt {
+            font-size: 0.78rem;
+            text-transform: uppercase;
+            letter-spacing: .03em;
+            color: #6c757d;
+            font-weight: 500;
+        }
+
+        .livro-dados dd {
+            margin-bottom: 0;
+            overflow-wrap: anywhere;
+        }
+
+        .chip-autor {
+            border-radius: 999px;
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        .chip-autor .btn-close {
+            width: .6em;
+            height: .6em;
+        }
+
+        @media (pointer: coarse) {
+            #livros-paginacao .page-link {
+                min-height: 44px;
+                display: inline-flex;
+                align-items: center;
+            }
+        }
+
         /* ---------- Gastos ---------- */
         .botao-olho {
             color: #6c757d;
@@ -812,6 +913,11 @@
           <li class="nav-item" role="presentation">
             <button class="nav-link" id="ponto-tab" data-perfil="ROLE_PONTO" data-bs-toggle="tab" data-bs-target="#tab-ponto" type="button" role="tab">
                 <svg class="icone-aba" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8.515 1.019A7 7 0 0 0 8 1V0a8 8 0 0 1 .589.022zm2.004.45a7 7 0 0 0-.985-.299l.219-.976q.576.129 1.126.342zm1.37.71a7 7 0 0 0-.439-.27l.493-.87a8 8 0 0 1 .979.654l-.615.789a7 7 0 0 0-.418-.302zm1.834 1.79a7 7 0 0 0-.653-.796l.724-.69q.406.429.747.91zm.744 1.352a7 7 0 0 0-.214-.468l.893-.45a8 8 0 0 1 .45 1.088l-.95.313a7 7 0 0 0-.179-.483m.53 2.507a7 7 0 0 0-.1-1.025l.985-.17q.1.58.116 1.17zm-.131 1.538q.05-.254.081-.51l.993.123a8 8 0 0 1-.23 1.155l-.964-.267q.069-.247.12-.501m-.952 2.379q.276-.436.486-.908l.914.405q-.24.54-.555 1.038zm-.964 1.205q.183-.183.35-.378l.758.653a8 8 0 0 1-.401.432z"/><path d="M8 1a7 7 0 1 0 4.95 11.95l.707.707A8.001 8.001 0 1 1 8 0z"/><path d="M7.5 3a.5.5 0 0 1 .5.5v5.21l3.248 1.856a.5.5 0 0 1-.496.868l-3.5-2A.5.5 0 0 1 7 9V3.5a.5.5 0 0 1 .5-.5"/></svg>Ponto
+            </button>
+          </li>
+          <li class="nav-item" role="presentation">
+            <button class="nav-link" id="livros-tab" data-perfil="ROLE_LIVROS" data-bs-toggle="tab" data-bs-target="#tab-livros" type="button" role="tab">
+                <svg class="icone-aba" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M1 2.828c.885-.37 2.154-.769 3.388-.893 1.33-.134 2.458.063 3.112.752v9.746c-.935-.53-2.12-.603-3.213-.493-1.18.12-2.37.461-3.287.811zm7.5-.141c.654-.689 1.782-.886 3.112-.752 1.234.124 2.503.523 3.388.893v9.923c-.918-.35-2.107-.692-3.287-.81-1.094-.111-2.278-.039-3.213.492zM8 1.783C7.015.936 5.587.81 4.287.94c-1.514.153-3.042.672-3.994 1.105A.5.5 0 0 0 0 2.5v11a.5.5 0 0 0 .707.455c.882-.4 2.303-.881 3.68-1.02 1.409-.142 2.59.087 3.223.877a.5.5 0 0 0 .78 0c.633-.79 1.814-1.019 3.222-.877 1.378.139 2.8.62 3.681 1.02A.5.5 0 0 0 16 13.5v-11a.5.5 0 0 0-.293-.455c-.952-.433-2.48-.952-3.994-1.105C10.413.809 8.985.936 8 1.783"/></svg>Livros
             </button>
           </li>
           <li class="nav-item" role="presentation">
@@ -1523,6 +1629,43 @@
             </div>
 
 
+            <!-- ABA LIVROS -->
+            <div class="tab-pane fade" id="tab-livros" role="tabpanel" aria-labelledby="livros-tab">
+                <div id="livros-alerta" class="alert hidden" role="alert"></div>
+
+                <div class="card filtro-card">
+                    <div class="card-body">
+                        <div class="row g-3 align-items-end">
+                            <div class="col-12 col-md-6">
+                                <label for="livros-busca" class="form-label">Buscar</label>
+                                <input type="search" id="livros-busca" class="form-control" placeholder="Título, autor, editora ou ISBN" autocomplete="off">
+                            </div>
+                            <div class="col-7 col-md-3">
+                                <label for="livros-estante" class="form-label">Estante</label>
+                                <!-- Opções montadas por carregarLivrosDashboard() a partir das estantes do usuário -->
+                                <select id="livros-estante" class="form-select"></select>
+                            </div>
+                            <div class="col-5 col-md-3">
+                                <button id="btn-novo-livro" class="btn btn-primary w-100" type="button">Novo livro</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card table-card">
+                    <div class="card-body">
+                        <div class="d-flex justify-content-between align-items-baseline mb-2 gap-2">
+                            <h5 class="mb-0">Livros</h5>
+                            <span id="livros-contador" class="small-muted"></span>
+                        </div>
+                        <div id="livros-lista" class="row g-3"></div>
+                        <nav class="d-flex justify-content-center mt-3" aria-label="Páginas de livros">
+                            <ul class="pagination mb-0 flex-wrap justify-content-center" id="livros-paginacao"></ul>
+                        </nav>
+                    </div>
+                </div>
+            </div>
+
             <!-- ABA GASTOS -->
             <div class="tab-pane fade show active" id="tab-gastos" role="tabpanel" aria-labelledby="gastos-tab">
 
@@ -1997,6 +2140,138 @@
                     </div>
                 </div>
             </div>
+        </div>
+    </div>
+
+    <!-- MODAL LIVRO (NOVO / EDITAR) -->
+    <div class="modal fade" id="modal-livro" tabindex="-1" aria-labelledby="modal-livro-label" aria-hidden="true">
+        <div class="modal-dialog modal-lg modal-dialog-scrollable">
+            <form class="modal-content form-validado" id="form-livro" novalidate>
+                <div class="modal-header">
+                    <h5 class="modal-title" id="modal-livro-label">Novo livro</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Fechar"></button>
+                </div>
+                <div class="modal-body">
+                    <div id="livro-alerta" class="alert hidden" role="alert"></div>
+
+                    <!-- Livro novo começa aqui: o ISBN busca os dados e o formulário abre preenchido. -->
+                    <div id="livro-passo-isbn" class="hidden">
+                        <label for="livro-isbn-busca" class="form-label">ISBN</label>
+                        <div class="input-group">
+                            <input type="text" class="form-control" id="livro-isbn-busca" maxlength="20" inputmode="numeric" autocomplete="off" placeholder="978...">
+                            <button type="button" class="btn btn-primary" id="livro-isbn-buscar">Buscar</button>
+                        </div>
+                        <div class="item-dica">Os dados do livro são procurados pelo ISBN; o que faltar você completa.</div>
+                        <button type="button" class="btn btn-link px-0 mt-2" id="livro-sem-isbn">Cadastrar sem buscar</button>
+                    </div>
+
+                    <!-- Visualização: o que abre ao clicar num livro. "Editar" troca para o formulário. -->
+                    <div id="livro-visualizacao" class="hidden"></div>
+
+                    <div id="livro-edicao">
+                    <div class="d-flex gap-3 align-items-start mb-3">
+                        <div id="livro-capa"></div>
+                        <div class="flex-grow-1">
+                            <div class="form-label mb-1">Capa</div>
+                            <div id="livro-capa-acoes" class="d-flex flex-wrap gap-2">
+                                <button type="button" class="btn btn-sm btn-outline-primary" id="livro-capa-buscar">Buscar capa</button>
+                                <button type="button" class="btn btn-sm btn-outline-secondary" id="livro-capa-enviar">Enviar imagem</button>
+                                <button type="button" class="btn btn-sm btn-outline-danger" id="livro-capa-remover">Remover</button>
+                                <input type="file" id="livro-capa-arquivo" class="hidden" accept="image/jpeg,image/png">
+                            </div>
+                            <div id="livro-capa-dica" class="item-dica"></div>
+                        </div>
+                    </div>
+
+                    <div class="row g-3 mb-2">
+                        <div class="col-12 col-md-8">
+                            <label for="livro-titulo" class="form-label">Título</label>
+                            <input type="text" class="form-control" id="livro-titulo" data-tipo="texto" maxlength="200" autocomplete="off">
+                            <div class="invalid-feedback"></div>
+                        </div>
+                        <div class="col-12 col-md-4">
+                            <label for="livro-isbn" class="form-label">ISBN</label>
+                            <input type="text" class="form-control" id="livro-isbn" data-tipo="isbn" maxlength="20" inputmode="numeric" autocomplete="off">
+                            <div class="invalid-feedback"></div>
+                        </div>
+                        <div class="col-12">
+                            <label for="livro-subtitulo" class="form-label">Subtítulo</label>
+                            <input type="text" class="form-control" id="livro-subtitulo" maxlength="300" autocomplete="off">
+                            <div class="invalid-feedback"></div>
+                        </div>
+                        <div class="col-12">
+                            <label for="livro-autor-novo" class="form-label">Autores</label>
+                            <div id="livro-autores" class="d-flex flex-wrap gap-2 mb-2"></div>
+                            <div class="input-group">
+                                <input type="text" class="form-control" id="livro-autor-novo" list="livro-autores-lista" maxlength="200" autocomplete="off" placeholder="Nome do autor">
+                                <button type="button" class="btn btn-outline-primary" id="livro-autor-adicionar">Adicionar</button>
+                            </div>
+                            <datalist id="livro-autores-lista"></datalist>
+                            <div class="invalid-feedback d-block" id="livro-autores-erro"></div>
+                        </div>
+                        <div class="col-12 col-md-6">
+                            <label for="livro-editora" class="form-label">Editora</label>
+                            <input type="text" class="form-control" id="livro-editora" data-tipo="texto" list="livro-editoras-lista" maxlength="100" autocomplete="off">
+                            <div class="invalid-feedback"></div>
+                            <datalist id="livro-editoras-lista"></datalist>
+                        </div>
+                        <div class="col-6 col-md-3">
+                            <label for="livro-ano" class="form-label">Ano</label>
+                            <input type="text" class="form-control" id="livro-ano" data-tipo="inteiro" data-vazio="Obrigatório." data-minimo="1000" data-maximo="2100" maxlength="4" inputmode="numeric" autocomplete="off">
+                            <div class="invalid-feedback"></div>
+                        </div>
+                        <div class="col-6 col-md-3">
+                            <label for="livro-paginas" class="form-label">Páginas</label>
+                            <input type="text" class="form-control" id="livro-paginas" data-tipo="inteiro" data-vazio="Obrigatório." data-minimo="1" data-maximo="100000" maxlength="6" inputmode="numeric" autocomplete="off">
+                            <div class="invalid-feedback"></div>
+                        </div>
+                        <div class="col-12 col-md-6">
+                            <label for="livro-colecao" class="form-label">Coleção</label>
+                            <input type="text" class="form-control" id="livro-colecao" maxlength="100" autocomplete="off">
+                            <div class="invalid-feedback"></div>
+                        </div>
+                        <div class="col-12 col-md-6">
+                            <label for="livro-tradutor" class="form-label">Tradutor</label>
+                            <input type="text" class="form-control" id="livro-tradutor" maxlength="200" autocomplete="off">
+                            <div class="invalid-feedback"></div>
+                        </div>
+                        <div class="col-6 col-md-4">
+                            <label for="livro-pais" class="form-label">País do autor</label>
+                            <select class="form-select" id="livro-pais" data-tipo="obrigatorio"></select>
+                            <div class="invalid-feedback"></div>
+                        </div>
+                        <div class="col-6 col-md-4">
+                            <label for="livro-genero" class="form-label">Gênero do autor</label>
+                            <select class="form-select" id="livro-genero" data-tipo="obrigatorio"></select>
+                            <div class="invalid-feedback"></div>
+                        </div>
+                        <div class="col-6 col-md-4">
+                            <label for="livro-formato" class="form-label">Formato</label>
+                            <select class="form-select" id="livro-formato" data-tipo="obrigatorio"></select>
+                            <div class="invalid-feedback"></div>
+                        </div>
+                        <div class="col-6 col-md-6">
+                            <label for="livro-estante" class="form-label">Estante</label>
+                            <input type="text" class="form-control" id="livro-estante" list="livro-estantes-lista" maxlength="100" autocomplete="off">
+                            <div class="invalid-feedback"></div>
+                            <datalist id="livro-estantes-lista"></datalist>
+                        </div>
+                    </div>
+                    </div>
+                </div>
+                <div class="modal-footer" id="livro-rodape-isbn">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
+                </div>
+                <div class="modal-footer" id="livro-rodape-visualizacao">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Fechar</button>
+                    <button type="button" class="btn btn-primary" id="livro-editar">Editar</button>
+                </div>
+                <div class="modal-footer" id="livro-rodape-edicao">
+                    <button type="button" class="btn btn-outline-danger me-auto" id="livro-excluir">Excluir</button>
+                    <button type="button" class="btn btn-secondary" id="livro-cancelar">Cancelar</button>
+                    <button type="submit" class="btn btn-primary" id="livro-salvar">Salvar</button>
+                </div>
+            </form>
         </div>
     </div>
 
@@ -3055,6 +3330,16 @@
         let pontoEspelhos = [];
         let pontoMesAberto = null;
 
+        const LIVROS_URL = `${API_BASE}/livros-service`;
+        // Livros do usuário, as opções do formulário e o estado da lista (página) e
+        // do modal. Ficam aqui porque limparDashboard() roda na carga da página.
+        const LIVROS_POR_PAGINA = 30;
+        let livrosCarregados = [];
+        let livrosOpcoes = null;
+        let livrosPagina = 0;
+        let livroEmEdicao = null;
+        let autoresLivro = [];
+
         const USUARIOS_URL = `${API_BASE}/autenticacao-service/usuarios`;
         const PERFIS_URL = `${API_BASE}/autenticacao-service/perfis`;
         // Formulários da aba Gastos que usam as máscaras e a validação compartilhadas.
@@ -4085,6 +4370,9 @@
             // Ponto
             limparAbaPonto();
 
+            // Livros
+            limparAbaLivros();
+
             // Administração
             limparAbaAdministracao();
 
@@ -5071,6 +5359,7 @@
             'tab-supermercado': () => carregarSupermercadoDashboard(0),
             'tab-remedios': () => carregarRemediosDashboard(),
             'tab-ponto': () => carregarPontoDashboard(),
+            'tab-livros': () => carregarLivrosDashboard(),
             'tab-administracao': () => carregarAdministracao(0)
         };
 
@@ -5363,6 +5652,15 @@
                 case 'data':
                     if (!valor) return 'Informe a data.';
                     if (!parseDataBR(valor)) return 'Data inválida.';
+                    return null;
+
+                case 'data-opcional':
+                    if (valor && !parseDataBR(valor)) return 'Data inválida.';
+                    return null;
+
+                // ISBN é opcional; quando vem, só números (o ISBN-10 pode terminar em X).
+                case 'isbn':
+                    if (valor && !/^\d*[\dXx]$/.test(valor)) return 'Só números (e X no fim).';
                     return null;
 
                 case 'kwh':
@@ -7437,13 +7735,13 @@
         });
 
         // Máscaras e validação campo a campo valem para todos os formulários de cadastro.
-        ['form-novo-acompanhamento', 'form-remedio', 'form-sintoma', 'form-nova-folha', 'form-item-folha', 'form-admin-usuario', 'form-troca-senha', ...FORMULARIOS_GASTOS].forEach(idFormulario => {
+        ['form-livro', 'form-novo-acompanhamento', 'form-remedio', 'form-sintoma', 'form-nova-folha', 'form-item-folha', 'form-admin-usuario', 'form-troca-senha', ...FORMULARIOS_GASTOS].forEach(idFormulario => {
             const form = document.getElementById(idFormulario);
 
             form.addEventListener('input', function(event) {
                 const input = event.target;
 
-                if (input.dataset.tipo === 'data') {
+                if (input.dataset.tipo === 'data' || input.dataset.tipo === 'data-opcional') {
                     input.value = mascararDataBR(input.value);
                 } else if (input.dataset.tipo === 'moeda-sinal') {
                     input.value = (input.value.trim().startsWith('-') ? '-' : '') + mascararMoedaBR(input.value);
@@ -8468,7 +8766,7 @@
             }
             fecharCalendario();
 
-            const texto = campo.querySelector('input[data-tipo="data"]');
+            const texto = campo.querySelector('input[data-tipo="data"], input[data-tipo="data-opcional"]');
             const base = parseDataBR(texto.value.trim()) || new Date();
             calendarioAberto = { campo, texto, painel: campo.querySelector('.mini-calendario'), ano: base.getFullYear(), mes: base.getMonth() + 1 };
 
@@ -10805,6 +11103,616 @@
             } else {
                 acaoCadastroGastos(cadastroTipo, cadastroAcao, id);
             }
+        });
+
+        // ============================================
+        // LIVROS (biblioteca, livros-service)
+        // ============================================
+        // A lista inteira vem numa chamada só (pouco mais de mil livros): busca, filtro
+        // por estante e paginação são feitos aqui. Editora, autores e estante vão pelo
+        // nome — o serviço cria o que ainda não existe e apaga autor e editora que ficam
+        // sem livro. A capa é servida sem token em /capas/{id}, porque o <img> não manda
+        // o Authorization; o id muda quando a capa muda, então o navegador guarda a imagem.
+        const ICONE_LIVRO = '<svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M1 2.828c.885-.37 2.154-.769 3.388-.893 1.33-.134 2.458.063 3.112.752v9.746c-.935-.53-2.12-.603-3.213-.493-1.18.12-2.37.461-3.287.811zm7.5-.141c.654-.689 1.782-.886 3.112-.752 1.234.124 2.503.523 3.388.893v9.923c-.918-.35-2.107-.692-3.287-.81-1.094-.111-2.278-.039-3.213.492zM8 1.783C7.015.936 5.587.81 4.287.94c-1.514.153-3.042.672-3.994 1.105A.5.5 0 0 0 0 2.5v11a.5.5 0 0 0 .707.455c.882-.4 2.303-.881 3.68-1.02 1.409-.142 2.59.087 3.223.877a.5.5 0 0 0 .78 0c.633-.79 1.814-1.019 3.222-.877 1.378.139 2.8.62 3.681 1.02A.5.5 0 0 0 16 13.5v-11a.5.5 0 0 0-.293-.455c-.952-.433-2.48-.952-3.994-1.105C10.413.809 8.985.936 8 1.783"/></svg>';
+        // Valor do filtro de estante para os livros sem estante. Começa com espaço, que
+        // nenhum nome de estante tem (o serviço grava os nomes sem espaço nas pontas).
+        const SEM_ESTANTE_LIVROS = ' sem-estante';
+
+        function mostrarAlertaLivros(mensagem, tipo = 'success') {
+            const alerta = document.getElementById('livros-alerta');
+            alerta.className = `alert alert-${tipo}`;
+            alerta.textContent = mensagem;
+            show('livros-alerta');
+            sumirSeSucesso(alerta);
+        }
+
+        function mostrarAlertaLivro(mensagem, tipo = 'danger') {
+            const alerta = document.getElementById('livro-alerta');
+            alerta.className = `alert alert-${tipo}`;
+            alerta.textContent = mensagem;
+            show('livro-alerta');
+            sumirSeSucesso(alerta);
+            alerta.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        }
+
+        function esconderAlertaLivro() {
+            document.getElementById('livro-alerta').textContent = '';
+            hide('livro-alerta');
+        }
+
+        function htmlCapaLivro(livro, classe = '') {
+            return livro?.capa
+                ? `<img class="livro-capa ${classe}" src="${LIVROS_URL}/capas/${encodeURIComponent(livro.capa)}" alt="" loading="lazy">`
+                : `<div class="livro-capa ${classe}">${ICONE_LIVRO}</div>`;
+        }
+
+        // Sem acento e minúsculo, para "joao" achar "João".
+        function normalizarBuscaLivro(texto) {
+            return String(texto || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
+        }
+
+        function textoBuscaLivro(livro) {
+            return normalizarBuscaLivro([livro.titulo, livro.subtitulo, ...(livro.autores || []), livro.editora,
+                livro.colecao, livro.tradutor, livro.isbn].filter(Boolean).join(' '));
+        }
+
+        function limparAbaLivros() {
+            livrosCarregados = [];
+            livrosOpcoes = null;
+            livrosPagina = 0;
+            document.getElementById('livros-busca').value = '';
+            document.getElementById('livros-estante').innerHTML = '';
+            document.getElementById('livros-contador').textContent = '';
+            document.getElementById('livros-lista').innerHTML = '<div class="col-12 text-muted">Nenhum dado carregado.</div>';
+            document.getElementById('livros-paginacao').innerHTML = '';
+        }
+
+        async function carregarLivrosDashboard() {
+            const [livros, opcoes] = await Promise.all([
+                apiRequest({ url: `${LIVROS_URL}/livros` }),
+                apiRequest({ url: `${LIVROS_URL}/livros/opcoes` })
+            ]);
+            livrosCarregados = (livros || []).map(livro => ({ ...livro, busca: textoBuscaLivro(livro) }));
+            livrosOpcoes = opcoes;
+            preencherEstantesLivros();
+            renderizarLivros();
+        }
+
+        // Mantém a estante escolhida se ela ainda existir.
+        function preencherEstantesLivros() {
+            const select = document.getElementById('livros-estante');
+            const atual = select.value;
+            const nomes = (livrosOpcoes?.estantes || []).map(estante => estante.nome);
+            select.innerHTML = '<option value="">Todas</option>'
+                + nomes.map(nome => `<option value="${escapeHtml(nome)}">${escapeHtml(nome)}</option>`).join('')
+                + `<option value="${SEM_ESTANTE_LIVROS}">Sem estante</option>`;
+            select.value = nomes.includes(atual) || atual === SEM_ESTANTE_LIVROS ? atual : '';
+        }
+
+        function livrosFiltrados() {
+            const termos = normalizarBuscaLivro(document.getElementById('livros-busca').value).split(/\s+/).filter(Boolean);
+            const estante = document.getElementById('livros-estante').value;
+            return livrosCarregados.filter(livro =>
+                (!estante || (estante === SEM_ESTANTE_LIVROS ? !livro.estante : livro.estante === estante))
+                && termos.every(termo => livro.busca.includes(termo)));
+        }
+
+        function renderizarLivros() {
+            const lista = document.getElementById('livros-lista');
+            const filtrados = livrosFiltrados();
+            const totalPaginas = Math.max(1, Math.ceil(filtrados.length / LIVROS_POR_PAGINA));
+            livrosPagina = Math.min(livrosPagina, totalPaginas - 1);
+
+            const livros = total => `${total} ${total === 1 ? 'livro' : 'livros'}`;
+            document.getElementById('livros-contador').textContent = filtrados.length === livrosCarregados.length
+                ? livros(livrosCarregados.length)
+                : `${filtrados.length} de ${livros(livrosCarregados.length)}`;
+
+            const pagina = filtrados.slice(livrosPagina * LIVROS_POR_PAGINA, (livrosPagina + 1) * LIVROS_POR_PAGINA);
+            lista.innerHTML = pagina.length
+                ? pagina.map(livro => {
+                    const detalhes = [(livro.autores || []).join(', '), livro.editora, livro.anoPublicacao].filter(Boolean);
+                    const extras = [livro.formato?.nome, livro.estante].filter(Boolean);
+                    return `
+                        <div class="col-12 col-md-6 col-xl-4">
+                        <button type="button" class="livro-item" data-livro-id="${escapeHtml(String(livro.id))}">
+                            ${htmlCapaLivro(livro)}
+                            <span class="livro-texto">
+                                <span class="livro-titulo d-block">${escapeHtml(livro.titulo)}</span>
+                                ${livro.subtitulo ? `<span class="livro-detalhe d-block">${escapeHtml(livro.subtitulo)}</span>` : ''}
+                                <span class="livro-detalhe d-block">${escapeHtml(detalhes.join(' · '))}</span>
+                                <span class="livro-detalhe d-block">${escapeHtml(extras.join(' · '))}</span>
+                            </span>
+                        </button>
+                        </div>
+                    `;
+                }).join('')
+                : `<div class="col-12 text-muted">${livrosCarregados.length ? 'Nenhum livro encontrado.' : 'Nenhum livro cadastrado.'}</div>`;
+
+            renderizarPaginacaoLivros(totalPaginas);
+        }
+
+        function renderizarPaginacaoLivros(totalPaginas) {
+            const item = (rotulo, destino, desabilitado, ativo = false) => `
+                <li class="page-item${desabilitado ? ' disabled' : ''}${ativo ? ' active' : ''}">
+                    <button class="page-link" type="button" data-pagina-livros="${destino}"
+                            ${desabilitado || ativo ? 'disabled' : ''}${ativo ? ' aria-current="page"' : ''}>${escapeHtml(rotulo)}</button>
+                </li>`;
+
+            if (totalPaginas <= 1) {
+                document.getElementById('livros-paginacao').innerHTML = '';
+                return;
+            }
+
+            const itens = [item('‹', livrosPagina - 1, livrosPagina === 0)];
+            paginasVisiveis(livrosPagina, totalPaginas, 3).forEach(numero => {
+                itens.push(numero === null
+                    ? '<li class="page-item disabled"><span class="page-link">&hellip;</span></li>'
+                    : item(String(numero + 1), numero, false, numero === livrosPagina));
+            });
+            itens.push(item('›', livrosPagina + 1, livrosPagina + 1 >= totalPaginas));
+            document.getElementById('livros-paginacao').innerHTML = itens.join('');
+        }
+
+        // Troca o livro na lista (ou acrescenta um novo) sem buscar tudo de novo.
+        function atualizarLivroNaLista(livro) {
+            const atualizado = { ...livro, busca: textoBuscaLivro(livro) };
+            const indice = livrosCarregados.findIndex(l => l.id === livro.id);
+            if (indice >= 0) {
+                livrosCarregados[indice] = atualizado;
+            } else {
+                livrosCarregados.push(atualizado);
+                livrosCarregados.sort((a, b) => a.titulo.localeCompare(b.titulo, 'pt-BR'));
+            }
+            renderizarLivros();
+        }
+
+        // ----- Modal do livro -----
+
+        function opcoesSelectLivro(itens, escolhido) {
+            return '<option value="">Escolha...</option>' + (itens || []).map(item =>
+                `<option value="${escapeHtml(String(item.id))}"${String(item.id) === String(escolhido ?? '') ? ' selected' : ''}>${escapeHtml(item.nome)}</option>`
+            ).join('');
+        }
+
+        function opcoesDatalistLivro(itens) {
+            return (itens || []).map(item => `<option value="${escapeHtml(item.nome)}"></option>`).join('');
+        }
+
+        function renderizarAutoresLivro() {
+            document.getElementById('livro-autores').innerHTML = autoresLivro.length
+                ? autoresLivro.map((nome, indice) => `
+                    <span class="badge text-bg-light border chip-autor fs-6 fw-normal">
+                        ${escapeHtml(nome)}
+                        <button type="button" class="btn-close" data-remover-autor="${indice}" aria-label="Remover ${escapeHtml(nome)}"></button>
+                    </span>`).join('')
+                : '<span class="text-muted small">Nenhum autor.</span>';
+        }
+
+        // Ignora o mesmo nome repetido, com qualquer caixa.
+        function adicionarAutorLivro() {
+            const input = document.getElementById('livro-autor-novo');
+            const nome = input.value.trim().replace(/\s+/g, ' ');
+            if (!nome) return;
+            if (!autoresLivro.some(autor => autor.toLowerCase() === nome.toLowerCase())) {
+                autoresLivro.push(nome);
+            }
+            input.value = '';
+            document.getElementById('livro-autores-erro').textContent = '';
+            renderizarAutoresLivro();
+        }
+
+        function renderizarCapaModalLivro() {
+            const livro = livroEmEdicao;
+            document.getElementById('livro-capa').innerHTML = htmlCapaLivro(livro, 'livro-capa-grande');
+            document.getElementById('livro-capa-acoes').classList.toggle('hidden', !livro);
+            document.getElementById('livro-capa-remover').classList.toggle('hidden', !livro?.capa);
+
+            let dica = '';
+            if (!livro) {
+                dica = 'Depois de salvar, a capa é buscada automaticamente pelo ISBN e pelo título; também dá para enviar uma imagem.';
+            } else if (!livro.capa && !livro.capaBuscada) {
+                dica = 'A busca automática ainda não passou por este livro.';
+            } else if (!livro.capa) {
+                dica = 'Nenhuma capa encontrada. Envie uma imagem (JPEG ou PNG).';
+            } else if (livro.capaOrigem === 'GOOGLE_BOOKS_TITULO') {
+                dica = 'Capa achada pelo título: pode ser de outra edição.';
+            }
+            document.getElementById('livro-capa-dica').textContent = dica;
+        }
+
+        // O modal tem dois modos: visualização (ao clicar num livro) e edição (pelo
+        // "Editar", ou direto para um livro novo). Cancelar a edição volta para a
+        // visualização do livro como está salvo.
+        function renderizarVisualizacaoLivro(livro) {
+            const dado = (rotulo, valor, classe = 'col-6 col-md-4') => valor == null || valor === ''
+                ? ''
+                : `<div class="${classe}"><dt>${escapeHtml(rotulo)}</dt><dd>${escapeHtml(String(valor))}</dd></div>`;
+
+            document.getElementById('livro-visualizacao').innerHTML = `
+                <div class="d-flex gap-3 align-items-start mb-3">
+                    ${htmlCapaLivro(livro, 'livro-capa-grande')}
+                    <div style="min-width: 0">
+                        <h5 class="mb-1">${escapeHtml(livro.titulo)}</h5>
+                        ${livro.subtitulo ? `<div class="text-muted mb-1">${escapeHtml(livro.subtitulo)}</div>` : ''}
+                        <div>${escapeHtml((livro.autores || []).join(', '))}</div>
+                        ${livro.capaOrigem === 'GOOGLE_BOOKS_TITULO' ? '<div class="item-dica">Capa achada pelo título: pode ser de outra edição.</div>' : ''}
+                    </div>
+                </div>
+                <dl class="row g-3 livro-dados mb-0">
+                    ${dado('Editora', livro.editora)}
+                    ${dado('Ano', livro.anoPublicacao)}
+                    ${dado('Páginas', livro.paginas)}
+                    ${dado('ISBN', livro.isbn)}
+                    ${dado('Formato', livro.formato?.nome)}
+                    ${dado('Estante', livro.estante)}
+                    ${dado('Coleção', livro.colecao)}
+                    ${dado('Tradutor', livro.tradutor)}
+                    ${dado('País do autor', livro.pais?.nome)}
+                    ${dado('Gênero do autor', livro.genero?.nome)}
+                </dl>
+            `;
+        }
+
+        // modo: 'isbn' (primeiro passo do livro novo), 'ver' ou 'editar'.
+        function modoModalLivro(modo) {
+            const novo = !livroEmEdicao;
+            document.getElementById('modal-livro-label').textContent = novo ? 'Novo livro' : (modo === 'editar' ? 'Editar livro' : 'Livro');
+            [['livro-passo-isbn', 'livro-rodape-isbn', 'isbn'], ['livro-visualizacao', 'livro-rodape-visualizacao', 'ver'],
+                ['livro-edicao', 'livro-rodape-edicao', 'editar']].forEach(([corpo, rodape, deste]) => {
+                document.getElementById(corpo).classList.toggle('hidden', modo !== deste);
+                document.getElementById(rodape).classList.toggle('hidden', modo !== deste);
+            });
+            document.getElementById('livro-excluir').classList.toggle('hidden', novo);
+            if (modo === 'editar') document.getElementById('livro-titulo').focus();
+            if (modo === 'isbn') document.getElementById('livro-isbn-busca').focus();
+        }
+
+        function abrirModalLivro(livro = null) {
+            if (!livrosOpcoes) return;
+            esconderAlertaLivro();
+            preencherModalLivro(livro);
+            document.getElementById('livro-isbn-busca').value = '';
+
+            const modo = livro ? 'ver' : 'isbn';
+            const modalElement = document.getElementById('modal-livro');
+            // O foco só pega depois que o modal aparece.
+            modalElement.addEventListener('shown.bs.modal', () => modoModalLivro(modo), { once: true });
+            modoModalLivro(modo);
+            bootstrap.Modal.getOrCreateInstance(modalElement).show();
+        }
+
+        // Busca os dados pelo ISBN e abre o formulário com o que veio. Sem resultado,
+        // abre o formulário só com o ISBN, para o cadastro manual.
+        async function buscarIsbnLivro() {
+            const input = document.getElementById('livro-isbn-busca');
+            const isbn = input.value.replace(/[\s-]/g, '').toUpperCase();
+            esconderAlertaLivro();
+            if (!/^(\d{9}[\dX]|\d{13})$/.test(isbn)) {
+                mostrarAlertaLivro('Informe um ISBN de 10 ou 13 dígitos.');
+                input.focus();
+                return;
+            }
+
+            const botao = document.getElementById('livro-isbn-buscar');
+            botao.disabled = true;
+            botao.textContent = 'Buscando...';
+            try {
+                const dados = await apiRequest({ url: `${LIVROS_URL}/livros/isbn/${encodeURIComponent(isbn)}` });
+                const achou = dados.fontes.length > 0;
+                const valores = {
+                    'livro-isbn': dados.isbn,
+                    'livro-titulo': dados.titulo,
+                    'livro-subtitulo': dados.subtitulo,
+                    'livro-editora': dados.editora,
+                    'livro-ano': dados.anoPublicacao,
+                    'livro-paginas': dados.paginas
+                };
+                Object.entries(valores).forEach(([id, valor]) => { document.getElementById(id).value = valor ?? ''; });
+                autoresLivro = [...(dados.autores || [])];
+                renderizarAutoresLivro();
+                modoModalLivro('editar');
+
+                const repetido = dados.jaCadastrados.length
+                    ? ` Você já tem este ISBN: ${dados.jaCadastrados.map(l => l.nome).join(', ')}.`
+                    : '';
+                if (achou) {
+                    mostrarAlertaLivro(`Dados encontrados (${dados.fontes.join(', ')}). Confira e complete o que falta; os autores podem incluir tradutor e ilustrador.${repetido}`,
+                        repetido ? 'warning' : 'info');
+                } else {
+                    mostrarAlertaLivro(`Nenhuma fonte conhece o ISBN ${dados.isbn}. Preencha os dados manualmente.${repetido}`, 'warning');
+                }
+            } catch (error) {
+                console.error(error);
+                if (sessaoExpirouLivro(error)) return;
+                mostrarAlertaLivro(error.message || 'Não foi possível buscar o ISBN.');
+            } finally {
+                botao.disabled = false;
+                botao.textContent = 'Buscar';
+            }
+        }
+
+        // Logo depois de cadastrar, procura a capa sem fazer esperar: se achar, a lista
+        // e o modal (se ainda estiver neste livro) mostram a capa. Não achar não é erro.
+        async function buscarCapaNovoLivro(livro) {
+            try {
+                const atualizado = await apiRequest({ url: `${LIVROS_URL}/livros/${livro.id}/capa/buscar`, method: 'POST' });
+                atualizarLivroNaLista(atualizado);
+                if (livroEmEdicao?.id === atualizado.id && !document.getElementById('livro-visualizacao').classList.contains('hidden')) {
+                    preencherModalLivro(atualizado);
+                }
+            } catch (error) {
+                console.info('Capa não encontrada para o livro novo:', error.message);
+            }
+        }
+
+        // Prepara as duas partes do modal com o livro (ou vazias, para um livro novo).
+        function preencherModalLivro(livro) {
+            livroEmEdicao = livro;
+            autoresLivro = [...(livro?.autores || [])];
+            if (livro) renderizarVisualizacaoLivro(livro);
+
+            const form = document.getElementById('form-livro');
+            form.reset();
+            form.querySelectorAll('[data-tipo]').forEach(campo => marcarCampo(campo, null));
+            document.getElementById('livro-autores-erro').textContent = '';
+
+            document.getElementById('livro-pais').innerHTML = opcoesSelectLivro(livrosOpcoes.paises, livro?.pais?.id);
+            document.getElementById('livro-genero').innerHTML = opcoesSelectLivro(livrosOpcoes.generos, livro?.genero?.id);
+            document.getElementById('livro-formato').innerHTML = opcoesSelectLivro(livrosOpcoes.formatos, livro?.formato?.id);
+            document.getElementById('livro-autores-lista').innerHTML = opcoesDatalistLivro(livrosOpcoes.autores);
+            document.getElementById('livro-editoras-lista').innerHTML = opcoesDatalistLivro(livrosOpcoes.editoras);
+            document.getElementById('livro-estantes-lista').innerHTML = opcoesDatalistLivro(livrosOpcoes.estantes);
+
+            // Um livro novo herda a estante escolhida no filtro.
+            const estanteFiltro = document.getElementById('livros-estante').value;
+            const valores = {
+                'livro-titulo': livro?.titulo,
+                'livro-isbn': livro?.isbn,
+                'livro-subtitulo': livro?.subtitulo,
+                'livro-editora': livro?.editora,
+                'livro-ano': livro?.anoPublicacao,
+                'livro-paginas': livro?.paginas,
+                'livro-colecao': livro?.colecao,
+                'livro-tradutor': livro?.tradutor,
+                'livro-estante': livro ? livro.estante : (estanteFiltro !== SEM_ESTANTE_LIVROS ? estanteFiltro : '')
+            };
+            Object.entries(valores).forEach(([id, valor]) => { document.getElementById(id).value = valor ?? ''; });
+
+            renderizarAutoresLivro();
+            renderizarCapaModalLivro();
+        }
+
+        function validarFormularioLivro() {
+            const form = document.getElementById('form-livro');
+            let primeiroInvalido = null;
+
+            form.querySelectorAll('[data-tipo]').forEach(campo => {
+                const mensagem = validarCampo(campo);
+                marcarCampo(campo, mensagem);
+                if (mensagem && !primeiroInvalido) primeiroInvalido = campo;
+            });
+
+            // Nome digitado e não adicionado conta como autor.
+            adicionarAutorLivro();
+            if (!autoresLivro.length) {
+                document.getElementById('livro-autores-erro').textContent = 'Informe ao menos um autor.';
+                if (!primeiroInvalido) primeiroInvalido = document.getElementById('livro-autor-novo');
+            }
+
+            primeiroInvalido?.focus();
+            return !primeiroInvalido;
+        }
+
+        // Ações do modal que falham com sessão expirada fecham o modal antes de ir para o login.
+        function sessaoExpirouLivro(error) {
+            const modal = bootstrap.Modal.getInstance(document.getElementById('modal-livro'));
+            const mensagem = String(error?.message || '');
+            if (modal && (mensagem.includes('Sessão expirada') || mensagem.includes('autenticado'))) modal.hide();
+            return sessaoExpirou(error);
+        }
+
+        async function salvarLivro() {
+            esconderAlertaLivro();
+            if (!validarFormularioLivro()) return;
+
+            const valor = id => document.getElementById(id).value.trim();
+            const dados = {
+                titulo: valor('livro-titulo'),
+                isbn: valor('livro-isbn'),
+                subtitulo: valor('livro-subtitulo'),
+                autores: autoresLivro,
+                editora: valor('livro-editora'),
+                anoPublicacao: Number(valor('livro-ano')),
+                paginas: Number(valor('livro-paginas')),
+                colecao: valor('livro-colecao'),
+                tradutor: valor('livro-tradutor'),
+                paisId: Number(valor('livro-pais')),
+                generoId: Number(valor('livro-genero')),
+                formatoId: Number(valor('livro-formato')),
+                estante: valor('livro-estante')
+            };
+
+            const botaoSalvar = document.getElementById('livro-salvar');
+            botaoSalvar.disabled = true;
+            botaoSalvar.textContent = 'Salvando...';
+
+            try {
+                const salvo = await apiRequest({
+                    url: livroEmEdicao ? `${LIVROS_URL}/livros/${livroEmEdicao.id}` : `${LIVROS_URL}/livros`,
+                    method: livroEmEdicao ? 'PUT' : 'POST',
+                    body: dados
+                });
+
+                const mensagem = `${salvo.titulo} ${livroEmEdicao ? 'atualizado' : 'cadastrado'}.`;
+                atualizarLivroNaLista(salvo);
+                // Fica no modal, já mostrando o livro como ficou salvo.
+                const novo = !livroEmEdicao;
+                preencherModalLivro(salvo);
+                modoModalLivro('ver');
+                mostrarAlertaLivro(mensagem, 'success');
+                if (novo && !salvo.capa) buscarCapaNovoLivro(salvo);
+                // Autor, editora ou estante novos entram nas sugestões; os que ficaram sem livro saem.
+                livrosOpcoes = await apiRequest({ url: `${LIVROS_URL}/livros/opcoes` });
+                preencherEstantesLivros();
+                renderizarLivros();
+            } catch (error) {
+                console.error(error);
+                if (sessaoExpirouLivro(error)) return;
+                mostrarAlertaLivro(error.message || 'Não foi possível salvar o livro.');
+            } finally {
+                botaoSalvar.disabled = false;
+                botaoSalvar.textContent = 'Salvar';
+            }
+        }
+
+        async function excluirLivro() {
+            const livro = livroEmEdicao;
+            if (!livro || !confirm(`Excluir "${livro.titulo}"? Não dá para desfazer.`)) return;
+
+            const botao = document.getElementById('livro-excluir');
+            botao.disabled = true;
+            try {
+                await apiRequest({ url: `${LIVROS_URL}/livros/${livro.id}`, method: 'DELETE' });
+                bootstrap.Modal.getOrCreateInstance(document.getElementById('modal-livro')).hide();
+                livrosCarregados = livrosCarregados.filter(l => l.id !== livro.id);
+                mostrarAlertaLivros(`${livro.titulo} excluído.`);
+                livrosOpcoes = await apiRequest({ url: `${LIVROS_URL}/livros/opcoes` });
+                preencherEstantesLivros();
+                renderizarLivros();
+            } catch (error) {
+                console.error(error);
+                if (sessaoExpirouLivro(error)) return;
+                mostrarAlertaLivro(error.message || 'Não foi possível excluir o livro.');
+            } finally {
+                botao.disabled = false;
+            }
+        }
+
+        // Buscar, enviar e remover a capa gravam na hora (não esperam o Salvar) e
+        // devolvem o livro atualizado, que substitui o da lista.
+        async function acaoCapaLivro(botao, requisicao, sucesso) {
+            const texto = botao.textContent;
+            document.querySelectorAll('#livro-capa-acoes button').forEach(b => { b.disabled = true; });
+            botao.textContent = 'Aguarde...';
+            esconderAlertaLivro();
+            try {
+                const livro = await apiRequest(requisicao);
+                livroEmEdicao = livro;
+                atualizarLivroNaLista(livro);
+                renderizarCapaModalLivro();
+                renderizarVisualizacaoLivro(livro);
+                mostrarAlertaLivro(sucesso, 'success');
+            } catch (error) {
+                console.error(error);
+                if (sessaoExpirouLivro(error)) return;
+                mostrarAlertaLivro(error.message || 'Não foi possível alterar a capa.');
+            } finally {
+                botao.textContent = texto;
+                document.querySelectorAll('#livro-capa-acoes button').forEach(b => { b.disabled = false; });
+                document.getElementById('livro-capa-arquivo').value = '';
+            }
+        }
+
+        document.getElementById('btn-novo-livro').addEventListener('click', () => abrirModalLivro());
+
+        document.getElementById('livros-busca').addEventListener('input', () => {
+            livrosPagina = 0;
+            renderizarLivros();
+        });
+
+        document.getElementById('livros-estante').addEventListener('change', () => {
+            livrosPagina = 0;
+            renderizarLivros();
+        });
+
+        document.getElementById('livros-lista').addEventListener('click', function(event) {
+            const item = event.target.closest('[data-livro-id]');
+            if (!item) return;
+            abrirModalLivro(livrosCarregados.find(livro => String(livro.id) === item.dataset.livroId) || null);
+        });
+
+        document.getElementById('livros-paginacao').addEventListener('click', function(event) {
+            const botao = event.target.closest('button[data-pagina-livros]');
+            if (!botao || botao.disabled) return;
+            livrosPagina = Number(botao.dataset.paginaLivros);
+            renderizarLivros();
+            document.getElementById('livros-lista').scrollIntoView({ behavior: 'smooth', block: 'start' });
+        });
+
+        document.getElementById('livro-autor-adicionar').addEventListener('click', adicionarAutorLivro);
+
+        // Enter no campo do autor adiciona o autor em vez de enviar o formulário.
+        document.getElementById('livro-autor-novo').addEventListener('keydown', function(event) {
+            if (event.key !== 'Enter') return;
+            event.preventDefault();
+            adicionarAutorLivro();
+        });
+
+        document.getElementById('livro-autores').addEventListener('click', function(event) {
+            const botao = event.target.closest('[data-remover-autor]');
+            if (!botao) return;
+            autoresLivro.splice(Number(botao.dataset.removerAutor), 1);
+            renderizarAutoresLivro();
+        });
+
+        document.getElementById('form-livro').addEventListener('submit', function(event) {
+            event.preventDefault();
+            salvarLivro();
+        });
+
+        document.getElementById('livro-excluir').addEventListener('click', excluirLivro);
+
+        document.getElementById('livro-editar').addEventListener('click', () => {
+            esconderAlertaLivro();
+            modoModalLivro('editar');
+        });
+
+        document.getElementById('livro-isbn-buscar').addEventListener('click', buscarIsbnLivro);
+
+        // Enter no ISBN busca em vez de enviar o formulário do livro.
+        document.getElementById('livro-isbn-busca').addEventListener('keydown', function(event) {
+            if (event.key !== 'Enter') return;
+            event.preventDefault();
+            buscarIsbnLivro();
+        });
+
+        document.getElementById('livro-sem-isbn').addEventListener('click', () => {
+            esconderAlertaLivro();
+            const isbn = document.getElementById('livro-isbn-busca').value.replace(/[\s-]/g, '');
+            if (isbn) document.getElementById('livro-isbn').value = isbn;
+            modoModalLivro('editar');
+        });
+
+        // Livro novo: cancelar fecha. Livro existente: descarta o que foi digitado e volta a mostrá-lo.
+        document.getElementById('livro-cancelar').addEventListener('click', () => {
+            if (!livroEmEdicao) {
+                bootstrap.Modal.getOrCreateInstance(document.getElementById('modal-livro')).hide();
+                return;
+            }
+            esconderAlertaLivro();
+            preencherModalLivro(livroEmEdicao);
+            modoModalLivro('ver');
+        });
+
+        document.getElementById('livro-capa-buscar').addEventListener('click', function() {
+            acaoCapaLivro(this, { url: `${LIVROS_URL}/livros/${livroEmEdicao.id}/capa/buscar`, method: 'POST' }, 'Capa encontrada.');
+        });
+
+        document.getElementById('livro-capa-enviar').addEventListener('click', () => document.getElementById('livro-capa-arquivo').click());
+
+        document.getElementById('livro-capa-arquivo').addEventListener('change', function() {
+            const arquivo = this.files[0];
+            if (!arquivo) return;
+            const corpo = new FormData();
+            corpo.append('arquivo', arquivo);
+            acaoCapaLivro(document.getElementById('livro-capa-enviar'),
+                { url: `${LIVROS_URL}/livros/${livroEmEdicao.id}/capa`, method: 'PUT', body: corpo }, 'Capa enviada.');
+        });
+
+        document.getElementById('livro-capa-remover').addEventListener('click', function() {
+            if (!confirm('Remover a capa? Ela não volta sozinha: depois só pelo "Buscar capa" ou enviando uma imagem.')) return;
+            acaoCapaLivro(this, { url: `${LIVROS_URL}/livros/${livroEmEdicao.id}/capa`, method: 'DELETE' }, 'Capa removida.');
         });
 
         // ============================================
