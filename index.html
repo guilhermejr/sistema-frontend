@@ -577,6 +577,12 @@
             .item-clicavel:hover {
                 background-color: #eef6ff;
             }
+
+            /* Na tabela do Bootstrap a célula pinta o próprio fundo (box-shadow) por cima do
+               da linha, e o listrado esconde o hover acima: a cor tem de entrar na célula. */
+            .table > tbody > tr.item-clicavel:hover > * {
+                --bs-table-bg-state: #dbeafe;
+            }
         }
 
         .valor-receita {
