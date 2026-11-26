@@ -3183,6 +3183,13 @@
                                     <select class="form-select" id="gc-cartao-banco"></select>
                                     <div class="invalid-feedback"></div>
                                 </div>
+                                <div class="col-12 hidden" id="gc-cartao-mudanca-grupo">
+                                    <div class="form-check">
+                                        <input class="form-check-input" type="checkbox" id="gc-cartao-mudanca-banco">
+                                        <label class="form-check-label" for="gc-cartao-mudanca-banco">O banco mudou o vencimento a partir da fatura em aberto</label>
+                                    </div>
+                                    <div class="form-text">A fatura em aberto passa a fechar no novo dia e fica com tudo o que for comprado até lá; as faturas fechadas e as parcelas continuam onde estão. Desmarque para recalcular todas as compras pendentes pela data, como para corrigir um dia cadastrado errado.</div>
+                                </div>
                                 <div class="col-12 d-flex justify-content-end gap-2">
                                     <button type="button" class="btn btn-outline-secondary hidden" id="gc-cartao-cancelar">Cancelar</button>
                                     <button type="submit" class="btn btn-primary" id="gc-cartao-salvar">Adicionar</button>
@@ -10509,6 +10516,7 @@
             if (tipo === 'cartao') {
                 document.getElementById('gc-cartao-conta').innerHTML = opcoesContasGastos();
                 preencherCartaoBancoGastos(null);
+                atualizarMudancaCicloCartaoGastos();
             }
             if (tipo === 'conta') preencherContaBancoGastos(null);
             if (tipo === 'categoria') document.getElementById('gc-categoria-tipo').value = gastosTipoCategoriaCadastro;
@@ -10542,6 +10550,9 @@
                 selectConta.innerHTML = opcoesContasGastos(item.conta?.id);
                 selectConta.value = item.conta?.id ?? '';
                 preencherCartaoBancoGastos(item);
+                // Cartão ligado ao banco: o ciclo só muda quando o banco o muda.
+                document.getElementById('gc-cartao-mudanca-banco').checked = !!item.bancoContaId;
+                atualizarMudancaCicloCartaoGastos();
             } else {
                 document.getElementById('gc-categoria-descricao').value = item.descricao;
                 document.getElementById('gc-categoria-tipo').value = item.tipo;
@@ -10551,6 +10562,17 @@
             document.getElementById(`gc-${tipo}-cancelar`).classList.remove('hidden');
             document.getElementById(CADASTROS_GASTOS[tipo].foco).focus();
         }
+
+        /** A opção de mudança no banco só aparece ao editar um cartão com outro vencimento ou fechamento. */
+        function atualizarMudancaCicloCartaoGastos() {
+            const item = gastosEdicaoCadastro.cartao;
+            const mudou = !!item && (Number(document.getElementById('gc-cartao-vencimento').value) !== item.diaVencimento
+                || Number(document.getElementById('gc-cartao-fechamento').value) !== item.diasFechamento);
+            document.getElementById('gc-cartao-mudanca-grupo').classList.toggle('hidden', !mudou);
+        }
+
+        ['gc-cartao-vencimento', 'gc-cartao-fechamento'].forEach(id =>
+            document.getElementById(id).addEventListener('input', atualizarMudancaCicloCartaoGastos));
 
         function corpoCadastroGastos(tipo) {
             if (tipo === 'conta') {
@@ -10566,7 +10588,9 @@
                     nome: document.getElementById('gc-cartao-nome').value.trim(),
                     diaVencimento: Number(document.getElementById('gc-cartao-vencimento').value),
                     diasFechamento: Number(document.getElementById('gc-cartao-fechamento').value),
-                    contaId: Number(document.getElementById('gc-cartao-conta').value)
+                    contaId: Number(document.getElementById('gc-cartao-conta').value),
+                    mudancaNoBanco: !document.getElementById('gc-cartao-mudanca-grupo').classList.contains('hidden')
+                        && document.getElementById('gc-cartao-mudanca-banco').checked
                 };
             }
             return {
