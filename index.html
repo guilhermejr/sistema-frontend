@@ -107,7 +107,8 @@
             max-width: 100%;
         }
 
-        .cabecalho-acoes {
+        .cabecalho-acoes,
+        .cabecalho-titulo {
             min-width: 0;
         }
 
@@ -863,8 +864,10 @@
         <!-- Cabeçalho -->
         <div class="card dashboard-header mb-4">
             <div class="card-body d-flex flex-row justify-content-between align-items-center gap-2 gap-lg-3">
-                <div>
+                <div class="d-flex flex-wrap align-items-baseline column-gap-2 cabecalho-titulo">
                     <h2 class="mb-0">Dashboard</h2>
+                    <button id="atualizacao-sistema" class="btn btn-link p-0 text-muted small text-decoration-none text-nowrap hidden" type="button"
+                        title="Histórico de atualizações" onclick="abrirHistoricoSistema()"></button>
                 </div>
 
                 <div class="d-flex align-items-stretch gap-2 cabecalho-acoes">
@@ -2480,6 +2483,18 @@
     </div>
 
     <!-- MODAL NOVO ACOMPANHAMENTO DE ENERGIA -->
+    <div class="modal fade" id="modal-historico-sistema" tabindex="-1" aria-labelledby="modal-historico-sistema-label" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-scrollable modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="modal-historico-sistema-label">Histórico de atualizações</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Fechar"></button>
+                </div>
+                <div class="modal-body" id="historico-sistema-conteudo"></div>
+            </div>
+        </div>
+    </div>
+
     <div class="modal fade" id="modal-troca-senha" tabindex="-1" aria-labelledby="modal-troca-senha-label" aria-hidden="true">
         <div class="modal-dialog">
             <form class="modal-content form-validado" id="form-troca-senha" novalidate>
@@ -3488,6 +3503,72 @@
             show('dashboard-section');
             document.getElementById('usuario-logado').textContent = obterNomeUsuario();
             mostrarAbasPermitidas();
+            carregarHistoricoSistema();
+        }
+
+        // ===== Histórico de atualizações (commits) =====
+        // O hook de deploy na VPS (~/bin/gerar-historico.sh) grava, a cada push, os últimos
+        // commits da main de todos os repositórios em historico/historico.json, montado no
+        // container do frontend. O mais novo vai ao lado de "Dashboard"; clicar abre a lista.
+        // Sem o arquivo (local, ou antes do primeiro push) a linha fica escondida. O nginx
+        // devolve o index.html para um caminho que não existe, por isso o JSON inválido
+        // também conta como "sem arquivo".
+        let historicoSistema = [];
+
+        const NOMES_REPOSITORIOS = {
+            autenticacao: 'Autenticação', energia: 'Energia', gastos: 'Gastos', saude: 'Saúde', remedios: 'Remédios',
+            salario: 'Salário', supermercado: 'Supermercado', ponto: 'Ponto', livros: 'Livros', notificacao: 'Notificação',
+            nfe: 'NFC-e', frontend: 'Frontend', eureka: 'Eureka', config: 'Configuração', gateway: 'Gateway', monitoramento: 'Monitoramento'
+        };
+
+        function nomeRepositorio(repositorio) {
+            const chave = repositorio.replace(/^sistema-/, '').replace(/-(service|server)$/, '');
+            return NOMES_REPOSITORIOS[chave] || chave;
+        }
+
+        function dataHoraCommit(iso) {
+            const data = new Date(iso);
+            const opcoes = { timeZone: 'America/Sao_Paulo' };
+            return {
+                data: data.toLocaleDateString('pt-BR', { ...opcoes, day: '2-digit', month: '2-digit', year: 'numeric' }),
+                hora: data.toLocaleTimeString('pt-BR', { ...opcoes, hour: '2-digit', minute: '2-digit' })
+            };
+        }
+
+        async function carregarHistoricoSistema() {
+            const botao = document.getElementById('atualizacao-sistema');
+            try {
+                const resposta = await fetch('historico/historico.json', { cache: 'no-store' });
+                if (!resposta.ok) throw new Error(`HTTP ${resposta.status}`);
+                const { commits } = await resposta.json();
+                if (!Array.isArray(commits) || !commits.length) throw new Error('vazio');
+                historicoSistema = commits;
+                const { data, hora } = dataHoraCommit(commits[0].data);
+                botao.textContent = `Atualizado em ${data.slice(0, 5)} às ${hora}`;
+                botao.classList.remove('hidden');
+            } catch {
+                historicoSistema = [];
+                botao.classList.add('hidden');
+            }
+        }
+
+        function abrirHistoricoSistema() {
+            // Agrupado por dia, do mais novo para o mais antigo.
+            const porDia = new Map();
+            for (const c of historicoSistema) {
+                const { data, hora } = dataHoraCommit(c.data);
+                if (!porDia.has(data)) porDia.set(data, []);
+                porDia.get(data).push({ ...c, hora });
+            }
+            document.getElementById('historico-sistema-conteudo').innerHTML = [...porDia].map(([data, commits]) => `
+                <h6 class="mt-3 mb-1 text-muted">${data}</h6>
+                <ul class="list-group list-group-flush">${commits.map(c => `
+                    <li class="list-group-item px-0 d-flex gap-3">
+                        <span class="text-muted text-nowrap">${c.hora}</span>
+                        <span class="text-break"><span class="badge text-bg-light border me-1">${escapeHtml(nomeRepositorio(c.repositorio))}</span>${escapeHtml(c.mensagem)}</span>
+                    </li>`).join('')}
+                </ul>`).join('');
+            bootstrap.Modal.getOrCreateInstance(document.getElementById('modal-historico-sistema')).show();
         }
 
         function limparTabelaSalario() {
@@ -5466,6 +5547,7 @@
             this.disabled = true;
             this.classList.add('girando');
             try {
+                carregarHistoricoSistema();
                 await carregarDashboard();
             } finally {
                 this.disabled = false;
