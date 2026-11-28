@@ -415,6 +415,107 @@
             margin-top: 4px;
         }
 
+        /* ---------- Mãe ---------- */
+        .mae-navegacao h5 {
+            min-width: 11rem;
+        }
+
+        @media (max-width: 575.98px) {
+            .mae-navegacao,
+            .mae-acoes {
+                width: 100%;
+            }
+
+            .mae-acoes > * {
+                flex: 1 1 0;
+            }
+
+            .mae-acoes .dropdown > .btn {
+                width: 100%;
+            }
+        }
+
+        /* Flex em coluna: um <button> com height 100% centraliza o conteúdo na vertical,
+           e os cabeçalhos dos cards de uma linha ficariam desalinhados. */
+        .mae-dia {
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-start;
+            width: 100%;
+            height: 100%;
+            padding: 12px;
+            border: 1px solid #e6e8eb;
+            border-radius: 14px;
+            background: #fff;
+            text-align: left;
+            color: inherit;
+            transition: background-color .15s ease-in-out, border-color .15s ease-in-out;
+        }
+
+        @media (hover: hover) {
+            .mae-dia:hover {
+                background-color: #eef6ff;
+                border-color: #b6d4fe;
+            }
+        }
+
+        .mae-dia-cabecalho {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            gap: 8px;
+            margin-bottom: 6px;
+        }
+
+        .mae-dia-cabecalho strong {
+            text-transform: capitalize;
+        }
+
+        .mae-dia table {
+            width: 100%;
+            font-size: .875rem;
+            font-variant-numeric: tabular-nums;
+        }
+
+        .mae-dia th,
+        .mae-dia td {
+            padding: 2px 4px;
+            text-align: right;
+            white-space: nowrap;
+        }
+
+        .mae-dia th:first-child,
+        .mae-dia td:first-child {
+            text-align: left;
+            padding-left: 0;
+        }
+
+        .mae-dia thead th {
+            color: #6c757d;
+            font-weight: 500;
+            font-size: .75rem;
+        }
+
+        .mae-dia-observacoes {
+            margin-top: 6px;
+            font-size: .875rem;
+            color: #495057;
+            display: -webkit-box;
+            -webkit-line-clamp: 3;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+            white-space: pre-line;
+        }
+
+        .mae-turno-titulo {
+            font-weight: 600;
+            margin: 10px 0 4px;
+        }
+
+        .mae-dejecoes .btn {
+            white-space: nowrap;
+        }
+
         /* ---------- Livros ---------- */
         /* Cards em grade: um por linha no celular, dois no tablet, três no desktop. */
         .livro-item {
@@ -931,6 +1032,11 @@
           <li class="nav-item" role="presentation">
             <button class="nav-link" id="supermercado-tab" data-perfil="ROLE_SUPERMERCADO" data-bs-toggle="tab" data-bs-target="#tab-supermercado" type="button" role="tab">
                 <svg class="icone-aba" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M0 1.5A.5.5 0 0 1 .5 1H2a.5.5 0 0 1 .485.379L2.89 3H14.5a.5.5 0 0 1 .49.598l-1 5a.5.5 0 0 1-.465.401l-9.397.472L4.415 11H13a.5.5 0 0 1 0 1H4a.5.5 0 0 1-.491-.408L2.01 3.607 1.61 2H.5a.5.5 0 0 1-.5-.5M3.102 4l.84 4.479 9.144-.459L13.89 4zM5 12a2 2 0 1 0 0 4 2 2 0 0 0 0-4m7 0a2 2 0 1 0 0 4 2 2 0 0 0 0-4m-7 1a1 1 0 1 1 0 2 1 1 0 0 1 0-2m7 0a1 1 0 1 1 0 2 1 1 0 0 1 0-2"/></svg>Supermercado
+            </button>
+          </li>
+          <li class="nav-item" role="presentation">
+            <button class="nav-link" id="mae-tab" data-perfil="ROLE_MAE" data-bs-toggle="tab" data-bs-target="#tab-mae" type="button" role="tab">
+                <svg class="icone-aba" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M9 5a3 3 0 1 1-6 0 3 3 0 0 1 6 0m-9 8c0 1 1 1 1 1h10s1 0 1-1-1-4-6-4-6 3-6 4m13.5-8.09c1.387-1.425 4.855 1.07 0 4.277-4.854-3.207-1.387-5.702 0-4.276Z"/></svg>Mãe
             </button>
           </li>
           <li class="nav-item" role="presentation">
@@ -1674,6 +1780,39 @@
                 </div>
             </div>
 
+            <!-- ABA MÃE -->
+            <div class="tab-pane fade" id="tab-mae" role="tabpanel" aria-labelledby="mae-tab">
+                <div id="mae-alerta" class="alert hidden" role="alert"></div>
+
+                <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+                    <div class="d-flex align-items-center gap-2 mae-navegacao">
+                        <button type="button" class="btn btn-outline-secondary" id="mae-mes-anterior" aria-label="Mês anterior">‹</button>
+                        <h5 class="mb-0 text-center flex-fill" id="mae-titulo-mes">Mês</h5>
+                        <button type="button" class="btn btn-outline-secondary" id="mae-mes-proximo" aria-label="Próximo mês">›</button>
+                    </div>
+                    <div class="d-flex gap-2 mae-acoes">
+                        <div class="dropdown">
+                            <button class="btn btn-outline-primary dropdown-toggle" type="button" id="mae-exportar" data-bs-toggle="dropdown" aria-expanded="false">Exportar imagem</button>
+                            <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="mae-exportar">
+                                <li><button class="dropdown-item" type="button" data-exportar-mae="pa">Pressão arterial</button></li>
+                                <li><button class="dropdown-item" type="button" data-exportar-mae="fc">Frequência cardíaca</button></li>
+                                <li><button class="dropdown-item" type="button" data-exportar-mae="temperatura">Temperatura</button></li>
+                                <li><button class="dropdown-item" type="button" data-exportar-mae="oxigenacao">Oxigenação</button></li>
+                                <li><button class="dropdown-item" type="button" data-exportar-mae="geral">Diurese, dejeções e observações</button></li>
+                                <li><hr class="dropdown-divider"></li>
+                                <li><button class="dropdown-item" type="button" data-exportar-mae="todas">Todas</button></li>
+                            </ul>
+                        </div>
+                        <button id="btn-novo-dia-mae" class="btn btn-primary" type="button">Novo dia</button>
+                    </div>
+                </div>
+
+                <div class="d-flex justify-content-between align-items-baseline mb-2 gap-2">
+                    <span class="small-muted" id="mae-contador"></span>
+                </div>
+                <div id="mae-dias" class="row g-3"></div>
+            </div>
+
             <!-- ABA GASTOS -->
             <div class="tab-pane fade show active" id="tab-gastos" role="tabpanel" aria-labelledby="gastos-tab">
 
@@ -2333,6 +2472,67 @@
                 <div class="modal-footer">
                     <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
                     <button type="submit" class="btn btn-primary" id="remedio-salvar">Salvar</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- MODAL DIA DA MÃE (lançar e editar) -->
+    <div class="modal fade" id="modal-mae-dia" tabindex="-1" aria-labelledby="modal-mae-dia-label" aria-hidden="true">
+        <div class="modal-dialog modal-lg modal-dialog-scrollable">
+            <form class="modal-content form-validado" id="form-mae" novalidate>
+                <div class="modal-header">
+                    <h5 class="modal-title" id="modal-mae-dia-label">Novo dia</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Fechar"></button>
+                </div>
+                <div class="modal-body">
+                    <div id="mae-dia-alerta" class="alert alert-danger hidden" role="alert"></div>
+
+                    <div class="row g-3 mb-1">
+                        <div class="col-7 col-md-4">
+                            <label for="mae-data" class="form-label">Data</label>
+                            <div class="campo-data">
+                                <div class="input-group">
+                                    <input type="text" class="form-control" id="mae-data" data-tipo="data" placeholder="dd/mm/aaaa" inputmode="numeric" maxlength="10" autocomplete="off">
+                                    <button type="button" class="btn btn-outline-secondary botao-calendario" data-calendario aria-label="Abrir calendário" aria-expanded="false"></button>
+                                </div>
+                                <div class="mini-calendario hidden" role="dialog" aria-label="Escolher data"></div>
+                                <div class="invalid-feedback"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Manhã, tarde e noite: montados por montarTurnosMae() -->
+                    <div id="mae-turnos"></div>
+
+                    <div class="row g-3 mb-1">
+                        <div class="col-4 col-md-3">
+                            <label for="mae-diurese" class="form-label">Diurese</label>
+                            <input type="text" class="form-control" id="mae-diurese" data-tipo="inteiro-opcional" data-minimo="0" data-maximo="99" inputmode="numeric" maxlength="2" autocomplete="off">
+                            <div class="invalid-feedback"></div>
+                        </div>
+                        <div class="col-8 col-md-9">
+                            <span class="form-label d-block">Dejeções</span>
+                            <div class="btn-group w-100 mae-dejecoes" role="group" aria-label="Dejeções">
+                                <input type="radio" class="btn-check" name="mae-dejecoes" id="mae-dejecoes-sim" value="true" autocomplete="off">
+                                <label class="btn btn-outline-primary" for="mae-dejecoes-sim">Sim</label>
+                                <input type="radio" class="btn-check" name="mae-dejecoes" id="mae-dejecoes-nao" value="false" autocomplete="off">
+                                <label class="btn btn-outline-primary" for="mae-dejecoes-nao">Não</label>
+                                <input type="radio" class="btn-check" name="mae-dejecoes" id="mae-dejecoes-vazio" value="" autocomplete="off">
+                                <label class="btn btn-outline-secondary" for="mae-dejecoes-vazio">Sem anotação</label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="mt-2">
+                        <label for="mae-observacoes" class="form-label">Observações</label>
+                        <textarea class="form-control" id="mae-observacoes" rows="3" maxlength="5000"></textarea>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-outline-danger me-auto hidden" id="mae-dia-excluir">Excluir</button>
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
+                    <button type="submit" class="btn btn-primary" id="mae-dia-salvar">Salvar</button>
                 </div>
             </form>
         </div>
@@ -3347,6 +3547,14 @@
         let livroEmEdicao = null;
         let autoresLivro = [];
 
+        const MAE_URL = `${API_BASE}/mae-service`;
+        // Mês aberto na aba Mãe ({ ano, mes }, mes de 1 a 12), os dias dele e o dia aberto
+        // no modal (null ao lançar um novo). Ficam aqui porque limparDashboard() roda na
+        // carga da página.
+        let maeMes = null;
+        let maeRegistros = [];
+        let maeDiaEmEdicao = null;
+
         const USUARIOS_URL = `${API_BASE}/autenticacao-service/usuarios`;
         const PERFIS_URL = `${API_BASE}/autenticacao-service/perfis`;
         // Formulários da aba Gastos que usam as máscaras e a validação compartilhadas.
@@ -3516,7 +3724,7 @@
 
         const NOMES_REPOSITORIOS = {
             autenticacao: 'Autenticação', energia: 'Energia', gastos: 'Gastos', saude: 'Saúde', remedios: 'Remédios',
-            salario: 'Salário', supermercado: 'Supermercado', ponto: 'Ponto', livros: 'Livros', notificacao: 'Notificação',
+            salario: 'Salário', supermercado: 'Supermercado', ponto: 'Ponto', livros: 'Livros', mae: 'Mãe', notificacao: 'Notificação',
             nfe: 'NFC-e', frontend: 'Frontend', eureka: 'Eureka', config: 'Configuração', gateway: 'Gateway', monitoramento: 'Monitoramento'
         };
 
@@ -4446,6 +4654,9 @@
 
             // Livros
             limparAbaLivros();
+
+            // Mãe
+            limparAbaMae();
 
             // Administração
             limparAbaAdministracao();
@@ -5434,6 +5645,7 @@
             'tab-remedios': () => carregarRemediosDashboard(),
             'tab-ponto': () => carregarPontoDashboard(),
             'tab-livros': () => carregarLivrosDashboard(),
+            'tab-mae': () => carregarMaeDashboard(),
             'tab-administracao': () => carregarAdministracao(0)
         };
 
@@ -5778,6 +5990,21 @@
                     if (!/^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@$!%*?&])[A-Za-z\d@$!%*?&]{8,}$/.test(input.value)) return 'Senha fora da regra abaixo.';
                     return null;
 
+                // Pressão arterial da aba Mãe, como as cuidadoras anotam: "13/8".
+                case 'pa':
+                    if (valor && !/^\d{1,3}\/\d{1,3}$/.test(valor)) return 'Use 13/8.';
+                    return null;
+
+                case 'temperatura': {
+                    if (!valor) return null;
+                    const numero = Number(valor.replace(',', '.'));
+                    if (!/^\d{2}(,\d{1,2})?$/.test(valor) || numero < 30 || numero > 45) return 'De 30 a 45.';
+                    return null;
+                }
+
+                case 'inteiro-opcional':
+                    if (!valor) return null;
+                    // continua na regra do inteiro
                 case 'inteiro': {
                     const minimo = Number(input.dataset.minimo);
                     const maximo = Number(input.dataset.maximo);
@@ -7810,7 +8037,7 @@
         });
 
         // Máscaras e validação campo a campo valem para todos os formulários de cadastro.
-        ['form-livro', 'form-novo-acompanhamento', 'form-remedio', 'form-sintoma', 'form-nova-folha', 'form-item-folha', 'form-admin-usuario', 'form-troca-senha', ...FORMULARIOS_GASTOS].forEach(idFormulario => {
+        ['form-livro', 'form-mae', 'form-novo-acompanhamento', 'form-remedio', 'form-sintoma', 'form-nova-folha', 'form-item-folha', 'form-admin-usuario', 'form-troca-senha', ...FORMULARIOS_GASTOS].forEach(idFormulario => {
             const form = document.getElementById(idFormulario);
 
             form.addEventListener('input', function(event) {
@@ -7822,6 +8049,10 @@
                     input.value = (input.value.trim().startsWith('-') ? '-' : '') + mascararMoedaBR(input.value);
                 } else if (input.dataset.tipo?.startsWith('moeda')) {
                     input.value = mascararMoedaBR(input.value);
+                } else if (input.dataset.tipo === 'pa') {
+                    input.value = mascararPressaoMae(input.value);
+                } else if (input.dataset.tipo === 'temperatura') {
+                    input.value = mascararTemperaturaMae(input.value);
                 }
 
                 // Depois do primeiro erro, revalida a cada tecla para o aviso sumir assim que corrigir.
@@ -11796,6 +12027,608 @@
         });
 
         // ============================================
+        // MÃE (registros diários de saúde, mae-service)
+        // ============================================
+        // Um registro por dia, lançado de uma vez à noite, com pressão, frequência
+        // cardíaca, temperatura e oxigenação de manhã, tarde e noite. Os dados não são
+        // de um usuário: todo mundo com ROLE_MAE vê os mesmos dias. A tela mostra um mês
+        // (o dia mais recente primeiro); a exportação gera imagens do mês, um dia por
+        // linha (do primeiro ao último), desenhadas num canvas.
+
+        const TURNOS_MAE = [['manha', 'Manhã'], ['tarde', 'Tarde'], ['noite', 'Noite']];
+        const DIAS_SEMANA_MAE = ['dom', 'seg', 'ter', 'qua', 'qui', 'sex', 'sáb'];
+        const EXPORTACOES_MAE = {
+            pa: { titulo: 'Pressão arterial', arquivo: 'pressao-arterial', valor: t => t.pa },
+            fc: { titulo: 'Frequência cardíaca (bpm)', arquivo: 'frequencia-cardiaca', valor: t => t.fc },
+            temperatura: { titulo: 'Temperatura (°C)', arquivo: 'temperatura', valor: t => formatarTemperaturaMae(t.temperatura) },
+            oxigenacao: { titulo: 'Oxigenação (%)', arquivo: 'oxigenacao', valor: t => t.oxigenacao },
+            geral: { titulo: 'Diurese, dejeções e observações', arquivo: 'diurese-dejecoes-observacoes' }
+        };
+
+        function mostrarAlertaMae(mensagem, tipo = 'success') {
+            const alerta = document.getElementById('mae-alerta');
+            alerta.className = `alert alert-${tipo}`;
+            alerta.textContent = mensagem;
+            show('mae-alerta');
+            sumirSeSucesso(alerta);
+        }
+
+        function mostrarAlertaDiaMae(mensagem) {
+            const alerta = document.getElementById('mae-dia-alerta');
+            alerta.className = 'alert alert-danger';
+            alerta.textContent = mensagem;
+            show('mae-dia-alerta');
+            sumirSeSucesso(alerta);
+        }
+
+        // "13,8" ou "13 8" vira "13/8": no teclado numérico do iPhone não há barra.
+        function mascararPressaoMae(valor) {
+            const partes = valor.replace(/\D+/g, '/').replace(/^\//, '').split('/');
+            return partes.length === 1 ? partes[0].slice(0, 3) : `${partes[0].slice(0, 3)}/${partes[1].slice(0, 3)}`;
+        }
+
+        function mascararTemperaturaMae(valor) {
+            const [inteiro, ...resto] = valor.replace(/\./g, ',').replace(/[^\d,]/g, '').split(',');
+            return resto.length ? `${inteiro.slice(0, 2)},${resto.join('').slice(0, 2)}` : inteiro.slice(0, 2);
+        }
+
+        function formatarTemperaturaMae(valor) {
+            if (valor === null || valor === undefined) return '';
+            return Number(valor).toLocaleString('pt-BR', { minimumFractionDigits: 1, maximumFractionDigits: 2 });
+        }
+
+        function textoMae(valor) {
+            return valor === null || valor === undefined || valor === '' ? '' : String(valor);
+        }
+
+        function textoDejecoesMae(valor) {
+            return valor === true ? 'Sim' : valor === false ? 'Não' : '';
+        }
+
+        function isoParaDataMae(iso) {
+            const [ano, mes, dia] = iso.split('-').map(Number);
+            return new Date(ano, mes - 1, dia);
+        }
+
+        function dataParaIsoMae(data) {
+            return `${data.getFullYear()}-${String(data.getMonth() + 1).padStart(2, '0')}-${String(data.getDate()).padStart(2, '0')}`;
+        }
+
+        // "sex, 27/11"
+        function rotuloDiaMae(iso) {
+            const data = isoParaDataMae(iso);
+            return `${DIAS_SEMANA_MAE[data.getDay()]}, ${iso.slice(8, 10)}/${iso.slice(5, 7)}`;
+        }
+
+        function tituloMesMae() {
+            return `${MESES[maeMes.mes - 1]} de ${maeMes.ano}`;
+        }
+
+        function limparAbaMae() {
+            const hoje = new Date();
+            maeMes = { ano: hoje.getFullYear(), mes: hoje.getMonth() + 1 };
+            maeRegistros = [];
+            maeDiaEmEdicao = null;
+            document.getElementById('mae-titulo-mes').textContent = tituloMesMae();
+            document.getElementById('mae-contador').textContent = '';
+            document.getElementById('mae-dias').innerHTML = '<div class="col-12 text-muted">Nenhum dado carregado.</div>';
+            document.getElementById('mae-mes-proximo').disabled = true;
+        }
+
+        async function carregarMaeDashboard() {
+            const hoje = new Date();
+            if (!maeMes) maeMes = { ano: hoje.getFullYear(), mes: hoje.getMonth() + 1 };
+            document.getElementById('mae-titulo-mes').textContent = tituloMesMae();
+            // Não há o que ver depois do mês de hoje: a data não pode ser no futuro.
+            document.getElementById('mae-mes-proximo').disabled =
+                maeMes.ano * 12 + maeMes.mes >= hoje.getFullYear() * 12 + hoje.getMonth() + 1;
+            // Troca de mês: limpa antes de buscar, para não mostrar o mês novo com os dias do anterior.
+            maeRegistros = [];
+            document.getElementById('mae-dias').innerHTML = '<div class="col-12 text-muted">Carregando...</div>';
+            document.getElementById('mae-contador').textContent = '';
+            const mes = { ...maeMes };
+            const registros = await apiRequest({ url: `${MAE_URL}/registros?ano=${mes.ano}&mes=${mes.mes}` }) || [];
+            if (mes.ano !== maeMes.ano || mes.mes !== maeMes.mes) return; // outro mês já foi pedido
+            maeRegistros = registros;
+            renderizarMae();
+        }
+
+        // Dias do mês até hoje (ou até o fim, num mês passado) que ficaram sem lançamento.
+        function diasSemLancamentoMae() {
+            const hoje = new Date();
+            const ultimo = new Date(maeMes.ano, maeMes.mes, 0).getDate();
+            const mesAtual = maeMes.ano === hoje.getFullYear() && maeMes.mes === hoje.getMonth() + 1;
+            const ate = mesAtual ? hoje.getDate() : ultimo;
+            const lancados = new Set(maeRegistros.map(r => Number(r.data.slice(8, 10))));
+            const faltando = [];
+            for (let dia = 1; dia <= ate; dia++) {
+                if (!lancados.has(dia)) faltando.push(String(dia).padStart(2, '0'));
+            }
+            return faltando;
+        }
+
+        function renderizarMae() {
+            const lista = document.getElementById('mae-dias');
+            const total = maeRegistros.length;
+            const faltando = diasSemLancamentoMae();
+            let contador = total === 1 ? '1 dia lançado' : `${total} dias lançados`;
+            // Num mês sem nenhum dia, a lista de faltantes seria o mês inteiro.
+            if (total && faltando.length) {
+                contador += ` · sem lançamento: ${faltando.join(', ')}`;
+            }
+            document.getElementById('mae-contador').textContent = contador;
+
+            if (!total) {
+                lista.innerHTML = '<div class="col-12 text-muted">Nenhum dia lançado neste mês.</div>';
+                return;
+            }
+
+            lista.innerHTML = [...maeRegistros].reverse().map(registro => {
+                const linhas = TURNOS_MAE.map(([chave, nome]) => {
+                    const t = registro[chave] || {};
+                    return `<tr><td>${nome}</td><td>${escapeHtml(textoMae(t.pa)) || '—'}</td><td>${textoMae(t.fc) || '—'}</td>
+                        <td>${formatarTemperaturaMae(t.temperatura) || '—'}</td><td>${t.oxigenacao != null ? `${t.oxigenacao}%` : '—'}</td></tr>`;
+                }).join('');
+                const resumo = [
+                    registro.diurese != null ? `Diurese ${registro.diurese}` : '',
+                    registro.dejecoes != null ? `Dejeções ${textoDejecoesMae(registro.dejecoes).toLowerCase()}` : ''
+                ].filter(Boolean).join(' · ');
+                const observacoes = registro.observacoes
+                    ? `<div class="mae-dia-observacoes">${escapeHtml(registro.observacoes)}</div>` : '';
+                return `<div class="col-12 col-md-6 col-xl-4">
+                    <button type="button" class="mae-dia" data-dia-mae="${escapeHtml(registro.data)}">
+                        <div class="mae-dia-cabecalho"><strong>${rotuloDiaMae(registro.data)}</strong><span class="small-muted">${resumo}</span></div>
+                        <table>
+                            <thead><tr><th></th><th>Pressão</th><th>FC</th><th>Temp.</th><th>Sat.</th></tr></thead>
+                            <tbody>${linhas}</tbody>
+                        </table>
+                        ${observacoes}
+                    </button>
+                </div>`;
+            }).join('');
+        }
+
+        function mudarMesMae(passo) {
+            const indice = maeMes.ano * 12 + (maeMes.mes - 1) + passo;
+            maeMes = { ano: Math.floor(indice / 12), mes: indice % 12 + 1 };
+            carregarSomenteMae();
+        }
+
+        async function carregarSomenteMae() {
+            try {
+                await carregarMaeDashboard();
+            } catch (error) {
+                console.error(error);
+                if (String(error.message || '').includes('Sessão expirada')) {
+                    limparSessaoCompleta();
+                    mostrarLogin();
+                    setLoginError('Sua sessão expirou. Faça login novamente.');
+                    return;
+                }
+                mostrarAlertaMae(error.message || 'Erro ao carregar os dias.', 'danger');
+            }
+        }
+
+        // ----- Formulário do dia -----
+
+        function montarTurnosMae() {
+            const campo = (turno, nome, rotulo, atributos) => `
+                <div class="col-3">
+                    <label for="mae-${turno}-${nome}" class="form-label small mb-1">${rotulo}</label>
+                    <input type="text" class="form-control" id="mae-${turno}-${nome}" autocomplete="off" ${atributos}>
+                    <div class="invalid-feedback"></div>
+                </div>`;
+            document.getElementById('mae-turnos').innerHTML = TURNOS_MAE.map(([turno, nome]) => `
+                <div class="mae-turno-titulo">${nome}</div>
+                <div class="row g-2">
+                    ${campo(turno, 'pa', 'Pressão', 'data-tipo="pa" inputmode="decimal" maxlength="7"')}
+                    ${campo(turno, 'fc', 'FC', 'data-tipo="inteiro-opcional" data-minimo="20" data-maximo="250" inputmode="numeric" maxlength="3"')}
+                    ${campo(turno, 'temperatura', 'Temp.', 'data-tipo="temperatura" inputmode="decimal" maxlength="5"')}
+                    ${campo(turno, 'oxigenacao', 'Sat. O₂', 'data-tipo="inteiro-opcional" data-minimo="50" data-maximo="100" inputmode="numeric" maxlength="3"')}
+                </div>`).join('');
+        }
+
+        function abrirDiaMae(iso) {
+            const registro = iso ? maeRegistros.find(r => r.data === iso) : null;
+            maeDiaEmEdicao = registro;
+            const form = document.getElementById('form-mae');
+            form.reset();
+            form.querySelectorAll('[data-tipo]').forEach(input => marcarCampo(input, null));
+            hide('mae-dia-alerta');
+
+            const data = document.getElementById('mae-data');
+            data.value = formatarDataISO(registro ? registro.data : dataParaIsoMae(new Date()));
+            // O dia é a chave do registro: na edição não muda (para trocar, exclua e lance de novo).
+            data.disabled = Boolean(registro);
+            data.closest('.campo-data').querySelector('[data-calendario]').disabled = Boolean(registro);
+            document.getElementById('modal-mae-dia-label').textContent =
+                registro ? `Dia ${formatarDataISO(registro.data)}` : 'Novo dia';
+            document.getElementById('mae-dia-excluir').classList.toggle('hidden', !registro);
+
+            if (registro) {
+                TURNOS_MAE.forEach(([turno]) => {
+                    const t = registro[turno] || {};
+                    document.getElementById(`mae-${turno}-pa`).value = textoMae(t.pa);
+                    document.getElementById(`mae-${turno}-fc`).value = textoMae(t.fc);
+                    document.getElementById(`mae-${turno}-temperatura`).value = formatarTemperaturaMae(t.temperatura);
+                    document.getElementById(`mae-${turno}-oxigenacao`).value = textoMae(t.oxigenacao);
+                });
+                document.getElementById('mae-diurese').value = textoMae(registro.diurese);
+                document.getElementById('mae-observacoes').value = registro.observacoes || '';
+            }
+            const dejecoes = registro?.dejecoes === true ? 'sim' : registro?.dejecoes === false ? 'nao' : 'vazio';
+            document.getElementById(`mae-dejecoes-${dejecoes}`).checked = true;
+
+            bootstrap.Modal.getOrCreateInstance(document.getElementById('modal-mae-dia')).show();
+        }
+
+        function corpoDiaMae() {
+            const valor = id => document.getElementById(id).value.trim();
+            const numero = id => valor(id) === '' ? null : Number(valor(id).replace(',', '.'));
+            const corpo = {
+                diurese: numero('mae-diurese'),
+                dejecoes: { true: true, false: false }[document.querySelector('input[name="mae-dejecoes"]:checked')?.value] ?? null,
+                observacoes: valor('mae-observacoes') || null
+            };
+            TURNOS_MAE.forEach(([turno]) => {
+                corpo[turno] = {
+                    pa: valor(`mae-${turno}-pa`) || null,
+                    fc: numero(`mae-${turno}-fc`),
+                    temperatura: numero(`mae-${turno}-temperatura`),
+                    oxigenacao: numero(`mae-${turno}-oxigenacao`)
+                };
+            });
+            return corpo;
+        }
+
+        async function salvarDiaMae() {
+            const form = document.getElementById('form-mae');
+            let primeiroInvalido = null;
+            form.querySelectorAll('input[data-tipo]:not(:disabled)').forEach(input => {
+                const mensagem = validarCampo(input);
+                marcarCampo(input, mensagem);
+                if (mensagem && !primeiroInvalido) primeiroInvalido = input;
+            });
+            if (primeiroInvalido) {
+                primeiroInvalido.focus();
+                return;
+            }
+
+            const corpo = corpoDiaMae();
+            const iso = maeDiaEmEdicao
+                ? maeDiaEmEdicao.data
+                : dataParaIsoMae(parseDataBR(document.getElementById('mae-data').value.trim()));
+            const botao = document.getElementById('mae-dia-salvar');
+            botao.disabled = true;
+            try {
+                if (maeDiaEmEdicao) {
+                    await apiRequest({ url: `${MAE_URL}/registros/${iso}`, method: 'PUT', body: corpo });
+                } else {
+                    await apiRequest({ url: `${MAE_URL}/registros`, method: 'POST', body: { ...corpo, data: iso } });
+                }
+                bootstrap.Modal.getInstance(document.getElementById('modal-mae-dia')).hide();
+                const [ano, mes] = iso.split('-').map(Number);
+                maeMes = { ano, mes };
+                await carregarSomenteMae();
+                mostrarAlertaMae(`Dia ${formatarDataISO(iso)} salvo.`);
+            } catch (error) {
+                mostrarAlertaDiaMae(error.message || 'Erro ao salvar o dia.');
+            } finally {
+                botao.disabled = false;
+            }
+        }
+
+        async function excluirDiaMae() {
+            if (!maeDiaEmEdicao) return;
+            const iso = maeDiaEmEdicao.data;
+            if (!confirm(`Excluir o dia ${formatarDataISO(iso)}? Não tem como desfazer.`)) return;
+            try {
+                await apiRequest({ url: `${MAE_URL}/registros/${iso}`, method: 'DELETE' });
+                bootstrap.Modal.getInstance(document.getElementById('modal-mae-dia')).hide();
+                await carregarSomenteMae();
+                mostrarAlertaMae(`Dia ${formatarDataISO(iso)} excluído.`);
+            } catch (error) {
+                mostrarAlertaDiaMae(error.message || 'Erro ao excluir o dia.');
+            }
+        }
+
+        // ----- Exportação em imagem -----
+        // As imagens são para ver no celular: 430 px de largura (a do iPhone), desenhadas
+        // em 3x (1290 px, a resolução da tela) e com no máximo uma tela de altura sempre
+        // que dá. Numa imagem mais larga o celular encolhe tudo para caber e o texto fica
+        // ilegível; foi o que aconteceu com a primeira versão (640 e 960 px).
+        // O Safari do iPhone não desenha canvas acima de ~16,7 milhões de pixels (sai em
+        // branco): numa imagem muito alta a escala cai só o necessário (maxPixels).
+        const IMAGEM_MAE = { largura: 430, escala: 3, margem: 16, topo: 74, rodape: 34, maxPixels: 16000000 };
+
+        function fonteImagemMae(peso, tamanho) {
+            return `${peso} ${tamanho}px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif`;
+        }
+
+        // Quebra o texto em linhas que cabem na largura, respeitando as quebras do próprio texto.
+        function quebrarLinhasMae(ctx, texto, largura) {
+            const linhas = [];
+            String(texto).split(/\r?\n/).forEach(paragrafo => {
+                let linha = '';
+                paragrafo.split(/\s+/).filter(Boolean).forEach(palavra => {
+                    // Palavra maior que a largura: corta em pedaços.
+                    while (ctx.measureText(palavra).width > largura) {
+                        let corte = palavra.length - 1;
+                        while (corte > 1 && ctx.measureText(palavra.slice(0, corte)).width > largura) corte--;
+                        if (linha) { linhas.push(linha); linha = ''; }
+                        linhas.push(palavra.slice(0, corte));
+                        palavra = palavra.slice(corte);
+                    }
+                    const tentativa = linha ? `${linha} ${palavra}` : palavra;
+                    if (ctx.measureText(tentativa).width > largura && linha) {
+                        linhas.push(linha);
+                        linha = palavra;
+                    } else {
+                        linha = tentativa;
+                    }
+                });
+                if (linha) linhas.push(linha);
+            });
+            return linhas;
+        }
+
+        // Canvas com título, mês e rodapé; devolve o contexto já na escala e o y onde o
+        // conteúdo começa.
+        function paginaImagemMae(titulo, subtitulo, alturaConteudo) {
+            const { largura, margem, topo, rodape, maxPixels } = IMAGEM_MAE;
+            const altura = topo + alturaConteudo + rodape;
+            const escala = Math.min(IMAGEM_MAE.escala, Math.sqrt(maxPixels / (largura * altura)));
+            const canvas = document.createElement('canvas');
+            canvas.width = largura * escala;
+            canvas.height = altura * escala;
+            const ctx = canvas.getContext('2d');
+            ctx.scale(escala, escala);
+            ctx.fillStyle = '#ffffff';
+            ctx.fillRect(0, 0, largura, altura);
+            ctx.textBaseline = 'alphabetic';
+            ctx.textAlign = 'left';
+            ctx.fillStyle = '#212529';
+            ctx.font = fonteImagemMae(700, 19);
+            ctx.fillText(titulo, margem, margem + 20);
+            ctx.fillStyle = '#6c757d';
+            ctx.font = fonteImagemMae(400, 14);
+            ctx.fillText(subtitulo, margem, margem + 42);
+
+            ctx.fillStyle = '#868e96';
+            ctx.font = fonteImagemMae(400, 11);
+            const agora = new Date().toLocaleString('pt-BR', { dateStyle: 'short', timeStyle: 'short', timeZone: 'America/Sao_Paulo' });
+            ctx.fillText(`Gerado em ${agora.replace(', ', ' às ')}`, margem, altura - 12);
+            return { canvas, ctx, y: topo };
+        }
+
+        function linhaDivisoriaMae(ctx, y, inicio, fim) {
+            ctx.strokeStyle = '#dee2e6';
+            ctx.lineWidth = 1;
+            ctx.beginPath();
+            ctx.moveTo(inicio, y - 0.5);
+            ctx.lineTo(fim, y - 0.5);
+            ctx.stroke();
+        }
+
+        // Uma medição (pressão, FC, temperatura ou oxigenação): dia por linha e os turnos
+        // nas colunas. Um mês de 31 dias cabe numa tela.
+        function imagemMedicaoMae(tipo) {
+            const config = EXPORTACOES_MAE[tipo];
+            const { largura, margem } = IMAGEM_MAE;
+            const larguraTabela = largura - 2 * margem;
+            const alturaCabecalho = 30;
+            const alturaLinha = 26;
+            const larguraDia = 104;
+            const larguraTurno = (larguraTabela - larguraDia) / 3;
+            const { canvas, ctx, y: topo } = paginaImagemMae(config.titulo, tituloMesMae(),
+                alturaCabecalho + maeRegistros.length * alturaLinha);
+            const centro = i => margem + larguraDia + larguraTurno * i + larguraTurno / 2;
+
+            ctx.fillStyle = '#e9ecef';
+            ctx.fillRect(margem, topo, larguraTabela, alturaCabecalho);
+            ctx.fillStyle = '#212529';
+            ctx.font = fonteImagemMae(600, 14);
+            ctx.textBaseline = 'middle';
+            ctx.textAlign = 'left';
+            ctx.fillText('Dia', margem + 8, topo + alturaCabecalho / 2);
+            ctx.textAlign = 'center';
+            TURNOS_MAE.forEach(([, nome], i) => ctx.fillText(nome, centro(i), topo + alturaCabecalho / 2));
+
+            let y = topo + alturaCabecalho;
+            maeRegistros.forEach((registro, n) => {
+                if (n % 2) {
+                    ctx.fillStyle = '#f1f3f5';
+                    ctx.fillRect(margem, y, larguraTabela, alturaLinha);
+                }
+                const meio = y + alturaLinha / 2;
+                ctx.fillStyle = '#212529';
+                ctx.textAlign = 'left';
+                ctx.font = fonteImagemMae(600, 15);
+                ctx.fillText(rotuloDiaMae(registro.data), margem + 8, meio);
+                ctx.textAlign = 'center';
+                ctx.font = fonteImagemMae(400, 16);
+                TURNOS_MAE.forEach(([turno], i) => {
+                    const valor = textoMae(config.valor(registro[turno] || {}));
+                    ctx.fillStyle = valor ? '#212529' : '#adb5bd';
+                    ctx.fillText(valor || '—', centro(i), meio);
+                });
+                y += alturaLinha;
+            });
+            ctx.strokeStyle = '#dee2e6';
+            ctx.lineWidth = 1;
+            ctx.strokeRect(margem + 0.5, topo + 0.5, larguraTabela - 1, y - topo - 1);
+            return canvas;
+        }
+
+        // Diurese, dejeções e observações: tabela larga (960 px, em 2x), um dia por linha e
+        // a observação quebrada dentro da coluna. É o formato da primeira versão, que o
+        // Guilherme preferiu para esta imagem; as das medições ficaram no formato de celular.
+        function imagemGeralMae() {
+            const largura = 960;
+            const margem = 28;
+            const larguraTabela = largura - margem * 2;
+            const colunas = [
+                { titulo: 'Dia', largura: 110, alinhar: 'left' },
+                { titulo: 'Diurese', largura: 90, alinhar: 'center' },
+                { titulo: 'Dejeções', largura: 100, alinhar: 'center' },
+                { titulo: 'Observações', largura: larguraTabela - 300, alinhar: 'left' }
+            ];
+            const preenchimento = 8;
+            const alturaTextoLinha = 20;
+            const alturaCabecalho = 34;
+            const topoTabela = margem + 60;
+
+            const medidor = document.createElement('canvas').getContext('2d');
+            medidor.font = fonteImagemMae(400, 15);
+            const linhas = maeRegistros.map(r => {
+                const observacoes = r.observacoes
+                    ? quebrarLinhasMae(medidor, r.observacoes, colunas[3].largura - 2 * preenchimento) : [];
+                return {
+                    celulas: [rotuloDiaMae(r.data), textoMae(r.diurese), textoDejecoesMae(r.dejecoes), observacoes],
+                    altura: Math.max(32, observacoes.length * alturaTextoLinha + 2 * preenchimento - 4)
+                };
+            });
+            const altura = topoTabela + alturaCabecalho + linhas.reduce((soma, l) => soma + l.altura, 0) + 44;
+
+            // Mesmo limite de pixels do Safari do iPhone das outras imagens.
+            const escala = Math.min(2, Math.sqrt(IMAGEM_MAE.maxPixels / (largura * altura)));
+            const canvas = document.createElement('canvas');
+            canvas.width = largura * escala;
+            canvas.height = altura * escala;
+            const ctx = canvas.getContext('2d');
+            ctx.scale(escala, escala);
+            ctx.fillStyle = '#ffffff';
+            ctx.fillRect(0, 0, largura, altura);
+
+            ctx.textBaseline = 'alphabetic';
+            ctx.textAlign = 'left';
+            ctx.fillStyle = '#212529';
+            ctx.font = fonteImagemMae(700, 20);
+            ctx.fillText(EXPORTACOES_MAE.geral.titulo, margem, margem + 18);
+            ctx.fillStyle = '#6c757d';
+            ctx.font = fonteImagemMae(400, 15);
+            ctx.fillText(tituloMesMae(), margem, margem + 42);
+
+            const xs = [];
+            colunas.reduce((x, c) => { xs.push(x); return x + c.largura; }, margem);
+            const escreverCelula = (texto, i, y, alturaCelula) => {
+                const c = colunas[i];
+                ctx.textAlign = c.alinhar;
+                const x = c.alinhar === 'center' ? xs[i] + c.largura / 2 : xs[i] + preenchimento;
+                if (Array.isArray(texto)) {
+                    // Bloco centrado na linha, alinhado às outras células quando tem uma linha só.
+                    const primeira = y + alturaCelula / 2 - (texto.length - 1) * alturaTextoLinha / 2;
+                    texto.forEach((linha, n) => ctx.fillText(linha, x, primeira + n * alturaTextoLinha));
+                } else {
+                    ctx.fillText(texto || '—', x, y + alturaCelula / 2);
+                }
+            };
+
+            ctx.textBaseline = 'middle';
+            ctx.fillStyle = '#e9ecef';
+            ctx.fillRect(margem, topoTabela, larguraTabela, alturaCabecalho);
+            ctx.fillStyle = '#212529';
+            ctx.font = fonteImagemMae(600, 15);
+            colunas.forEach((c, i) => escreverCelula(c.titulo, i, topoTabela, alturaCabecalho));
+
+            let y = topoTabela + alturaCabecalho;
+            linhas.forEach((linha, n) => {
+                if (n % 2) {
+                    ctx.fillStyle = '#f8f9fa';
+                    ctx.fillRect(margem, y, larguraTabela, linha.altura);
+                }
+                ctx.fillStyle = '#212529';
+                linha.celulas.forEach((texto, i) => {
+                    ctx.font = fonteImagemMae(i === 0 ? 600 : 400, 15);
+                    escreverCelula(Array.isArray(texto) && !texto.length ? '' : texto, i, y, linha.altura);
+                });
+                y += linha.altura;
+                linhaDivisoriaMae(ctx, y, margem, margem + larguraTabela);
+            });
+            ctx.strokeStyle = '#dee2e6';
+            ctx.lineWidth = 1;
+            ctx.strokeRect(margem + 0.5, topoTabela + 0.5, larguraTabela - 1, y - topoTabela - 1);
+
+            ctx.fillStyle = '#868e96';
+            ctx.font = fonteImagemMae(400, 12);
+            ctx.textAlign = 'left';
+            ctx.textBaseline = 'alphabetic';
+            const agora = new Date().toLocaleString('pt-BR', { dateStyle: 'short', timeStyle: 'short', timeZone: 'America/Sao_Paulo' });
+            ctx.fillText(`Gerado em ${agora.replace(', ', ' às ')}`, margem, y + 26);
+            return canvas;
+        }
+
+        // Síncrono de propósito (toDataURL, não toBlob): o compartilhamento do iPhone só
+        // abre dentro do clique, e um await antes dele perde esse vínculo.
+        function arquivoImagemMae(tipo) {
+            const canvas = tipo === 'geral' ? imagemGeralMae() : imagemMedicaoMae(tipo);
+            const dados = canvas.toDataURL('image/png');
+            const binario = atob(dados.split(',')[1]);
+            const bytes = new Uint8Array(binario.length);
+            for (let i = 0; i < binario.length; i++) bytes[i] = binario.charCodeAt(i);
+            const mes = `${maeMes.ano}-${String(maeMes.mes).padStart(2, '0')}`;
+            return new File([bytes], `mae-${EXPORTACOES_MAE[tipo].arquivo}-${mes}.png`, { type: 'image/png' });
+        }
+
+        function baixarArquivoMae(arquivo) {
+            const url = URL.createObjectURL(arquivo);
+            const link = document.createElement('a');
+            link.href = url;
+            link.download = arquivo.name;
+            document.body.appendChild(link);
+            link.click();
+            link.remove();
+            // Com folga: o navegador ainda pode estar lendo o arquivo.
+            setTimeout(() => URL.revokeObjectURL(url), 60000);
+        }
+
+        // Um de cada vez, espaçados. Vários cliques de download no mesmo instante fazem o
+        // Safari e o Chrome ficarem só com o último (cada um cancela o anterior), e era
+        // isso que acontecia no "Todas": só vinha diurese, dejeções e observações.
+        const INTERVALO_DOWNLOADS_MAE_MS = 800;
+
+        function baixarArquivosMae(arquivos) {
+            arquivos.forEach((arquivo, i) => setTimeout(() => baixarArquivoMae(arquivo), i * INTERVALO_DOWNLOADS_MAE_MS));
+        }
+
+        // No celular abre o compartilhar (salvar na galeria, WhatsApp...); no computador baixa.
+        function exportarImagensMae(tipo) {
+            if (!maeRegistros.length) {
+                mostrarAlertaMae('Nenhum dia lançado neste mês para exportar.', 'warning');
+                return;
+            }
+            const tipos = tipo === 'todas' ? Object.keys(EXPORTACOES_MAE) : [tipo];
+            const arquivos = tipos.map(arquivoImagemMae);
+            const celular = window.matchMedia('(pointer: coarse)').matches;
+            if (celular && navigator.canShare?.({ files: arquivos })) {
+                navigator.share({ files: arquivos, title: `Mãe · ${tituloMesMae()}` }).catch(error => {
+                    if (error.name !== 'AbortError') baixarArquivosMae(arquivos);
+                });
+                return;
+            }
+            baixarArquivosMae(arquivos);
+        }
+
+        montarTurnosMae();
+
+        document.getElementById('mae-mes-anterior').addEventListener('click', () => mudarMesMae(-1));
+        document.getElementById('mae-mes-proximo').addEventListener('click', () => mudarMesMae(1));
+        document.getElementById('btn-novo-dia-mae').addEventListener('click', () => abrirDiaMae(null));
+        document.getElementById('mae-dias').addEventListener('click', event => {
+            const dia = event.target.closest('[data-dia-mae]');
+            if (dia) abrirDiaMae(dia.dataset.diaMae);
+        });
+        document.getElementById('form-mae').addEventListener('submit', event => {
+            event.preventDefault();
+            salvarDiaMae();
+        });
+        document.getElementById('mae-dia-excluir').addEventListener('click', excluirDiaMae);
+        document.getElementById('tab-mae').addEventListener('click', event => {
+            const botao = event.target.closest('[data-exportar-mae]');
+            if (botao) exportarImagensMae(botao.dataset.exportarMae);
+        });
+
+        // ============================================
         // PONTO (espelho de ponto mensal, ponto-service)
         // ============================================
         // As horas chegam em minutos, com sinal, como o sistema de ponto da empresa
@@ -12266,7 +13099,7 @@
         const PERFIL_ADMIN = 'ROLE_ADMIN';
         const NOMES_PERFIS = {
             ROLE_ADMIN: 'Administração', ROLE_GASTOS: 'Gastos', ROLE_SAUDE: 'Saúde', ROLE_ENERGIA: 'Energia', ROLE_ENERGIA_LEITURA: 'Energia (leitura)',
-            ROLE_REMEDIOS: 'Remédios', ROLE_SALARIO: 'Salário', ROLE_SUPERMERCADO: 'Supermercado', ROLE_PONTO: 'Ponto', ROLE_LIVROS: 'Livros'
+            ROLE_REMEDIOS: 'Remédios', ROLE_SALARIO: 'Salário', ROLE_SUPERMERCADO: 'Supermercado', ROLE_PONTO: 'Ponto', ROLE_LIVROS: 'Livros', ROLE_MAE: 'Mãe'
         };
         // Perfis que não fazem sentido juntos: marcar um desmarca os outros do grupo.
         const PERFIS_EXCLUSIVOS = [['ROLE_ENERGIA', 'ROLE_ENERGIA_LEITURA']];
