@@ -361,14 +361,16 @@
         }
 
         .linha-folha,
-        .linha-compra {
+        .linha-compra,
+        .linha-conta-energia {
             cursor: pointer;
             transition: background-color .15s ease-in-out;
         }
 
         @media (hover: hover) {
             .linha-folha:hover,
-            .linha-compra:hover {
+            .linha-compra:hover,
+            .linha-conta-energia:hover {
                 background-color: #eef6ff !important;
             }
         }
@@ -5452,8 +5454,10 @@
                     <td class="text-end">${formatarMoedaBR(soma('valorTotal'))}</td>
                 </tr>`;
 
+            // Só quem grava (ROLE_ENERGIA) edita; a leitura vê a linha sem clique.
+            const editavel = perfisDoUsuario().has('ROLE_ENERGIA');
             tbody.innerHTML = contas.map(conta => `
-                <tr>
+                <tr${editavel ? ` class="linha-conta-energia" data-acompanhamento-id="${escapeHtml(conta.id ?? '')}" title="Clique para editar a conta"` : ''}>
                     <td>${formatarData(conta.inicio)}</td>
                     <td>${formatarData(conta.fim)}</td>
                     <td class="text-end">${kwhContaEnergia(conta.energiaGerada)}</td>
@@ -5527,6 +5531,7 @@
 
             preencherAnosEnergia(acompanhamentos);
             document.getElementById('energia-periodo-titulo').textContent = ano || 'Últimos 12 meses';
+            acompanhamentosEnergia = Array.isArray(acompanhamentos) ? acompanhamentos : [];
             renderizarContasEnergia(acompanhamentos, ano);
 
             const geracao12Ordenado = ordenarCrescente(geracao12Meses);
@@ -6017,6 +6022,11 @@
         // carga da aba Energia; a próxima conta começa no dia seguinte.
         let ultimoFimAcompanhamento = null;
 
+        // Todos os acompanhamentos da última carga da aba (a tabela abre a edição por
+        // eles) e o id do que está aberto no modal; null = novo.
+        let acompanhamentosEnergia = [];
+        let acompanhamentoEmEdicao = null;
+
         const REGEX_VALOR_MONETARIO = /^([1-9]\d{0,2}(\.\d{3})*(,\d{0,2})?|[1-9]\d*(,\d{0,2})?|0(,\d{0,2})?|(,\d{1,2})?)$/;
 
         function mostrarAlertaEnergia(mensagem, tipo = 'success') {
@@ -6217,6 +6227,8 @@
         }
 
         function abrirNovoAcompanhamento() {
+            acompanhamentoEmEdicao = null;
+            document.getElementById('modal-novo-acompanhamento-label').textContent = 'Novo acompanhamento';
             const form = document.getElementById('form-novo-acompanhamento');
             form.reset();
             form.querySelectorAll('input[data-tipo]').forEach(input => marcarCampo(input, null));
@@ -6241,6 +6253,33 @@
             bootstrap.Modal.getOrCreateInstance(modalElement).show();
         }
 
+        // O mesmo modal, preenchido com a conta da linha clicada. O serviço recalcula
+        // tudo o que é derivado (gerada, consumo, valores reais, totais) no PUT.
+        function abrirEditarAcompanhamento(id) {
+            const conta = acompanhamentosEnergia.find(item => String(item.id) === String(id));
+            if (!conta) return;
+
+            acompanhamentoEmEdicao = conta.id;
+            document.getElementById('modal-novo-acompanhamento-label').textContent = 'Editar acompanhamento';
+
+            const form = document.getElementById('form-novo-acompanhamento');
+            form.reset();
+            form.querySelectorAll('input[data-tipo]').forEach(input => marcarCampo(input, null));
+
+            document.getElementById('acompanhamento-inicio').value = formatarData(conta.inicio);
+            document.getElementById('acompanhamento-fim').value = formatarData(conta.fim);
+            ['energiaInjetada', 'energiaConsumidaConcessionaria'].forEach(campo => {
+                document.getElementById(`acompanhamento-${campo}`).value = String(conta[campo] ?? '');
+            });
+            ['tusd', 'te', 'bandeira', 'iluminacaoPublica', 'desconto', 'multa', 'juros'].forEach(campo => {
+                document.getElementById(`acompanhamento-${campo}`).value = mascararMoedaBR(Number(conta[campo] || 0).toFixed(2));
+            });
+
+            esconderAlertaAcompanhamento();
+            esconderAlertaEnergia();
+            bootstrap.Modal.getOrCreateInstance(document.getElementById('modal-novo-acompanhamento')).show();
+        }
+
         async function salvarAcompanhamento() {
             esconderAlertaAcompanhamento();
             if (!validarFormularioAcompanhamento()) return;
@@ -6258,10 +6297,13 @@
             botaoSalvar.textContent = 'Salvando...';
 
             try {
-                await apiRequest({ url: ENERGIA_ACOMPANHAMENTOS_URL, method: 'POST', body: dados });
+                const edicao = acompanhamentoEmEdicao != null;
+                await apiRequest(edicao
+                    ? { url: `${ENERGIA_ACOMPANHAMENTOS_URL}/${encodeURIComponent(acompanhamentoEmEdicao)}`, method: 'PUT', body: dados }
+                    : { url: ENERGIA_ACOMPANHAMENTOS_URL, method: 'POST', body: dados });
 
                 modal.hide();
-                mostrarAlertaEnergia(`Acompanhamento de ${dados.inicio} a ${dados.fim} cadastrado.`, 'success');
+                mostrarAlertaEnergia(`Acompanhamento de ${dados.inicio} a ${dados.fim} ${edicao ? 'atualizado' : 'cadastrado'}.`, 'success');
 
                 // Os cards e gráficos de Energia dependem do novo acompanhamento.
                 await carregarSomenteEnergia();
@@ -8185,6 +8227,11 @@
         document.getElementById('energia-ano').addEventListener('change', carregarSomenteEnergia);
 
         document.getElementById('btn-novo-acompanhamento').addEventListener('click', abrirNovoAcompanhamento);
+
+        document.getElementById('tabela-energia-contas-body').addEventListener('click', function(event) {
+            const linha = event.target.closest('tr[data-acompanhamento-id]');
+            if (linha) abrirEditarAcompanhamento(linha.getAttribute('data-acompanhamento-id'));
+        });
 
         document.getElementById('form-novo-acompanhamento').addEventListener('submit', async function(event) {
             event.preventDefault();
