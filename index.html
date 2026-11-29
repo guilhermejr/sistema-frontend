@@ -5301,6 +5301,29 @@
             });
         }
 
+        // Referências de pressão: 130 para a sistólica e 80 para a diastólica, tracejadas
+        // na cor da série correspondente e desenhadas por baixo das linhas de dados.
+        const linhasReferenciaPressao = {
+            id: 'linhasReferenciaPressao',
+            beforeDatasetsDraw(chart) {
+                const { ctx, chartArea, scales: { y } } = chart;
+                [[130, 0], [80, 1]].forEach(([valor, indice]) => {
+                    const posicao = y.getPixelForValue(valor);
+                    if (posicao < chartArea.top || posicao > chartArea.bottom) return;
+                    ctx.save();
+                    ctx.strokeStyle = chart.data.datasets[indice].borderColor;
+                    ctx.globalAlpha = 0.6;
+                    ctx.lineWidth = 1.5;
+                    ctx.setLineDash([6, 4]);
+                    ctx.beginPath();
+                    ctx.moveTo(chartArea.left, posicao);
+                    ctx.lineTo(chartArea.right, posicao);
+                    ctx.stroke();
+                    ctx.restore();
+                });
+            }
+        };
+
         // Pressão em mmHg: duas linhas, sistólica em cima e diastólica embaixo.
         function criarGraficoSaudePressoes(labels, sistolicas, diastolicas) {
             const ctx = document.getElementById('saude-pressoes');
@@ -5322,14 +5345,19 @@
                             }
                         },
                         // Sem começar do zero: as duas linhas ficariam espremidas no topo.
+                        // suggestedMin/Max garantem que as referências (130 e 80) apareçam
+                        // mesmo quando todas as aferições ficam longe delas.
                         y: {
                             ticks: {
                                 padding: 20
                             },
-                            grace: '10%'
+                            grace: '10%',
+                            suggestedMin: 75,
+                            suggestedMax: 135
                         }
                     }
-                }
+                },
+                plugins: [linhasReferenciaPressao]
             });
         }
 
