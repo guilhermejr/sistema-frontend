@@ -9930,6 +9930,24 @@
             return t.parcela ? t.totalParcelas - t.parcela + 1 : 1;
         }
 
+        // Campos de "criar a partir do banco": em Só no banco e, atrás de "Não é este", em
+        // Valor diferente e Escolher — quando a sugestão do sistema é outra compra.
+        function camposCriarConciliacaoGastos(t) {
+            return `<input type="text" class="form-control form-control-sm flex-grow-1" style="min-width: 12rem" id="gk-descricao-${t.id}" maxlength="255" value="${escapeHtml(t.descricao)}" aria-label="Descrição">
+                <select class="form-select form-select-sm w-auto mw-100" id="gk-categoria-${t.id}" aria-label="Categoria">${opcoesCategoriasGastos(t.tipo)}</select>
+                <button type="button" class="btn btn-sm btn-primary" data-gk-criar="${t.id}">Criar lançamento</button>
+                <button type="button" class="btn btn-sm btn-outline-secondary" data-gk-ignorar="${t.id}">Ignorar</button>`;
+        }
+
+        // Escondido até o "Não é este": a transação não é o lançamento sugerido.
+        function blocoOutroConciliacaoGastos(t) {
+            const parcelas = parcelasACriarGastos(t);
+            return `<div class="w-100 d-none" id="gk-outro-${t.id}">
+                    <div class="item-dica mb-1">Nenhum lançamento seu é esta transação: crie um a partir do banco ou ignore.${parcelas > 1 ? ` Vai criar ${parcelas} parcelas de ${formatarMoedaBR(t.valor)}, a primeira nesta fatura.` : ''}</div>
+                    <div class="d-flex flex-wrap gap-2">${camposCriarConciliacaoGastos(t)}</div>
+                </div>`;
+        }
+
         function renderizarConciliacaoGastos() {
             const conta = gastosConciliacao.tipo === 'conta';
             const { linhas, semPar } = gastosConciliacao.dados;
@@ -9967,7 +9985,9 @@
                     const c = l.candidatos[0];
                     return linhaConciliacaoGastos(l.transacao, `↔ ${textoLancamentoConciliacao(c)} · ${formatarMoedaBR(c.valor)}`,
                         `<button type="button" class="btn btn-sm btn-primary" data-gk-conciliar="${l.transacao.id}" data-item="${refConciliacao(c)}" data-corrigir="true">Corrigir para ${formatarMoedaBR(l.transacao.valor)}</button>
-                         <button type="button" class="btn btn-sm btn-outline-secondary" data-gk-conciliar="${l.transacao.id}" data-item="${refConciliacao(c)}" data-corrigir="false">Manter ${formatarMoedaBR(c.valor)}</button>`);
+                         <button type="button" class="btn btn-sm btn-outline-secondary" data-gk-conciliar="${l.transacao.id}" data-item="${refConciliacao(c)}" data-corrigir="false">Manter ${formatarMoedaBR(c.valor)}</button>
+                         <button type="button" class="btn btn-sm btn-outline-danger" data-gk-outro="${l.transacao.id}" aria-expanded="false" aria-controls="gk-outro-${l.transacao.id}">Não é este</button>
+                         ${blocoOutroConciliacaoGastos(l.transacao)}`);
                 }).join('')}</ul>`);
 
             const htmlEscolher = secaoConciliacaoGastos('Escolher', escolher.length, 'text-bg-info',
@@ -9975,7 +9995,9 @@
                 `<ul class="list-group list-group-flush lista-gastos">${escolher.map(l => linhaConciliacaoGastos(l.transacao, '',
                     `<select class="form-select form-select-sm w-auto mw-100" id="gk-escolha-${l.transacao.id}" aria-label="Lançamento">${l.candidatos.map(c =>
                         `<option value="${refConciliacao(c)}">${formatarDataISO(c.data).slice(0, 5)} · ${escapeHtml(c.descricao)}${c.recorrenciaId ? ' (fixa)' : ''}</option>`).join('')}</select>
-                     <button type="button" class="btn btn-sm btn-primary" data-gk-escolher="${l.transacao.id}">Ligar</button>`)).join('')}</ul>`);
+                     <button type="button" class="btn btn-sm btn-primary" data-gk-escolher="${l.transacao.id}">Ligar</button>
+                     <button type="button" class="btn btn-sm btn-outline-danger" data-gk-outro="${l.transacao.id}" aria-expanded="false" aria-controls="gk-outro-${l.transacao.id}">Nenhum destes</button>
+                     ${blocoOutroConciliacaoGastos(l.transacao)}`)).join('')}</ul>`);
 
             const htmlCriar = secaoConciliacaoGastos('Só no banco', criar.length, 'text-bg-danger',
                 conta ? 'Nada no sistema combina. Crie um lançamento (já realizado, na data do banco) ou ignore. Se for transferência entre suas contas ou pagamento de fatura, registre a movimentação no sistema e ela aparece aqui para ligar.'
@@ -9983,10 +10005,7 @@
                 `<ul class="list-group list-group-flush lista-gastos">${criar.map(l => {
                     const t = l.transacao, parcelas = parcelasACriarGastos(t);
                     return linhaConciliacaoGastos(t, parcelas > 1 ? `Vai criar ${parcelas} parcelas de ${formatarMoedaBR(t.valor)}, a primeira nesta fatura.` : '',
-                        `<input type="text" class="form-control form-control-sm flex-grow-1" style="min-width: 12rem" id="gk-descricao-${t.id}" maxlength="255" value="${escapeHtml(t.descricao)}" aria-label="Descrição">
-                         <select class="form-select form-select-sm w-auto mw-100" id="gk-categoria-${t.id}" aria-label="Categoria">${opcoesCategoriasGastos(t.tipo)}</select>
-                         <button type="button" class="btn btn-sm btn-primary" data-gk-criar="${t.id}">Criar lançamento</button>
-                         <button type="button" class="btn btn-sm btn-outline-secondary" data-gk-ignorar="${t.id}">Ignorar</button>`);
+                        camposCriarConciliacaoGastos(t));
                 }).join('')}</ul>`);
 
             // Só na conta: a saída tem o valor pendente exato de uma fatura não paga. Pagar a
@@ -11457,6 +11476,12 @@
                     .map(l => ({ transacaoId: l.transacao.id, ...(sugestao === 'CONCILIAR' ? corpoRefConciliacao(refConciliacao(l.candidatos[0])) : {}) }));
                 acaoConciliacaoGastos({ url: `${urlConciliacaoGastos()}/confirmar`, method: 'POST', body: { itens } },
                     `${itens.length} transaç${itens.length === 1 ? 'ão' : 'ões'} ${sugestao === 'CONCILIAR' ? 'confirmada' : 'ignorada'}${itens.length === 1 ? '' : 's'}.`, alvo);
+            } else if (alvo.dataset.gkOutro) {
+                const bloco = document.getElementById(`gk-outro-${alvo.dataset.gkOutro}`);
+                const abrir = bloco.classList.contains('d-none');
+                bloco.classList.toggle('d-none', !abrir);
+                alvo.setAttribute('aria-expanded', String(abrir));
+                if (abrir) document.getElementById(`gk-descricao-${alvo.dataset.gkOutro}`).focus();
             } else if (alvo.dataset.gkConciliar) {
                 acaoConciliacaoGastos({ url: `${transacoes}/${alvo.dataset.gkConciliar}/conciliar`, method: 'POST',
                     body: { ...corpoRefConciliacao(alvo.dataset.item), corrigirValor: alvo.dataset.corrigir === 'true' } },
