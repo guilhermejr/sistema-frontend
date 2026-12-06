@@ -695,6 +695,51 @@
             }
         }
 
+        /* Botão flutuante "Topo" da aba Saúde: aparece quando os cards já saíram da tela. */
+        .voltar-topo {
+            position: fixed;
+            right: calc(16px + env(safe-area-inset-right));
+            bottom: calc(16px + env(safe-area-inset-bottom));
+            z-index: 1030;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 8px 14px;
+            border: none;
+            border-radius: 999px;
+            background-color: #0d6efd;
+            color: #fff;
+            font-size: .9rem;
+            font-weight: 600;
+            box-shadow: 0 6px 18px rgba(13, 110, 253, .35);
+            opacity: 0;
+            transform: translateY(8px);
+            pointer-events: none;
+            transition: opacity .2s ease, transform .2s ease;
+        }
+
+        .voltar-topo.visivel {
+            opacity: 1;
+            transform: none;
+            pointer-events: auto;
+        }
+
+        .voltar-topo svg {
+            width: 14px;
+            height: 14px;
+        }
+
+        @media (hover: hover) {
+            .voltar-topo:hover {
+                background-color: #0b5ed7;
+            }
+        }
+
+        .voltar-topo:focus-visible {
+            outline: 2px solid #0d6efd;
+            outline-offset: 3px;
+        }
+
         .grafico-card.grafico-destacado {
             animation: grafico-destacado 1.4s ease-out;
         }
@@ -2242,6 +2287,11 @@
                         <canvas id="saude-sono-rem-medio"></canvas>
                     </div>
                 </div>
+
+                <button type="button" id="saude-voltar-topo" class="voltar-topo" aria-label="Voltar ao topo da Saúde" tabindex="-1">
+                    <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M8 15a.5.5 0 0 0 .5-.5V2.707l3.146 3.147a.5.5 0 0 0 .708-.708l-4-4a.5.5 0 0 0-.708 0l-4 4a.5.5 0 1 0 .708.708L7.5 2.707V14.5a.5.5 0 0 0 .5.5"/></svg>
+                    Topo
+                </button>
             </div>
         </div>
     </div>
@@ -11579,6 +11629,26 @@
         document.getElementById('tab-saude').addEventListener('click', function(event) {
             const card = event.target.closest('.card-ir-grafico');
             if (card) irParaGraficoSaude(card);
+        });
+
+        // Saúde: botão "Topo" aparece depois que o último card sai da tela
+        // (fora da aba Saúde o botão some junto com ela, que fica display:none).
+        const saudeVoltarTopo = document.getElementById('saude-voltar-topo');
+
+        function atualizarVoltarTopoSaude() {
+            const cards = document.querySelectorAll('#tab-saude .card-ir-grafico');
+            const ultimo = cards[cards.length - 1];
+            const visivel = !!ultimo && ultimo.getBoundingClientRect().bottom < 0;
+            saudeVoltarTopo.classList.toggle('visivel', visivel);
+            saudeVoltarTopo.tabIndex = visivel ? 0 : -1;
+        }
+
+        window.addEventListener('scroll', atualizarVoltarTopoSaude, { passive: true });
+        window.addEventListener('resize', atualizarVoltarTopoSaude);
+        document.getElementById('dashboardTabs').addEventListener('shown.bs.tab', atualizarVoltarTopoSaude);
+
+        saudeVoltarTopo.addEventListener('click', function() {
+            document.getElementById('dashboardTabs').scrollIntoView({ behavior: 'smooth', block: 'start' });
         });
 
         document.getElementById('tab-saude').addEventListener('keydown', function(event) {
