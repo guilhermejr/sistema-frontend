@@ -677,6 +677,33 @@
             cursor: pointer;
         }
 
+        /* Card de resumo que leva ao gráfico correspondente (aba Saúde). */
+        .card-ir-grafico {
+            cursor: pointer;
+            transition: transform .15s ease-in-out, box-shadow .15s ease-in-out;
+        }
+
+        .card-ir-grafico:focus-visible {
+            outline: 2px solid #0d6efd;
+            outline-offset: 2px;
+        }
+
+        @media (hover: hover) {
+            .card-ir-grafico:hover {
+                transform: translateY(-2px);
+                box-shadow: 0 10px 24px rgba(15, 23, 42, .12);
+            }
+        }
+
+        .grafico-card.grafico-destacado {
+            animation: grafico-destacado 1.4s ease-out;
+        }
+
+        @keyframes grafico-destacado {
+            0%, 40% { box-shadow: 0 0 0 3px rgba(13, 110, 253, .55); }
+            100% { box-shadow: var(--shadow-soft); }
+        }
+
         @media (hover: hover) {
             .item-clicavel:hover {
                 background-color: #eef6ff;
@@ -1973,7 +2000,7 @@
                     </div>
 
                     <div class="col-12 col-md-6 col-xl-3 mb-3">
-                        <div class="card card-resumo h-100">
+                        <div class="card card-resumo h-100 card-ir-grafico" data-grafico="saude-distancia" role="button" tabindex="0" aria-label="Ver gráfico: Distância total">
                             <div class="card-body d-flex align-items-center gap-3">
                                 <span class="icone-chip tom-azul"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 16s6-5.686 6-10A6 6 0 0 0 2 6c0 4.314 6 10 6 10m0-7a3 3 0 1 1 0-6 3 3 0 0 1 0 6"/></svg></span>
                                 <div class="text-start">
@@ -1985,7 +2012,7 @@
                     </div>
 
                     <div class="col-12 col-md-6 col-xl-3 mb-3">
-                        <div class="card card-resumo h-100">
+                        <div class="card card-resumo h-100 card-ir-grafico" data-grafico="saude-energia" role="button" tabindex="0" aria-label="Ver gráfico: Energia ativa">
                             <div class="card-body d-flex align-items-center gap-3">
                                 <span class="icone-chip tom-laranja"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 16c3.314 0 6-2 6-5.5 0-1.5-.5-4-2.5-6 .25 1.5-1.25 2-1.25 2C11 4 9 .5 6 0c.357 2 .5 4-2 6-1.25 1-2 2.729-2 4.5C2 14 4.686 16 8 16m0-1c-1.657 0-3-1-3-2.75 0-.75.25-2 1.25-3C6.125 10 7 10.5 7 10.5c-.375-1.25.5-3.25 2-3.5-.179 1-.25 2 1 3 .625.5 1 1.364 1 2.25C11 14 9.657 15 8 15"/></svg></span>
                                 <div class="text-start">
@@ -1997,7 +2024,7 @@
                     </div>
 
                     <div class="col-12 col-md-6 col-xl-3 mb-3">
-                        <div class="card card-resumo h-100">
+                        <div class="card card-resumo h-100 card-ir-grafico" data-grafico="saude-tempo" role="button" tabindex="0" aria-label="Ver gráfico: Tempo total de treino">
                             <div class="card-body d-flex align-items-center gap-3">
                                 <span class="icone-chip tom-roxo"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M6.5 0a.5.5 0 0 0 0 1H7v1.07A7.001 7.001 0 0 0 8 16a7 7 0 0 0 5.29-11.584l.013-.012.354-.354.353.354a.5.5 0 1 0 .707-.707l-1.414-1.415a.5.5 0 1 0-.707.707l.354.354-.354.354-.012.012A6.97 6.97 0 0 0 9 2.071V1h.5a.5.5 0 0 0 0-1zm2 5.6V9a.5.5 0 0 1-.5.5H4.5a.5.5 0 0 1 0-1h3V5.6a.5.5 0 1 1 1 0"/></svg></span>
                                 <div class="text-start">
@@ -2009,7 +2036,7 @@
                     </div>
 
                     <div class="col-12 col-md-6 col-xl-3 mb-3">
-                        <div class="card card-resumo h-100">
+                        <div class="card card-resumo h-100 card-ir-grafico" data-grafico="saude-treinos" role="button" tabindex="0" aria-label="Ver gráfico: Treinos por semana">
                             <div class="card-body d-flex align-items-center gap-3">
                                 <span class="icone-chip tom-ciano"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M4 .5a.5.5 0 0 0-1 0V1H2a2 2 0 0 0-2 2v1h16V3a2 2 0 0 0-2-2h-1V.5a.5.5 0 0 0-1 0V1H4zM16 14V5H0v9a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2M9.5 7h1a.5.5 0 0 1 .5.5v1a.5.5 0 0 1-.5.5h-1a.5.5 0 0 1-.5-.5v-1a.5.5 0 0 1 .5-.5m3 0h1a.5.5 0 0 1 .5.5v1a.5.5 0 0 1-.5.5h-1a.5.5 0 0 1-.5-.5v-1a.5.5 0 0 1 .5-.5M2 10.5a.5.5 0 0 1 .5-.5h1a.5.5 0 0 1 .5.5v1a.5.5 0 0 1-.5.5h-1a.5.5 0 0 1-.5-.5zm3.5-.5h1a.5.5 0 0 1 .5.5v1a.5.5 0 0 1-.5.5h-1a.5.5 0 0 1-.5-.5v-1a.5.5 0 0 1 .5-.5"/></svg></span>
                                 <div class="text-start">
@@ -2028,7 +2055,7 @@
                     </div>
 
                     <div class="col-12 col-md-6 col-xl-4 mb-3">
-                        <div class="card card-resumo h-100">
+                        <div class="card card-resumo h-100 card-ir-grafico" data-grafico="saude-tempo-pe" role="button" tabindex="0" aria-label="Ver gráfico: Tempo de pé">
                             <div class="card-body d-flex align-items-center gap-3">
                                 <span class="icone-chip tom-verde"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 3a1.5 1.5 0 1 0 0-3 1.5 1.5 0 0 0 0 3M6 6.75v8.5a.75.75 0 0 0 1.5 0V10.5a.5.5 0 0 1 1 0v4.75a.75.75 0 0 0 1.5 0v-8.5a.25.25 0 1 1 .5 0v2.5a.75.75 0 0 0 1.5 0V6.5a3 3 0 0 0-3-3H7a3 3 0 0 0-3 3v2.75a.75.75 0 0 0 1.5 0v-2.5a.25.25 0 0 1 .5 0"/></svg></span>
                                 <div class="text-start">
@@ -2040,7 +2067,7 @@
                     </div>
 
                     <div class="col-12 col-md-6 col-xl-4 mb-3">
-                        <div class="card card-resumo h-100">
+                        <div class="card card-resumo h-100 card-ir-grafico" data-grafico="saude-sol" role="button" tabindex="0" aria-label="Ver gráfico: Exposição ao sol">
                             <div class="card-body d-flex align-items-center gap-3">
                                 <span class="icone-chip tom-amarelo"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8M8 0a.5.5 0 0 1 .5.5v2a.5.5 0 0 1-1 0v-2A.5.5 0 0 1 8 0m0 13a.5.5 0 0 1 .5.5v2a.5.5 0 0 1-1 0v-2A.5.5 0 0 1 8 13m8-5a.5.5 0 0 1-.5.5h-2a.5.5 0 0 1 0-1h2a.5.5 0 0 1 .5.5M3 8a.5.5 0 0 1-.5.5h-2a.5.5 0 0 1 0-1h2A.5.5 0 0 1 3 8m10.657-5.657a.5.5 0 0 1 0 .707l-1.414 1.415a.5.5 0 1 1-.707-.708l1.414-1.414a.5.5 0 0 1 .707 0m-9.193 9.193a.5.5 0 0 1 0 .707L3.05 13.657a.5.5 0 0 1-.707-.707l1.414-1.414a.5.5 0 0 1 .707 0m9.193 2.121a.5.5 0 0 1-.707 0l-1.414-1.414a.5.5 0 0 1 .707-.707l1.414 1.414a.5.5 0 0 1 0 .707M4.464 4.465a.5.5 0 0 1-.707 0L2.343 3.05a.5.5 0 1 1 .707-.707l1.414 1.414a.5.5 0 0 1 0 .708"/></svg></span>
                                 <div class="text-start">
@@ -2052,7 +2079,7 @@
                     </div>
 
                     <div class="col-12 col-md-6 col-xl-4 mb-3">
-                        <div class="card card-resumo h-100">
+                        <div class="card card-resumo h-100 card-ir-grafico" data-grafico="saude-frequencia-cardiaca-repouso" role="button" tabindex="0" aria-label="Ver gráfico: Freq. cardíaca em repouso">
                             <div class="card-body d-flex align-items-center gap-3">
                                 <span class="icone-chip tom-vermelho"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M1.475 9C2.702 10.84 4.779 12.871 8 15c3.221-2.129 5.298-4.16 6.525-6H12a.5.5 0 0 1-.464-.314l-1.457-3.642-1.598 5.593a.5.5 0 0 1-.945.049L5.889 6.568l-1.473 2.21A.5.5 0 0 1 4 9z"/><path d="M.88 8C-2.427 1.68 4.41-2 7.823 1.143q.09.083.176.171a3 3 0 0 1 .176-.17C11.59-2 18.426 1.68 15.12 8h-2.783l-1.874-4.686a.5.5 0 0 0-.945.049L7.921 8.956 6.464 5.314a.5.5 0 0 0-.88-.091L3.732 8z"/></svg></span>
                                 <div class="text-start">
@@ -2064,7 +2091,7 @@
                     </div>
 
                     <div class="col-12 col-md-6 col-xl-4 mb-3">
-                        <div class="card card-resumo h-100">
+                        <div class="card card-resumo h-100 card-ir-grafico" data-grafico="saude-passos-medios-diarios" role="button" tabindex="0" aria-label="Ver gráfico: Passos diários">
                             <div class="card-body d-flex align-items-center gap-3">
                                 <span class="icone-chip tom-verde"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M9.5 1.5a1.5 1.5 0 1 1-3 0 1.5 1.5 0 0 1 3 0M6.44 3.752A.75.75 0 0 1 7 3.5h1.445c.742 0 1.32.643 1.243 1.38l-.43 4.083a1.8 1.8 0 0 1-.088.395l-.318.906.213.242a.8.8 0 0 1 .114.175l2 4.25a.75.75 0 1 1-1.357.638l-1.956-4.154-1.68-1.921A.75.75 0 0 1 6 8.96l.138-2.613-.435.489-.464 2.786a.75.75 0 1 1-1.48-.246l.5-3a.75.75 0 0 1 .18-.375l2-2.25Z"/><path d="M6.25 11.745v-1.418l1.204 1.375.261.524a.8.8 0 0 1-.12.231l-2.5 3.25a.75.75 0 1 1-1.19-.914zm4.22-4.215-.494-.494.205-1.843.006-.067 1.124 1.124h1.44a.75.75 0 0 1 0 1.5H11a.75.75 0 0 1-.531-.22Z"/></svg></span>
                                 <div class="text-start">
@@ -2076,7 +2103,7 @@
                     </div>
 
                     <div class="col-12 col-md-6 col-xl-4 mb-3">
-                        <div class="card card-resumo h-100">
+                        <div class="card card-resumo h-100 card-ir-grafico" data-grafico="saude-pesos" role="button" tabindex="0" aria-label="Ver gráfico: Último peso">
                             <div class="card-body d-flex align-items-center gap-3">
                                 <span class="icone-chip tom-ciano"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 1a2 2 0 0 1 2 2v.07h1.68a1.5 1.5 0 0 1 1.47 1.2l1.82 9.1A1.5 1.5 0 0 1 13.5 15h-11a1.5 1.5 0 0 1-1.47-1.8l1.82-9.1a1.5 1.5 0 0 1 1.47-1.2H6V3a2 2 0 0 1 2-2m0 1a1 1 0 0 0-1 1v.07h2V3a1 1 0 0 0-1-1"/></svg></span>
                                 <div class="text-start">
@@ -2088,7 +2115,7 @@
                     </div>
 
                     <div class="col-12 col-md-6 col-xl-4 mb-3">
-                        <div class="card card-resumo h-100">
+                        <div class="card card-resumo h-100 card-ir-grafico" data-grafico="saude-pressoes" role="button" tabindex="0" aria-label="Ver gráfico: Pressão arterial">
                             <div class="card-body d-flex align-items-center gap-3">
                                 <span class="icone-chip tom-vermelho"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M6 2a.5.5 0 0 1 .47.33L10 12.036l1.53-4.208A.5.5 0 0 1 12 7.5h3.5a.5.5 0 0 1 0 1h-3.15l-1.88 5.17a.5.5 0 0 1-.94 0L6 3.964 4.47 8.171A.5.5 0 0 1 4 8.5H.5a.5.5 0 0 1 0-1h3.15l1.88-5.17A.5.5 0 0 1 6 2"/></svg></span>
                                 <div class="text-start">
@@ -2102,7 +2129,7 @@
 
                 <div class="row mb-2">
                     <div class="col-12 col-md-6 col-xl-4 mb-3">
-                        <div class="card card-resumo h-100">
+                        <div class="card card-resumo h-100 card-ir-grafico" data-grafico="saude-sono-total-medio" role="button" tabindex="0" aria-label="Ver gráfico: Sono total">
                             <div class="card-body d-flex align-items-center gap-3">
                                 <span class="icone-chip tom-indigo"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M6 .278a.77.77 0 0 1 .08.858 7.2 7.2 0 0 0-.878 3.46c0 4.021 3.278 7.277 7.318 7.277q.792-.001 1.533-.16a.79.79 0 0 1 .81.316.73.73 0 0 1-.031.893A8.35 8.35 0 0 1 8.344 16C3.734 16 0 12.286 0 7.71 0 4.266 2.114 1.312 5.124.06A.75.75 0 0 1 6 .278"/></svg></span>
                                 <div class="text-start">
@@ -2114,7 +2141,7 @@
                     </div>
 
                     <div class="col-12 col-md-6 col-xl-4 mb-3">
-                        <div class="card card-resumo h-100">
+                        <div class="card card-resumo h-100 card-ir-grafico" data-grafico="saude-sono-profundo-medio" role="button" tabindex="0" aria-label="Ver gráfico: Sono profundo">
                             <div class="card-body d-flex align-items-center gap-3">
                                 <span class="icone-chip tom-azul"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M6 .278a.77.77 0 0 1 .08.858 7.2 7.2 0 0 0-.878 3.46c0 4.021 3.278 7.277 7.318 7.277q.792-.001 1.533-.16a.79.79 0 0 1 .81.316.73.73 0 0 1-.031.893A8.35 8.35 0 0 1 8.344 16C3.734 16 0 12.286 0 7.71 0 4.266 2.114 1.312 5.124.06A.75.75 0 0 1 6 .278"/><path d="M10.794 3.148a.217.217 0 0 1 .412 0l.387 1.162c.173.518.579.924 1.097 1.097l1.162.387a.217.217 0 0 1 0 .412l-1.162.387a1.73 1.73 0 0 0-1.097 1.097l-.387 1.162a.217.217 0 0 1-.412 0l-.387-1.162A1.73 1.73 0 0 0 9.31 6.593l-1.162-.387a.217.217 0 0 1 0-.412l1.162-.387a1.73 1.73 0 0 0 1.097-1.097zM13.863.099a.145.145 0 0 1 .274 0l.258.774c.115.346.386.617.732.732l.774.258a.145.145 0 0 1 0 .274l-.774.258a1.16 1.16 0 0 0-.732.732l-.258.774a.145.145 0 0 1-.274 0l-.258-.774a1.16 1.16 0 0 0-.732-.732l-.774-.258a.145.145 0 0 1 0-.274l.774-.258c.346-.115.617-.386.732-.732z"/></svg></span>
                                 <div class="text-start">
@@ -2126,7 +2153,7 @@
                     </div>
 
                     <div class="col-12 col-md-6 col-xl-4 mb-3">
-                        <div class="card card-resumo h-100">
+                        <div class="card card-resumo h-100 card-ir-grafico" data-grafico="saude-sono-rem-medio" role="button" tabindex="0" aria-label="Ver gráfico: Sono REM">
                             <div class="card-body d-flex align-items-center gap-3">
                                 <span class="icone-chip tom-roxo"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M10.5 8a2.5 2.5 0 1 1-5 0 2.5 2.5 0 0 1 5 0"/><path d="M0 8s3-5.5 8-5.5S16 8 16 8s-3 5.5-8 5.5S0 8 0 8m11.5 0a3.5 3.5 0 1 0-7 0 3.5 3.5 0 0 0 7 0"/></svg></span>
                                 <div class="text-start">
@@ -11537,6 +11564,29 @@
         document.getElementById('form-gastos-pagamento').addEventListener('submit', async function(event) {
             event.preventDefault();
             await pagarFaturaGastos();
+        });
+
+        // Saúde: o card de resumo rola até o gráfico dele
+        function irParaGraficoSaude(card) {
+            const grafico = document.getElementById(card.dataset.grafico)?.closest('.grafico-card');
+            if (!grafico) return;
+            grafico.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            grafico.classList.remove('grafico-destacado');
+            void grafico.offsetWidth;
+            grafico.classList.add('grafico-destacado');
+        }
+
+        document.getElementById('tab-saude').addEventListener('click', function(event) {
+            const card = event.target.closest('.card-ir-grafico');
+            if (card) irParaGraficoSaude(card);
+        });
+
+        document.getElementById('tab-saude').addEventListener('keydown', function(event) {
+            if (event.key !== 'Enter' && event.key !== ' ') return;
+            const card = event.target.closest('.card-ir-grafico');
+            if (!card) return;
+            event.preventDefault();
+            irParaGraficoSaude(card);
         });
 
         // Gráficos
