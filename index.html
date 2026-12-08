@@ -351,6 +351,13 @@
             color: #6c757d;
         }
 
+        .saude-subtitulo {
+            font-size: 1rem;
+            font-weight: 600;
+            color: #495057;
+            margin-bottom: 0.5rem;
+        }
+
         .tab-pane {
             animation: fadeIn .2s ease-in-out;
         }
@@ -2098,6 +2105,9 @@
                     <div class="col-12">
                         <h5 class="mb-3" id="titulo-metricas">Métricas</h5>
                     </div>
+                    <div class="col-12">
+                        <h6 class="saude-subtitulo">Diversos</h6>
+                    </div>
                     <div class="col-12 col-md-6 col-xl-3 mb-3">
                         <div class="card card-resumo h-100 card-ir-grafico" data-grafico="saude-tempo-pe" role="button" tabindex="0" aria-label="Ver gráfico: Tempo de pé">
                             <div class="card-body d-flex align-items-center gap-3">
@@ -2144,6 +2154,9 @@
                     </div>
                 </div>
                 <div class="row mb-2">
+                    <div class="col-12">
+                        <h6 class="saude-subtitulo">Coração</h6>
+                    </div>
                     <div class="col-12 col-md-6 col-xl-3 mb-3">
                         <div class="card card-resumo h-100 card-ir-grafico" data-grafico="saude-frequencia-cardiaca-repouso" role="button" tabindex="0" aria-label="Ver gráfico: Freq. cardíaca em repouso">
                             <div class="card-body d-flex align-items-center gap-3">
@@ -2190,6 +2203,9 @@
                     </div>
                 </div>
                 <div class="row mb-2">
+                    <div class="col-12">
+                        <h6 class="saude-subtitulo">Corpo <span id="saude-corpo-data" class="small-muted fw-normal"></span></h6>
+                    </div>
                     <div class="col-12 col-md-6 col-xl-3 mb-3">
                         <div class="card card-resumo h-100 card-ir-grafico" data-grafico="saude-imc" role="button" tabindex="0" aria-label="Ver gráfico: IMC">
                             <div class="card-body d-flex align-items-center gap-3">
@@ -2236,12 +2252,15 @@
                     </div>
                 </div>
                 <div class="row mb-2">
+                    <div class="col-12">
+                        <h6 class="saude-subtitulo">Sono</h6>
+                    </div>
                     <div class="col-12 col-md-6 col-xl-3 mb-3">
                         <div class="card card-resumo h-100 card-ir-grafico" data-grafico="saude-sono-total-medio" role="button" tabindex="0" aria-label="Ver gráfico: Sono total">
                             <div class="card-body d-flex align-items-center gap-3">
                                 <span class="icone-chip tom-indigo"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M6 .278a.77.77 0 0 1 .08.858 7.2 7.2 0 0 0-.878 3.46c0 4.021 3.278 7.277 7.318 7.277q.792-.001 1.533-.16a.79.79 0 0 1 .81.316.73.73 0 0 1-.031.893A8.35 8.35 0 0 1 8.344 16C3.734 16 0 12.286 0 7.71 0 4.266 2.114 1.312 5.124.06A.75.75 0 0 1 6 .278"/></svg></span>
                                 <div class="text-start">
-                                    <h6 class="text-muted mb-1">Sono total</h6>
+                                    <h6 class="text-muted mb-1">Total</h6>
                                     <div><span id="card-saude-sono-total" class="fs-4 fw-bold">--</span> <span id="card-saude-sono-total-periodo" class="small-muted">--</span></div>
                                 </div>
                             </div>
@@ -2252,7 +2271,7 @@
                             <div class="card-body d-flex align-items-center gap-3">
                                 <span class="icone-chip tom-ciano"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M6 .278a.77.77 0 0 1 .08.858 7.2 7.2 0 0 0-.878 3.46c0 4.021 3.278 7.277 7.318 7.277q.792-.001 1.533-.16a.79.79 0 0 1 .81.316.73.73 0 0 1-.031.893A8.35 8.35 0 0 1 8.344 16C3.734 16 0 12.286 0 7.71 0 4.266 2.114 1.312 5.124.06A.75.75 0 0 1 6 .278"/></svg></span>
                                 <div class="text-start">
-                                    <h6 class="text-muted mb-1">Sono núcleo</h6>
+                                    <h6 class="text-muted mb-1">Núcleo</h6>
                                     <div><span id="card-saude-sono-nucleo" class="fs-4 fw-bold">--</span> <span id="card-saude-sono-nucleo-periodo" class="small-muted">--</span></div>
                                 </div>
                             </div>
@@ -2263,7 +2282,7 @@
                             <div class="card-body d-flex align-items-center gap-3">
                                 <span class="icone-chip tom-azul"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M6 .278a.77.77 0 0 1 .08.858 7.2 7.2 0 0 0-.878 3.46c0 4.021 3.278 7.277 7.318 7.277q.792-.001 1.533-.16a.79.79 0 0 1 .81.316.73.73 0 0 1-.031.893A8.35 8.35 0 0 1 8.344 16C3.734 16 0 12.286 0 7.71 0 4.266 2.114 1.312 5.124.06A.75.75 0 0 1 6 .278"/><path d="M10.794 3.148a.217.217 0 0 1 .412 0l.387 1.162c.173.518.579.924 1.097 1.097l1.162.387a.217.217 0 0 1 0 .412l-1.162.387a1.73 1.73 0 0 0-1.097 1.097l-.387 1.162a.217.217 0 0 1-.412 0l-.387-1.162A1.73 1.73 0 0 0 9.31 6.593l-1.162-.387a.217.217 0 0 1 0-.412l1.162-.387a1.73 1.73 0 0 0 1.097-1.097zM13.863.099a.145.145 0 0 1 .274 0l.258.774c.115.346.386.617.732.732l.774.258a.145.145 0 0 1 0 .274l-.774.258a1.16 1.16 0 0 0-.732.732l-.258.774a.145.145 0 0 1-.274 0l-.258-.774a1.16 1.16 0 0 0-.732-.732l-.774-.258a.145.145 0 0 1 0-.274l.774-.258c.346-.115.617-.386.732-.732z"/></svg></span>
                                 <div class="text-start">
-                                    <h6 class="text-muted mb-1">Sono profundo</h6>
+                                    <h6 class="text-muted mb-1">Profundo</h6>
                                     <div><span id="card-saude-sono-profundo" class="fs-4 fw-bold">--</span> <span id="card-saude-sono-profundo-periodo" class="small-muted">--</span></div>
                                 </div>
                             </div>
@@ -2274,7 +2293,7 @@
                             <div class="card-body d-flex align-items-center gap-3">
                                 <span class="icone-chip tom-roxo"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M10.5 8a2.5 2.5 0 1 1-5 0 2.5 2.5 0 0 1 5 0"/><path d="M0 8s3-5.5 8-5.5S16 8 16 8s-3 5.5-8 5.5S0 8 0 8m11.5 0a3.5 3.5 0 1 0-7 0 3.5 3.5 0 0 0 7 0"/></svg></span>
                                 <div class="text-start">
-                                    <h6 class="text-muted mb-1">Sono REM</h6>
+                                    <h6 class="text-muted mb-1">REM</h6>
                                     <div><span id="card-saude-sono-rem" class="fs-4 fw-bold">--</span> <span id="card-saude-sono-rem-periodo" class="small-muted">--</span></div>
                                 </div>
                             </div>
@@ -6056,7 +6075,7 @@
             document.getElementById('card-saude-passos-periodo').textContent = ultimoPassos ? 'Passos' : '--';
 
             document.getElementById('card-saude-peso').textContent = ultimoPeso ? formatarNumero(ultimoPeso.valor, 2) : '--';
-            document.getElementById('card-saude-peso-data').textContent = ultimoPeso ? `Kg em ${ultimoPeso.periodo}` : '--';
+            document.getElementById('card-saude-peso-data').textContent = ultimoPeso ? 'Kg' : '--';
 
             document.getElementById('card-saude-sono-total').textContent = ultimoSonoTotal ? `${ultimoSonoTotal.texto}` : '--';
             document.getElementById('card-saude-sono-total-periodo').textContent = ultimoSonoTotal ? 'Horas' : '--';
@@ -6083,13 +6102,17 @@
             document.getElementById('card-saude-sono-nucleo-periodo').textContent = ultimoSonoNucleo ? 'Horas' : '--';
 
             document.getElementById('card-saude-imc').textContent = ultimoImc ? formatarNumero(ultimoImc.valor, 1) : '--';
-            document.getElementById('card-saude-imc-data').textContent = ultimoImc ? `em ${ultimoImc.periodo}` : '--';
+            document.getElementById('card-saude-imc-data').textContent = ultimoImc ? '' : '--';
 
             document.getElementById('card-saude-massa-magra').textContent = ultimaMassaMagra ? formatarNumero(ultimaMassaMagra.valor, 2) : '--';
-            document.getElementById('card-saude-massa-magra-data').textContent = ultimaMassaMagra ? `Kg em ${ultimaMassaMagra.periodo}` : '--';
+            document.getElementById('card-saude-massa-magra-data').textContent = ultimaMassaMagra ? 'Kg' : '--';
 
             document.getElementById('card-saude-gordura').textContent = ultimaGordura ? formatarNumero(ultimaGordura.valor, 1) : '--';
-            document.getElementById('card-saude-gordura-data').textContent = ultimaGordura ? `% em ${ultimaGordura.periodo}` : '--';
+            document.getElementById('card-saude-gordura-data').textContent = ultimaGordura ? '%' : '--';
+
+            // As quatro medidas do corpo vêm da mesma pesagem: a data fica uma vez, no subtítulo.
+            const ultimaMedidaCorpo = ultimoPeso || ultimoImc || ultimaMassaMagra || ultimaGordura;
+            document.getElementById('saude-corpo-data').textContent = ultimaMedidaCorpo ? `atualizado em ${ultimaMedidaCorpo.periodo}` : '';
         }
 
         // Cada aba busca seus dados só quando é aberta pela primeira vez.
