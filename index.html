@@ -1283,7 +1283,10 @@
                     <!-- Sem mês: últimos 30 dias. ‹ › passam pelos meses do calendário (geracaoDiariaMes) -->
                     <div class="d-flex justify-content-center align-items-center gap-2 pt-3 px-3">
                         <button type="button" class="btn btn-sm btn-outline-secondary navegacao-mes-botao" id="geracao-diaria-anterior" aria-label="Mês anterior">&lsaquo;</button>
-                        <div class="geracao-diaria-periodo" id="geracao-diaria-periodo" aria-live="polite">Últimos 30 dias</div>
+                        <div class="geracao-diaria-periodo" aria-live="polite">
+                            <div id="geracao-diaria-periodo">Últimos 30 dias</div>
+                            <div id="geracao-diaria-media" class="small-muted fw-normal">&nbsp;</div>
+                        </div>
                         <button type="button" class="btn btn-sm btn-outline-secondary navegacao-mes-botao" id="geracao-diaria-proximo" aria-label="Próximo mês" disabled>&rsaquo;</button>
                     </div>
                     <div class="card-body">
@@ -4950,6 +4953,7 @@
             geracaoDiariaMes = null;
             geracaoDiariaRequisicao++;
             document.getElementById('geracao-diaria-periodo').textContent = 'Últimos 30 dias';
+            document.getElementById('geracao-diaria-media').textContent = '\u00a0';
             document.getElementById('geracao-diaria-proximo').disabled = true;
 
 
@@ -4987,20 +4991,51 @@
             clearDashboardError();
         }
 
-        function criarGraficoGeracaoDiaria(labels, dados) {
+        // Média do período inteiro que veio da API (no celular, os "Últimos 30 dias"
+        // mostram só 15 pontos, mas a média continua sendo dos 30).
+        function mediaGeracaoDiaria(lista) {
+            const valores = (Array.isArray(lista) ? lista : [])
+                .map(item => Number(item.valor))
+                .filter(Number.isFinite);
+            return valores.length ? valores.reduce((a, b) => a + b, 0) / valores.length : null;
+        }
+
+        function criarGraficoGeracaoDiaria(labels, dados, media = null) {
+            document.getElementById('geracao-diaria-media').textContent = media === null
+                ? '\u00a0'
+                : `Média de ${formatarKwh(media)} kWh por dia`;
+
+            // Cores explícitas: com a da média definida, o Chart.js deixa de aplicar a
+            // paleta automática e a linha principal ficaria cinza. É o azul de antes.
+            const datasets = [{
+                label: 'kWh',
+                data: dados,
+                borderColor: '#36a2eb',
+                backgroundColor: 'rgba(54, 162, 235, 0.5)',
+                borderWidth: 2,
+                tension: 0.3,
+                fill: false
+            }];
+            if (media !== null) {
+                const mediaArredondada = Number(media.toFixed(1));
+                datasets.push({
+                    label: 'Média',
+                    data: labels.map(() => mediaArredondada),
+                    borderColor: '#adb5bd',
+                    backgroundColor: '#adb5bd',
+                    borderWidth: 1.5,
+                    borderDash: [6, 4],
+                    pointRadius: 0,
+                    pointHoverRadius: 0,
+                    fill: false,
+                    datalabels: { display: false }
+                });
+            }
+
             const ctx = document.getElementById('geracao-diaria');
             graficoGeracaoDiaria = new Chart(ctx, {
                 type: 'line',
-                data: {
-                    labels,
-                    datasets: [{
-                        label: 'kWh',
-                        data: dados,
-                        borderWidth: 2,
-                        tension: 0.3,
-                        fill: false
-                    }]
-                },
+                data: { labels, datasets },
                 options: {
                     ...opcoesPadraoComDatalabels('Geração Diária', value => value),
                     scales: {
@@ -5817,6 +5852,8 @@
                 geracaoDiariaMes = compararMesEnergia(alvo, ultimo) > 0 ? null : alvo;
             }
             atualizarNavegacaoGeracaoDiaria();
+            // A média do mês anterior não fica sob o nome do novo enquanto ele carrega.
+            document.getElementById('geracao-diaria-media').textContent = '\u00a0';
 
             const requisicao = ++geracaoDiariaRequisicao;
             try {
@@ -5824,7 +5861,7 @@
                 if (requisicao !== geracaoDiariaRequisicao) return;
                 const { labels, valores } = extrairDadosGeracaoDiaria(ordenarCrescente(dados));
                 if (graficoGeracaoDiaria) { graficoGeracaoDiaria.destroy(); graficoGeracaoDiaria = null; }
-                criarGraficoGeracaoDiaria(labels, valores);
+                criarGraficoGeracaoDiaria(labels, valores, mediaGeracaoDiaria(dados));
             } catch (error) {
                 console.error(error);
                 if (requisicao !== geracaoDiariaRequisicao) return;
@@ -5910,7 +5947,7 @@
 
             //console.log('dadosGeracaoDiaria' + JSON.stringify(dadosGeracao12Anteriores));
 
-            criarGraficoGeracaoDiaria(dadosGeracaoDiaria.labels, dadosGeracaoDiaria.valores);
+            criarGraficoGeracaoDiaria(dadosGeracaoDiaria.labels, dadosGeracaoDiaria.valores, mediaGeracaoDiaria(geracao30Dias));
             atualizarNavegacaoGeracaoDiaria();
             criarGraficoGeracaoConsumo(dadosGeracaoMensal.labels, dadosGeracaoMensal.valores, dadosConsumoMensal.valores);
             criarGraficoGeracaoAnteriores(dadosGeracao12Anteriores);
