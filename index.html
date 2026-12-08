@@ -351,6 +351,12 @@
             color: #6c757d;
         }
 
+        .geracao-diaria-periodo {
+            min-width: 11rem;
+            text-align: center;
+            font-weight: 600;
+        }
+
         .saude-subtitulo {
             font-size: 1rem;
             font-weight: 600;
@@ -1274,6 +1280,12 @@
                 </div>
 
                 <div class="card grafico-card">
+                    <!-- Sem mês: últimos 30 dias. ‹ › passam pelos meses do calendário (geracaoDiariaMes) -->
+                    <div class="d-flex justify-content-center align-items-center gap-2 pt-3 px-3">
+                        <button type="button" class="btn btn-sm btn-outline-secondary navegacao-mes-botao" id="geracao-diaria-anterior" aria-label="Mês anterior">&lsaquo;</button>
+                        <div class="geracao-diaria-periodo" id="geracao-diaria-periodo" aria-live="polite">Últimos 30 dias</div>
+                        <button type="button" class="btn btn-sm btn-outline-secondary navegacao-mes-botao" id="geracao-diaria-proximo" aria-label="Próximo mês" disabled>&rsaquo;</button>
+                    </div>
                     <div class="card-body">
                         <canvas id="geracao-diaria"></canvas>
                     </div>
@@ -3874,6 +3886,10 @@
         // ESTADO DOS GRÁFICOS
         // ============================================
         let graficoGeracaoDiaria = null;
+        // Mês do gráfico Geração Diária ({ ano, mes }) ou null para os últimos 30 dias.
+        let geracaoDiariaMes = null;
+        // Só a resposta do último clique desenha: cliques rápidos não trocam o mês fora de ordem.
+        let geracaoDiariaRequisicao = 0;
         let graficoGeracaoConsumo = null;
         let graficoGeracaoAnteriores = null;
         let graficoConsumoAnteriores = null;
@@ -4929,6 +4945,12 @@
             preencherAnosEnergia([]);
             document.getElementById('energia-periodo-titulo').textContent = 'Últimos 12 meses';
             renderizarContasEnergia([]);
+            // Sem atualizarNavegacaoGeracaoDiaria(): esta função roda na carga da página,
+            // antes da declaração de acompanhamentosEnergia.
+            geracaoDiariaMes = null;
+            geracaoDiariaRequisicao++;
+            document.getElementById('geracao-diaria-periodo').textContent = 'Últimos 30 dias';
+            document.getElementById('geracao-diaria-proximo').disabled = true;
 
 
             // Salário
@@ -5730,6 +5752,86 @@
                 </tr>`).join('');
         }
 
+        // --- Geração Diária por mês ----------------------------------------------
+        // O backend para no dia anterior; no dia 1 o mês corrente ainda não tem dia,
+        // então o mês mais recente navegável passa a ser o anterior.
+        function somarMesEnergia({ ano, mes }, delta) {
+            const total = ano * 12 + (mes - 1) + delta;
+            return { ano: Math.floor(total / 12), mes: (total % 12) + 1 };
+        }
+
+        function compararMesEnergia(a, b) {
+            return (a.ano * 12 + a.mes) - (b.ano * 12 + b.mes);
+        }
+
+        function ultimoMesGeracaoDiaria() {
+            const hoje = new Date();
+            const atual = { ano: hoje.getFullYear(), mes: hoje.getMonth() + 1 };
+            return hoje.getDate() > 1 ? atual : somarMesEnergia(atual, -1);
+        }
+
+        // O primeiro mês é o do início da conta mais antiga.
+        function primeiroMesGeracaoDiaria() {
+            const inicios = acompanhamentosEnergia
+                .map(conta => String(conta.inicio || ''))
+                .filter(data => /^\d{4}-\d{2}/.test(data))
+                .sort();
+            if (!inicios.length) return null;
+            return { ano: Number(inicios[0].slice(0, 4)), mes: Number(inicios[0].slice(5, 7)) };
+        }
+
+        function urlGeracaoDiaria() {
+            const base = `${ENERGIA_BASE_URL}geracaoultimos30dias`;
+            if (!geracaoDiariaMes) return base;
+            const { ano, mes } = geracaoDiariaMes;
+            return `${base}?mes=${ano}-${String(mes).padStart(2, '0')}`;
+        }
+
+        // Um mês inteiro aparece inteiro também no celular; o corte em 15 dias
+        // vale só para os últimos 30 dias.
+        function extrairDadosGeracaoDiaria(lista) {
+            // (Infinity não serve: reduzirListaParaMobile cairia no corte proporcional.)
+            return extrairDadosDiarios(lista, geracaoDiariaMes ? 31 : ENERGIA_DIAS_MOBILE);
+        }
+
+        function atualizarNavegacaoGeracaoDiaria() {
+            const primeiro = primeiroMesGeracaoDiaria();
+            document.getElementById('geracao-diaria-periodo').textContent = geracaoDiariaMes
+                ? nomeMes(geracaoDiariaMes.ano, geracaoDiariaMes.mes)
+                : 'Últimos 30 dias';
+            document.getElementById('geracao-diaria-anterior').disabled = Boolean(
+                geracaoDiariaMes && primeiro && compararMesEnergia(geracaoDiariaMes, primeiro) <= 0
+            );
+            document.getElementById('geracao-diaria-proximo').disabled = !geracaoDiariaMes;
+        }
+
+        // De "Últimos 30 dias", ‹ vai para o mês corrente; › depois do mês corrente
+        // volta para os últimos 30 dias.
+        async function mudarMesGeracaoDiaria(delta) {
+            const ultimo = ultimoMesGeracaoDiaria();
+            if (!geracaoDiariaMes) {
+                if (delta > 0) return;
+                geracaoDiariaMes = ultimo;
+            } else {
+                const alvo = somarMesEnergia(geracaoDiariaMes, delta);
+                geracaoDiariaMes = compararMesEnergia(alvo, ultimo) > 0 ? null : alvo;
+            }
+            atualizarNavegacaoGeracaoDiaria();
+
+            const requisicao = ++geracaoDiariaRequisicao;
+            try {
+                const dados = await apiRequest({ url: urlGeracaoDiaria() });
+                if (requisicao !== geracaoDiariaRequisicao) return;
+                const { labels, valores } = extrairDadosGeracaoDiaria(ordenarCrescente(dados));
+                if (graficoGeracaoDiaria) { graficoGeracaoDiaria.destroy(); graficoGeracaoDiaria = null; }
+                criarGraficoGeracaoDiaria(labels, valores);
+            } catch (error) {
+                console.error(error);
+                if (requisicao !== geracaoDiariaRequisicao) return;
+                setDashboardError(error.message || 'Erro ao carregar a geração diária.');
+            }
+        }
+
         function obterAnoEnergia() {
             return document.getElementById('energia-ano').value;
         }
@@ -5772,7 +5874,7 @@
                 consumo12MesesAnteriores,
                 acompanhamentos
             ] = await Promise.all([
-                apiRequest({ url: `${ENERGIA_BASE_URL}geracaoultimos30dias` }),
+                apiRequest({ url: urlGeracaoDiaria() }),
                 apiRequest({ url: urlSerieEnergia('geracaoultimos12meses', ano) }),
                 apiRequest({ url: urlSerieEnergia('consumoultimos12meses', ano) }),
                 apiRequest({ url: urlSerieEnergia('saldoultimos12meses', ano) }),
@@ -5801,7 +5903,7 @@
             const dadosGeracaoMensal = extrairDadosMensais(geracao12Ordenado, ENERGIA_MESES_MOBILE);
             const dadosConsumoMensal = extrairDadosMensais(consumo12Ordenado, ENERGIA_MESES_MOBILE);
             const dadosSaldoMensal = extrairDadosMensais(saldo12Ordenado, ENERGIA_MESES_MOBILE);
-            const dadosGeracaoDiaria = extrairDadosDiarios(geracao30Ordenado, ENERGIA_DIAS_MOBILE);
+            const dadosGeracaoDiaria = extrairDadosGeracaoDiaria(geracao30Ordenado);
             const dadosValor12Meses = extrairDadosMensais(valor12Ordenado, ENERGIA_MESES_MOBILE);
             const dadosGeracao12Anteriores = extrairDadosMensaisAnteriores(geracao12AnterioresOrdenado, ENERGIA_MESES_MOBILE);
             const dadosConsumo12Anteriores = extrairDadosMensaisAnteriores(consumo12AnterioresOrdenado, ENERGIA_MESES_MOBILE);
@@ -5809,6 +5911,7 @@
             //console.log('dadosGeracaoDiaria' + JSON.stringify(dadosGeracao12Anteriores));
 
             criarGraficoGeracaoDiaria(dadosGeracaoDiaria.labels, dadosGeracaoDiaria.valores);
+            atualizarNavegacaoGeracaoDiaria();
             criarGraficoGeracaoConsumo(dadosGeracaoMensal.labels, dadosGeracaoMensal.valores, dadosConsumoMensal.valores);
             criarGraficoGeracaoAnteriores(dadosGeracao12Anteriores);
             criarGraficoConsumoAnteriores(dadosConsumo12Anteriores);
@@ -8548,6 +8651,8 @@
         });
 
         document.getElementById('energia-ano').addEventListener('change', carregarSomenteEnergia);
+        document.getElementById('geracao-diaria-anterior').addEventListener('click', () => mudarMesGeracaoDiaria(-1));
+        document.getElementById('geracao-diaria-proximo').addEventListener('click', () => mudarMesGeracaoDiaria(1));
 
         document.getElementById('btn-novo-acompanhamento').addEventListener('click', abrirNovoAcompanhamento);
 
