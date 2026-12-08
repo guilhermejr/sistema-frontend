@@ -2155,7 +2155,7 @@
                 </div>
                 <div class="row mb-2">
                     <div class="col-12">
-                        <h6 class="saude-subtitulo">Coração</h6>
+                        <h6 class="saude-subtitulo">Coração <span id="saude-coracao-data" class="small-muted fw-normal"></span></h6>
                     </div>
                     <div class="col-12 col-md-6 col-xl-3 mb-3">
                         <div class="card card-resumo h-100 card-ir-grafico" data-grafico="saude-frequencia-cardiaca-repouso" role="button" tabindex="0" aria-label="Ver gráfico: Freq. cardíaca em repouso">
@@ -6087,7 +6087,8 @@
             document.getElementById('card-saude-sono-rem-periodo').textContent = ultimoSonoRem ? 'Horas' : '--';
 
             document.getElementById('card-saude-pressao').textContent = ultimaPressao ? `${formatarNumero(ultimaPressao.sistolica, 0)}/${formatarNumero(ultimaPressao.diastolica, 0)}` : '--';
-            document.getElementById('card-saude-pressao-data').textContent = ultimaPressao ? `mmHg em ${ultimaPressao.periodo}` : '--';
+            document.getElementById('card-saude-pressao-data').textContent = ultimaPressao ? 'mmHg' : '--';
+            document.getElementById('saude-coracao-data').textContent = ultimaPressao ? `pressão arterial atualizada em ${ultimaPressao.periodo}` : '';
 
             document.getElementById('card-saude-oxigenacao').textContent = ultimaOxigenacao ? formatarNumero(ultimaOxigenacao.valor, 1) : '--';
             document.getElementById('card-saude-oxigenacao-periodo').textContent = ultimaOxigenacao ? '%' : '--';
