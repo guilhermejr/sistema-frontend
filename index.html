@@ -450,6 +450,83 @@
             }
         }
 
+        /* ----- Moto ----- */
+        @media (max-width: 575.98px) {
+            .moto-acoes {
+                width: 100%;
+            }
+
+            .moto-acoes > * {
+                flex: 1 1 0;
+            }
+        }
+
+        .moto-revisao {
+            display: flex;
+            flex-direction: column;
+            height: 100%;
+            padding: 12px;
+            border: 1px solid #e6e8eb;
+            border-left-width: 4px;
+            border-radius: 14px;
+            background: #fff;
+        }
+
+        .moto-revisao.situacao-VENCIDA { border-left-color: #dc3545; }
+        .moto-revisao.situacao-JANELA { border-left-color: #0d6efd; }
+        .moto-revisao.situacao-PROXIMA { border-left-color: #ffc107; }
+        .moto-revisao.situacao-EM_DIA { border-left-color: #198754; }
+
+        .moto-revisao-cabecalho {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            gap: 8px;
+            margin-bottom: 4px;
+        }
+
+        .moto-revisao-linhas {
+            font-size: .875rem;
+            color: #495057;
+            font-variant-numeric: tabular-nums;
+            flex: 1 1 auto;
+        }
+
+        .moto-revisao-acoes {
+            display: flex;
+            gap: 8px;
+            margin-top: 10px;
+        }
+
+        .moto-revisao-acoes .btn {
+            flex: 1 1 0;
+        }
+
+        .moto-tabela {
+            font-variant-numeric: tabular-nums;
+        }
+
+        .moto-tabela th,
+        .moto-tabela td {
+            white-space: nowrap;
+        }
+
+        .moto-tabela tbody tr {
+            cursor: pointer;
+        }
+
+        @media (max-width: 575.98px) {
+            .moto-tabela {
+                font-size: .875rem;
+            }
+
+            .moto-tabela th,
+            .moto-tabela td {
+                padding-left: 6px;
+                padding-right: 6px;
+            }
+        }
+
         /* Flex em coluna: um <button> com height 100% centraliza o conteúdo na vertical,
            e os cabeçalhos dos cards de uma linha ficariam desalinhados. */
         .mae-dia {
@@ -1089,6 +1166,11 @@
           <li class="nav-item" role="presentation">
             <button class="nav-link" id="saude-tab" data-perfil="ROLE_SAUDE" data-bs-toggle="tab" data-bs-target="#tab-saude" type="button" role="tab">
                 <svg class="icone-aba" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="m8 2.748-.717-.737C5.6.281 2.514.878 1.4 3.053.918 3.995.78 5.323 1.508 7H.43c-2.128-5.697 4.165-8.83 7.394-5.857q.09.083.176.171a3 3 0 0 1 .176-.17c3.23-2.974 9.522.159 7.394 5.856h-1.078c.728-1.677.59-3.005.108-3.947C13.486.878 10.4.28 8.717 2.01zM2.212 10h1.315C4.593 11.183 6.05 12.458 8 13.795c1.949-1.337 3.407-2.612 4.473-3.795h1.315c-1.265 1.566-3.14 3.25-5.788 5-2.648-1.75-4.523-3.434-5.788-5"/><path d="M10.464 3.314a.5.5 0 0 0-.945.049L7.921 8.956 6.464 5.314a.5.5 0 0 0-.88-.091L3.732 8H.5a.5.5 0 0 0 0 1H4a.5.5 0 0 0 .416-.223l1.473-2.209 1.647 4.118a.5.5 0 0 0 .945-.049l1.598-5.593 1.457 3.642A.5.5 0 0 0 12 9h3.5a.5.5 0 0 0 0-1h-3.162z"/></svg>Saúde
+            </button>
+          </li>
+          <li class="nav-item" role="presentation">
+            <button class="nav-link" id="moto-tab" data-perfil="ROLE_MOTO" data-bs-toggle="tab" data-bs-target="#tab-moto" type="button" role="tab">
+                <svg class="icone-aba" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M9 2.5a.5.5 0 0 1 .5-.5h3a.5.5 0 0 1 0 1h-.39l1.4 7a2.5 2.5 0 1 1-.98.195l-.189-.938-2.43 3.527A.5.5 0 0 1 9.5 13H4.95a2.5 2.5 0 1 1 0-1h4.287l2.831-4.11L11.09 3H9.5a.5.5 0 0 1-.5-.5M3.915 12a1.5 1.5 0 1 0 0 1H2.5a.5.5 0 0 1 0-1zm8.817-.789A1.499 1.499 0 0 0 13.5 14a1.5 1.5 0 0 0 .213-2.985l.277 1.387a.5.5 0 0 1-.98.196z"/></svg>Moto
             </button>
           </li>
           <li class="nav-item" role="presentation">
@@ -1907,6 +1989,110 @@
                     <span class="small-muted" id="mae-contador"></span>
                 </div>
                 <div id="mae-dias" class="row g-3"></div>
+            </div>
+
+            <!-- ABA MOTO -->
+            <div class="tab-pane fade" id="tab-moto" role="tabpanel" aria-labelledby="moto-tab">
+                <div id="moto-alerta" class="alert hidden" role="alert"></div>
+
+                <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+                    <div>
+                        <h5 class="mb-0">Moto</h5>
+                        <div class="small-muted" id="moto-km-atual"></div>
+                    </div>
+                    <div class="d-flex gap-2 moto-acoes">
+                        <button id="btn-nova-revisao-moto" class="btn btn-outline-primary" type="button">Novo item</button>
+                        <button id="btn-novo-abastecimento-moto" class="btn btn-primary" type="button">Novo abastecimento</button>
+                    </div>
+                </div>
+
+                <div class="row">
+                    <div class="col-12 col-md-6 col-xl-3 mb-3">
+                        <div class="card card-resumo h-100">
+                            <div class="card-body d-flex align-items-center gap-3">
+                                <span class="icone-chip tom-verde"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 4a.5.5 0 0 1 .5.5V6a.5.5 0 0 1-1 0V4.5A.5.5 0 0 1 8 4M3.732 5.732a.5.5 0 0 1 .707 0l.915.914a.5.5 0 1 1-.708.708l-.914-.915a.5.5 0 0 1 0-.707M2 10a.5.5 0 0 1 .5-.5h1.586a.5.5 0 0 1 0 1H2.5A.5.5 0 0 1 2 10m9.5 0a.5.5 0 0 1 .5-.5h1.5a.5.5 0 0 1 0 1H12a.5.5 0 0 1-.5-.5m.754-4.246a.39.39 0 0 0-.527-.02L7.547 9.31a.91.91 0 1 0 1.302 1.258l3.434-4.297a.39.39 0 0 0-.029-.518z"/><path fill-rule="evenodd" d="M0 10a8 8 0 1 1 15.547 2.661c-.442 1.253-1.845 1.602-2.932 1.25C11.309 13.488 9.475 13 8 13c-1.474 0-3.31.488-4.615.911-1.087.352-2.49.003-2.932-1.25A8 8 0 0 1 0 10m8-7a7 7 0 0 0-6.603 9.329c.203.575.923.876 1.68.63C4.397 12.533 6.358 12 8 12s3.604.532 4.923.96c.757.245 1.477-.056 1.68-.631A7 7 0 0 0 8 3"/></svg></span>
+                                <div class="text-start">
+                                    <h6 class="text-muted mb-1">Rendimento médio</h6>
+                                    <div id="card-moto-media" class="fs-4 fw-bold">--</div>
+                                    <div id="card-moto-media-detalhe" class="small-muted">--</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-12 col-md-6 col-xl-3 mb-3">
+                        <div class="card card-resumo h-100">
+                            <div class="card-body d-flex align-items-center gap-3">
+                                <span class="icone-chip tom-azul"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M11 15a4 4 0 1 0 0-8 4 4 0 0 0 0 8m5-4a5 5 0 1 1-10 0 5 5 0 0 1 10 0"/><path d="M9.438 11.944c.047.596.518 1.06 1.363 1.116v.44h.375v-.443c.875-.061 1.386-.529 1.386-1.207 0-.618-.39-.936-1.09-1.1l-.296-.07v-1.2c.376.043.614.248.671.532h.658c-.047-.575-.54-1.024-1.329-1.073V8.5h-.375v.45c-.747.073-1.255.522-1.255 1.158 0 .562.378.92 1.007 1.066l.248.061v1.272c-.384-.058-.639-.27-.696-.563h-.668zm1.36-1.354c-.369-.085-.569-.26-.569-.522 0-.294.216-.514.572-.578v1.1zm.432.746c.449.104.655.272.655.569 0 .339-.257.571-.709.614v-1.195z"/><path d="M1 0a1 1 0 0 0-1 1v8a1 1 0 0 0 1 1h4.083q.088-.517.258-1H3a2 2 0 0 0-2-2V3a2 2 0 0 0 2-2h10a2 2 0 0 0 2 2v3.528c.38.34.717.728 1 1.154V1a1 1 0 0 0-1-1z"/><path d="M9.998 5.083 10 5a2 2 0 1 0-3.132 1.65 6 6 0 0 1 3.13-1.567"/></svg></span>
+                                <div class="text-start">
+                                    <h6 class="text-muted mb-1">Custo por km</h6>
+                                    <div id="card-moto-custo" class="fs-4 fw-bold">--</div>
+                                    <div id="card-moto-custo-detalhe" class="small-muted">--</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-12 col-md-6 col-xl-3 mb-3">
+                        <div class="card card-resumo h-100">
+                            <div class="card-body d-flex align-items-center gap-3">
+                                <span class="icone-chip tom-laranja"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M3 2.5a.5.5 0 0 1 .5-.5h5a.5.5 0 0 1 .5.5v5a.5.5 0 0 1-.5.5h-5a.5.5 0 0 1-.5-.5z"/><path d="M1 2a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v8a2 2 0 0 1 2 2v.5a.5.5 0 0 0 1 0V8h-.5a.5.5 0 0 1-.5-.5V4.375a.5.5 0 0 1 .5-.5h1.495c-.011-.476-.053-.894-.201-1.222a.97.97 0 0 0-.394-.458c-.184-.11-.464-.195-.9-.195a.5.5 0 0 1 0-1q.846-.002 1.412.336c.383.228.634.551.794.907.295.655.294 1.465.294 2.081v3.175a.5.5 0 0 1-.5.501H15v4.5a1.5 1.5 0 0 1-3 0V12a1 1 0 0 0-1-1v4h.5a.5.5 0 0 1 0 1H.5a.5.5 0 0 1 0-1H1zm9 0a1 1 0 0 0-1-1H3a1 1 0 0 0-1 1v13h8z"/></svg></span>
+                                <div class="text-start">
+                                    <h6 class="text-muted mb-1">Combustível no mês</h6>
+                                    <div id="card-moto-mes" class="fs-4 fw-bold">--</div>
+                                    <div id="card-moto-mes-detalhe" class="small-muted">--</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-12 col-md-6 col-xl-3 mb-3">
+                        <div class="card card-resumo h-100">
+                            <div class="card-body d-flex align-items-center gap-3">
+                                <span class="icone-chip tom-roxo"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M9 2.5a.5.5 0 0 1 .5-.5h3a.5.5 0 0 1 0 1h-.39l1.4 7a2.5 2.5 0 1 1-.98.195l-.189-.938-2.43 3.527A.5.5 0 0 1 9.5 13H4.95a2.5 2.5 0 1 1 0-1h4.287l2.831-4.11L11.09 3H9.5a.5.5 0 0 1-.5-.5M3.915 12a1.5 1.5 0 1 0 0 1H2.5a.5.5 0 0 1 0-1zm8.817-.789A1.499 1.499 0 0 0 13.5 14a1.5 1.5 0 0 0 .213-2.985l.277 1.387a.5.5 0 0 1-.98.196z"/></svg></span>
+                                <div class="text-start">
+                                    <h6 class="text-muted mb-1">Km rodados</h6>
+                                    <div id="card-moto-km" class="fs-4 fw-bold">--</div>
+                                    <div id="card-moto-km-detalhe" class="small-muted">--</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <h5 class="mt-2 mb-3">Revisões do fabricante</h5>
+                <div id="moto-plano" class="row g-3 mb-4"></div>
+
+                <h5 class="mb-3">Outros itens</h5>
+                <div id="moto-revisoes" class="row g-3 mb-4"></div>
+
+                <div class="card grafico-card mb-4 hidden" id="moto-grafico-card">
+                    <div class="card-body">
+                        <canvas id="moto-rendimento" aria-label="Rendimento de cada tanque" role="img"></canvas>
+                    </div>
+                </div>
+
+                <div class="d-flex justify-content-between align-items-baseline mb-2 gap-2">
+                    <h5 class="mb-0">Abastecimentos</h5>
+                    <span class="small-muted" id="moto-contador"></span>
+                </div>
+                <div class="card">
+                    <div class="card-body p-0">
+                        <div class="table-responsive">
+                            <table class="table table-hover align-middle mb-0 moto-tabela">
+                                <thead>
+                                    <tr>
+                                        <th>Data</th>
+                                        <th class="text-end">Km</th>
+                                        <th class="text-end">Litros</th>
+                                        <th class="text-end d-none d-sm-table-cell">R$/l</th>
+                                        <th class="text-end">Total</th>
+                                        <th class="text-end">km/l</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="moto-abastecimentos"></tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+                <div class="small-muted mt-2">O km/l sai de um tanque cheio até o próximo: os abastecimentos parciais do meio entram na conta do tanque seguinte.</div>
             </div>
 
             <!-- ABA GASTOS -->
@@ -2816,6 +3002,222 @@
                     <button type="button" class="btn btn-outline-danger me-auto hidden" id="mae-dia-excluir">Excluir</button>
                     <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
                     <button type="submit" class="btn btn-primary" id="mae-dia-salvar">Salvar</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- MODAIS DA MOTO -->
+    <div class="modal fade" id="modal-moto-abastecimento" tabindex="-1" aria-labelledby="modal-moto-abastecimento-label" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-scrollable">
+            <form class="modal-content form-validado" id="form-moto-abastecimento" novalidate>
+                <div class="modal-header">
+                    <h5 class="modal-title" id="modal-moto-abastecimento-label">Novo abastecimento</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Fechar"></button>
+                </div>
+                <div class="modal-body">
+                    <div id="moto-abastecimento-alerta" class="alert alert-danger hidden" role="alert"></div>
+                    <div class="row g-3 mb-1">
+                        <div class="col-7">
+                            <label for="moto-ab-data" class="form-label">Data</label>
+                            <div class="campo-data">
+                                <div class="input-group">
+                                    <input type="text" class="form-control" id="moto-ab-data" data-tipo="data" placeholder="dd/mm/aaaa" inputmode="numeric" maxlength="10" autocomplete="off">
+                                    <button type="button" class="btn btn-outline-secondary botao-calendario" data-calendario aria-label="Abrir calendário" aria-expanded="false"></button>
+                                </div>
+                                <div class="mini-calendario hidden" role="dialog" aria-label="Escolher data"></div>
+                                <div class="invalid-feedback"></div>
+                            </div>
+                        </div>
+                        <div class="col-5">
+                            <label for="moto-ab-km" class="form-label">Km</label>
+                            <input type="text" class="form-control" id="moto-ab-km" data-tipo="inteiro" data-minimo="0" data-maximo="9999999" data-vazio="Informe o km." inputmode="numeric" maxlength="7" autocomplete="off">
+                            <div class="invalid-feedback"></div>
+                        </div>
+                        <div class="col-4">
+                            <label for="moto-ab-litros" class="form-label">Litros</label>
+                            <input type="text" class="form-control" id="moto-ab-litros" data-tipo="decimal3" data-calculo-moto inputmode="numeric" maxlength="7" autocomplete="off">
+                            <div class="invalid-feedback"></div>
+                        </div>
+                        <div class="col-4">
+                            <label for="moto-ab-valor-litro" class="form-label">R$ por litro</label>
+                            <input type="text" class="form-control" id="moto-ab-valor-litro" data-tipo="decimal3" data-calculo-moto inputmode="numeric" maxlength="7" autocomplete="off">
+                            <div class="invalid-feedback"></div>
+                        </div>
+                        <div class="col-4">
+                            <label for="moto-ab-total" class="form-label">Total (R$)</label>
+                            <input type="text" class="form-control" id="moto-ab-total" data-tipo="moeda" data-calculo-moto inputmode="numeric" maxlength="12" autocomplete="off">
+                            <div class="invalid-feedback"></div>
+                        </div>
+                    </div>
+                    <div class="small-muted mb-3">Preencha dois dos três valores e o terceiro é calculado.</div>
+                    <div class="form-check form-switch mb-3">
+                        <input class="form-check-input" type="checkbox" role="switch" id="moto-ab-cheio" checked>
+                        <label class="form-check-label" for="moto-ab-cheio">Completei o tanque</label>
+                        <div class="small-muted">Desmarque num abastecimento parcial: o rendimento só é calculado entre tanques cheios.</div>
+                    </div>
+                    <div>
+                        <label for="moto-ab-observacao" class="form-label">Observação</label>
+                        <input type="text" class="form-control" id="moto-ab-observacao" maxlength="500" autocomplete="off">
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-outline-danger me-auto hidden" id="moto-ab-excluir">Excluir</button>
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
+                    <button type="submit" class="btn btn-primary" id="moto-ab-salvar">Salvar</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <div class="modal fade" id="modal-moto-revisao" tabindex="-1" aria-labelledby="modal-moto-revisao-label" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-scrollable">
+            <form class="modal-content form-validado" id="form-moto-revisao" novalidate>
+                <div class="modal-header">
+                    <h5 class="modal-title" id="modal-moto-revisao-label">Novo item</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Fechar"></button>
+                </div>
+                <div class="modal-body">
+                    <div id="moto-revisao-alerta" class="alert hidden" role="alert"></div>
+                    <div class="mb-1">
+                        <label for="moto-rv-descricao" class="form-label">Descrição</label>
+                        <input type="text" class="form-control" id="moto-rv-descricao" data-tipo="texto" maxlength="100" placeholder="Ex.: troca de óleo" autocomplete="off">
+                        <div class="invalid-feedback"></div>
+                    </div>
+                    <div class="row g-3 mb-1">
+                        <div class="col-6">
+                            <label for="moto-rv-intervalo-km" class="form-label">A cada (km)</label>
+                            <input type="text" class="form-control" id="moto-rv-intervalo-km" data-tipo="inteiro-opcional" data-minimo="1" data-maximo="1000000" inputmode="numeric" maxlength="7" autocomplete="off">
+                            <div class="invalid-feedback"></div>
+                        </div>
+                        <div class="col-6">
+                            <label for="moto-rv-intervalo-meses" class="form-label">A cada (meses)</label>
+                            <input type="text" class="form-control" id="moto-rv-intervalo-meses" data-tipo="inteiro-opcional" data-minimo="1" data-maximo="240" inputmode="numeric" maxlength="3" autocomplete="off">
+                            <div class="invalid-feedback"></div>
+                        </div>
+                    </div>
+                    <div class="small-muted mb-3">Um dos dois ou ambos; com os dois, vale o que vencer primeiro.</div>
+                    <div class="fw-semibold mb-1" id="moto-rv-inicio-titulo">Feita pela última vez em</div>
+                    <div class="row g-3 mb-1">
+                        <div class="col-7">
+                            <label for="moto-rv-inicio-data" class="form-label">Data</label>
+                            <div class="campo-data">
+                                <div class="input-group">
+                                    <input type="text" class="form-control" id="moto-rv-inicio-data" data-tipo="data" placeholder="dd/mm/aaaa" inputmode="numeric" maxlength="10" autocomplete="off">
+                                    <button type="button" class="btn btn-outline-secondary botao-calendario" data-calendario aria-label="Abrir calendário" aria-expanded="false"></button>
+                                </div>
+                                <div class="mini-calendario hidden" role="dialog" aria-label="Escolher data"></div>
+                                <div class="invalid-feedback"></div>
+                            </div>
+                        </div>
+                        <div class="col-5">
+                            <label for="moto-rv-inicio-km" class="form-label">Km</label>
+                            <input type="text" class="form-control" id="moto-rv-inicio-km" data-tipo="inteiro" data-minimo="0" data-maximo="9999999" data-vazio="Informe o km." inputmode="numeric" maxlength="7" autocomplete="off">
+                            <div class="invalid-feedback"></div>
+                        </div>
+                    </div>
+                    <div class="small-muted mb-3" id="moto-rv-inicio-ajuda">É daqui que a contagem começa. Depois, cada vez registrada em "Feita" passa a valer.</div>
+                    <div>
+                        <label for="moto-rv-observacao" class="form-label">Observação</label>
+                        <input type="text" class="form-control" id="moto-rv-observacao" maxlength="500" autocomplete="off">
+                    </div>
+                    <div id="moto-rv-historico" class="mt-4 hidden">
+                        <h6>Histórico</h6>
+                        <ul class="list-group" id="moto-rv-realizacoes"></ul>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-outline-danger me-auto hidden" id="moto-rv-excluir">Excluir</button>
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
+                    <button type="submit" class="btn btn-primary" id="moto-rv-salvar">Salvar</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <div class="modal fade" id="modal-moto-plano" tabindex="-1" aria-labelledby="modal-moto-plano-label" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-scrollable">
+            <form class="modal-content form-validado" id="form-moto-plano" novalidate>
+                <div class="modal-header">
+                    <h5 class="modal-title" id="modal-moto-plano-label">Revisões do fabricante</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Fechar"></button>
+                </div>
+                <div class="modal-body">
+                    <div id="moto-plano-alerta" class="alert hidden" role="alert"></div>
+                    <div class="fw-semibold mb-1">Entrega da moto</div>
+                    <div class="row g-3 mb-1">
+                        <div class="col-7">
+                            <label for="moto-pl-data" class="form-label">Data</label>
+                            <div class="campo-data">
+                                <div class="input-group">
+                                    <input type="text" class="form-control" id="moto-pl-data" data-tipo="data" placeholder="dd/mm/aaaa" inputmode="numeric" maxlength="10" autocomplete="off">
+                                    <button type="button" class="btn btn-outline-secondary botao-calendario" data-calendario aria-label="Abrir calendário" aria-expanded="false"></button>
+                                </div>
+                                <div class="mini-calendario hidden" role="dialog" aria-label="Escolher data"></div>
+                                <div class="invalid-feedback"></div>
+                            </div>
+                        </div>
+                        <div class="col-5">
+                            <label for="moto-pl-km" class="form-label">Km</label>
+                            <input type="text" class="form-control" id="moto-pl-km" data-tipo="inteiro" data-minimo="0" data-maximo="9999999" data-vazio="Informe o km." inputmode="numeric" maxlength="7" autocomplete="off">
+                            <div class="invalid-feedback"></div>
+                        </div>
+                    </div>
+                    <div class="small-muted mb-3">1ª revisão com 1.000 km ou 6 meses; depois, a cada 5.000 km ou 6 meses, o que ocorrer primeiro, sempre contados da entrega. Tolerância de ± 100 km e ± 15 dias.</div>
+                    <div id="moto-pl-historico" class="mt-4 hidden">
+                        <h6>Feitas</h6>
+                        <ul class="list-group" id="moto-pl-realizadas"></ul>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
+                    <button type="submit" class="btn btn-primary" id="moto-pl-salvar">Salvar entrega</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <div class="modal fade" id="modal-moto-realizacao" tabindex="-1" aria-labelledby="modal-moto-realizacao-label" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-scrollable">
+            <form class="modal-content form-validado" id="form-moto-realizacao" novalidate>
+                <div class="modal-header">
+                    <h5 class="modal-title" id="modal-moto-realizacao-label">Revisão feita</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Fechar"></button>
+                </div>
+                <div class="modal-body">
+                    <div id="moto-realizacao-alerta" class="alert alert-danger hidden" role="alert"></div>
+                    <div class="row g-3 mb-1">
+                        <div class="col-7">
+                            <label for="moto-re-data" class="form-label">Data</label>
+                            <div class="campo-data">
+                                <div class="input-group">
+                                    <input type="text" class="form-control" id="moto-re-data" data-tipo="data" placeholder="dd/mm/aaaa" inputmode="numeric" maxlength="10" autocomplete="off">
+                                    <button type="button" class="btn btn-outline-secondary botao-calendario" data-calendario aria-label="Abrir calendário" aria-expanded="false"></button>
+                                </div>
+                                <div class="mini-calendario hidden" role="dialog" aria-label="Escolher data"></div>
+                                <div class="invalid-feedback"></div>
+                            </div>
+                        </div>
+                        <div class="col-5">
+                            <label for="moto-re-km" class="form-label">Km</label>
+                            <input type="text" class="form-control" id="moto-re-km" data-tipo="inteiro" data-minimo="0" data-maximo="9999999" data-vazio="Informe o km." inputmode="numeric" maxlength="7" autocomplete="off">
+                            <div class="invalid-feedback"></div>
+                        </div>
+                        <div class="col-5">
+                            <label for="moto-re-valor" class="form-label">Valor (R$)</label>
+                            <input type="text" class="form-control" id="moto-re-valor" data-tipo="moeda-opcional" inputmode="numeric" maxlength="12" autocomplete="off">
+                            <div class="invalid-feedback"></div>
+                        </div>
+                        <div class="col-7">
+                            <label for="moto-re-observacao" class="form-label">Observação</label>
+                            <input type="text" class="form-control" id="moto-re-observacao" maxlength="500" autocomplete="off">
+                            <div class="invalid-feedback"></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
+                    <button type="submit" class="btn btn-primary" id="moto-re-salvar">Registrar</button>
                 </div>
             </form>
         </div>
@@ -3837,6 +4239,18 @@
         let maeMes = null;
         let maeRegistros = [];
         let maeDiaEmEdicao = null;
+
+        const MOTO_URL = `${API_BASE}/moto-service`;
+        // Painel da aba Moto (GET painel), o abastecimento e a revisão abertos nos modais
+        // (null ao incluir), a revisão sendo marcada como feita e os dois campos de valor
+        // digitados por último (o terceiro é calculado). Ficam aqui porque limparDashboard()
+        // roda na carga da página.
+        let motoPainel = null;
+        let motoAbastecimentoEmEdicao = null;
+        let motoRevisaoEmEdicao = null;
+        let motoRevisaoRealizando = null;
+        let motoOrdemCalculo = [];
+        let graficoMotoRendimento = null;
 
         const USUARIOS_URL = `${API_BASE}/autenticacao-service/usuarios`;
         const PERFIS_URL = `${API_BASE}/autenticacao-service/perfis`;
@@ -4981,6 +5395,9 @@
 
             // Mãe
             limparAbaMae();
+
+            // Moto
+            limparAbaMoto();
 
             // Administração
             limparAbaAdministracao();
@@ -6269,6 +6686,7 @@
             'tab-ponto': () => carregarPontoDashboard(),
             'tab-livros': () => carregarLivrosDashboard(),
             'tab-mae': () => carregarMaeDashboard(),
+            'tab-moto': () => carregarMotoDashboard(),
             'tab-administracao': () => carregarAdministracao(0)
         };
 
@@ -6616,6 +7034,13 @@
                 case 'senha':
                     if (!valor) return 'Informe a senha.';
                     if (!/^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@$!%*?&])[A-Za-z\d@$!%*?&]{8,}$/.test(input.value)) return 'Senha fora da regra abaixo.';
+                    return null;
+
+                // Litros e preço por litro da aba Moto: três casas, maior que zero.
+                case 'decimal3':
+                    if (!valor) return input.dataset.vazio || 'Informe o valor.';
+                    if (!/^\d{1,3},\d{3}$/.test(valor)) return 'Valor inválido.';
+                    if (parseMoedaBR(valor) <= 0) return 'Maior que zero.';
                     return null;
 
                 // Pressão arterial da aba Mãe, como as cuidadoras anotam: "13/8".
@@ -8704,7 +9129,7 @@
         });
 
         // Máscaras e validação campo a campo valem para todos os formulários de cadastro.
-        ['form-livro', 'form-mae', 'form-novo-acompanhamento', 'form-remedio', 'form-sintoma', 'form-nova-folha', 'form-item-folha', 'form-admin-usuario', 'form-troca-senha', ...FORMULARIOS_GASTOS].forEach(idFormulario => {
+        ['form-livro', 'form-mae', 'form-moto-abastecimento', 'form-moto-revisao', 'form-moto-plano', 'form-moto-realizacao', 'form-novo-acompanhamento', 'form-remedio', 'form-sintoma', 'form-nova-folha', 'form-item-folha', 'form-admin-usuario', 'form-troca-senha', ...FORMULARIOS_GASTOS].forEach(idFormulario => {
             const form = document.getElementById(idFormulario);
 
             form.addEventListener('input', function(event) {
@@ -8716,6 +9141,8 @@
                     input.value = (input.value.trim().startsWith('-') ? '-' : '') + mascararMoedaBR(input.value);
                 } else if (input.dataset.tipo?.startsWith('moeda')) {
                     input.value = mascararMoedaBR(input.value);
+                } else if (input.dataset.tipo === 'decimal3') {
+                    input.value = mascararDecimal3(input.value);
                 } else if (input.dataset.tipo === 'pa') {
                     input.value = mascararPressaoMae(input.value);
                 } else if (input.dataset.tipo === 'temperatura') {
@@ -13364,6 +13791,663 @@
         });
 
         // ============================================
+        // MOTO (abastecimentos e revisões, moto-service)
+        // ============================================
+        // Uma chamada (GET painel) traz tudo já calculado pelo serviço: o km/l de cada
+        // tanque, as médias e a situação de cada revisão. Aqui só se formata; depois de
+        // qualquer gravação o painel inteiro é pedido de novo.
+
+        const CAMPOS_CALCULO_MOTO = ['moto-ab-litros', 'moto-ab-valor-litro', 'moto-ab-total'];
+        const SITUACOES_MOTO = {
+            VENCIDA: { texto: 'Vencida', classe: 'text-bg-danger' },
+            JANELA: { texto: 'Na janela', classe: 'text-bg-primary' },
+            PROXIMA: { texto: 'Próxima', classe: 'text-bg-warning' },
+            EM_DIA: { texto: 'Em dia', classe: 'text-bg-success' }
+        };
+
+        function mostrarAlertaMoto(mensagem, tipo = 'success') {
+            const alerta = document.getElementById('moto-alerta');
+            alerta.className = `alert alert-${tipo}`;
+            alerta.textContent = mensagem;
+            show('moto-alerta');
+            sumirSeSucesso(alerta);
+        }
+
+        function mostrarAlertaModalMoto(id, mensagem, tipo = 'danger') {
+            const alerta = document.getElementById(id);
+            alerta.className = `alert alert-${tipo}`;
+            alerta.textContent = mensagem;
+            show(id);
+            sumirSeSucesso(alerta);
+        }
+
+        // Três casas, os dígitos entrando pela direita como na máscara de centavos:
+        // "7349" vira "7,349" (litros e preço por litro da bomba; o teclado numérico do
+        // iPhone não tem vírgula).
+        function mascararDecimal3(valor) {
+            const digitos = valor.replace(/\D/g, '').replace(/^0+/, '').slice(0, 6);
+            if (!digitos) return '';
+            const completo = digitos.padStart(4, '0');
+            return `${completo.slice(0, -3)},${completo.slice(-3)}`;
+        }
+
+        function formatarKmMoto(km) {
+            return km == null ? '--' : `${Number(km).toLocaleString('pt-BR')} km`;
+        }
+
+        function isoDeDataBRMoto(texto) {
+            const data = parseDataBR(texto.trim());
+            return `${data.getFullYear()}-${String(data.getMonth() + 1).padStart(2, '0')}-${String(data.getDate()).padStart(2, '0')}`;
+        }
+
+        function hojeBRMoto() {
+            return new Date().toLocaleDateString('pt-BR');
+        }
+
+        function decimal3Moto(valor) {
+            return valor == null ? '' : mascararDecimal3(Number(valor).toFixed(3));
+        }
+
+        function moedaMoto(valor) {
+            return valor == null ? '' : mascararMoedaBR(Number(valor).toFixed(2));
+        }
+
+        function limparAbaMoto() {
+            motoPainel = null;
+            if (graficoMotoRendimento) { graficoMotoRendimento.destroy(); graficoMotoRendimento = null; }
+            ['media', 'custo', 'mes', 'km'].forEach(c => {
+                document.getElementById(`card-moto-${c}`).textContent = '--';
+                document.getElementById(`card-moto-${c}-detalhe`).textContent = '--';
+            });
+            document.getElementById('moto-km-atual').textContent = '';
+            document.getElementById('moto-contador').textContent = '';
+            document.getElementById('moto-plano').innerHTML = '<div class="col-12 text-muted">Nenhum dado carregado.</div>';
+            document.getElementById('moto-revisoes').innerHTML = '<div class="col-12 text-muted">Nenhum dado carregado.</div>';
+            document.getElementById('moto-abastecimentos').innerHTML = '';
+            hide('moto-grafico-card');
+        }
+
+        async function carregarMotoDashboard() {
+            motoPainel = await apiRequest({ url: `${MOTO_URL}/painel` });
+            renderizarMoto();
+        }
+
+        async function carregarSomenteMoto() {
+            try {
+                await carregarMotoDashboard();
+            } catch (error) {
+                console.error(error);
+                if (String(error.message || '').includes('Sessão expirada')) {
+                    limparSessaoCompleta();
+                    mostrarLogin();
+                    setLoginError('Sua sessão expirou. Faça login novamente.');
+                    return;
+                }
+                mostrarAlertaMoto(error.message || 'Erro ao carregar a moto.', 'danger');
+            }
+        }
+
+        function renderizarMoto() {
+            const { resumo, abastecimentos, revisoes, quilometragemAtual } = motoPainel;
+
+            document.getElementById('moto-km-atual').textContent =
+                quilometragemAtual != null ? `Hodômetro: ${formatarKmMoto(quilometragemAtual)}` : '';
+
+            const texto = (id, valor) => { document.getElementById(id).textContent = valor; };
+            texto('card-moto-media', resumo.mediaKmPorLitro != null ? `${formatarNumero(resumo.mediaKmPorLitro, 1)} km/l` : '--');
+            texto('card-moto-media-detalhe', resumo.ultimoKmPorLitro != null
+                ? `Último tanque: ${formatarNumero(resumo.ultimoKmPorLitro, 1)} km/l` : 'Precisa de dois tanques cheios');
+            texto('card-moto-custo', resumo.custoPorKm != null ? formatarMoedaBR(resumo.custoPorKm) : '--');
+            texto('card-moto-custo-detalhe', resumo.ultimoValorLitro != null
+                ? `Último litro: ${formatarMoedaBR(resumo.ultimoValorLitro)}` : '--');
+            texto('card-moto-mes', formatarMoedaBR(resumo.gastoMes));
+            texto('card-moto-mes-detalhe', resumo.abastecimentosMes
+                ? `${resumo.abastecimentosMes} ${resumo.abastecimentosMes === 1 ? 'abastecimento' : 'abastecimentos'} · ${formatarNumero(resumo.litrosMes, 1)} l`
+                : 'Nenhum abastecimento');
+            texto('card-moto-km', resumo.kmRodados != null ? formatarKmMoto(resumo.kmRodados) : '--');
+            texto('card-moto-km-detalhe', resumo.abastecimentos
+                ? `Combustível: ${formatarMoedaBR(resumo.totalGasto)}` : '--');
+
+            renderizarPlanoMoto(motoPainel.plano);
+            renderizarRevisoesMoto(revisoes);
+            renderizarAbastecimentosMoto(abastecimentos);
+            criarGraficoMotoRendimento(abastecimentos);
+        }
+
+        function textoFaltamKmMoto(faltamKm) {
+            const km = Math.abs(faltamKm).toLocaleString('pt-BR');
+            return faltamKm > 0 ? `faltam ${km} km` : faltamKm === 0 ? 'chegou' : `passou ${km} km`;
+        }
+
+        function textoFaltamDiasMoto(faltamDias) {
+            const dias = Math.abs(faltamDias);
+            return faltamDias > 1 ? `faltam ${dias} dias` : faltamDias === 1 ? 'amanhã'
+                : faltamDias === 0 ? 'hoje' : dias === 1 ? 'venceu ontem' : `venceu há ${dias} dias`;
+        }
+
+        // A próxima revisão do plano do fabricante; o serviço calcula marcos, janela e situação.
+        function renderizarPlanoMoto(plano) {
+            const area = document.getElementById('moto-plano');
+            if (!plano) {
+                area.innerHTML = `<div class="col-12 col-md-6 col-xl-4">
+                    <div class="moto-revisao">
+                        <div class="moto-revisao-linhas">Informe a data e o km da entrega para acompanhar as revisões do fabricante: a 1ª com 1.000 km ou 6 meses, depois a cada 5.000 km ou 6 meses.</div>
+                        <div class="moto-revisao-acoes">
+                            <button type="button" class="btn btn-sm btn-primary" data-plano-moto="editar">Informar entrega</button>
+                        </div>
+                    </div>
+                </div>`;
+                return;
+            }
+            const situacao = SITUACOES_MOTO[plano.situacao];
+            const kmJanela = `${plano.quilometragemMinima.toLocaleString('pt-BR')} a ${formatarKmMoto(plano.quilometragemMaxima)}`;
+            const dataJanela = `${formatarDataISO(plano.dataMinima)} a ${formatarDataISO(plano.dataMaxima)}`;
+            const linhas = [
+                `Aos ${formatarKmMoto(plano.quilometragem)} · ${textoFaltamKmMoto(plano.faltamKm)}`,
+                `Em ${formatarDataISO(plano.data)} · ${textoFaltamDiasMoto(plano.faltamDias)}`,
+                `<span class="small-muted">Tolerância: ${kmJanela} · ${dataJanela}</span>`,
+                `<span class="small-muted">O que ocorrer primeiro. Entrega: ${formatarDataISO(plano.dataEntrega)}, ${formatarKmMoto(plano.kmEntrega)}</span>`
+            ];
+            area.innerHTML = `<div class="col-12 col-md-6 col-xl-4">
+                <div class="moto-revisao situacao-${plano.situacao}">
+                    <div class="moto-revisao-cabecalho">
+                        <strong>${plano.numero}ª revisão</strong>
+                        <span class="badge ${situacao.classe}">${situacao.texto}</span>
+                    </div>
+                    <div class="moto-revisao-linhas">${linhas.map(l => `<div>${l}</div>`).join('')}</div>
+                    <div class="moto-revisao-acoes">
+                        <button type="button" class="btn btn-sm btn-outline-success" data-plano-moto="feita">Feita</button>
+                        <button type="button" class="btn btn-sm btn-outline-secondary" data-plano-moto="editar">Histórico</button>
+                    </div>
+                </div>
+            </div>`;
+        }
+
+        function linhasRevisaoMoto(r) {
+            const linhas = [];
+            if (r.proximaQuilometragem != null) {
+                linhas.push(`Aos ${formatarKmMoto(r.proximaQuilometragem)} · ${textoFaltamKmMoto(r.faltamKm)}`);
+            }
+            if (r.proximaData) {
+                linhas.push(`Em ${formatarDataISO(r.proximaData)} · ${textoFaltamDiasMoto(r.faltamDias)}`);
+            }
+            linhas.push(`<span class="small-muted">Última: ${formatarDataISO(r.ultimaData)}, ${formatarKmMoto(r.ultimaQuilometragem)}</span>`);
+            return linhas;
+        }
+
+        function renderizarRevisoesMoto(revisoes) {
+            const lista = document.getElementById('moto-revisoes');
+            if (!revisoes.length) {
+                lista.innerHTML = '<div class="col-12 text-muted">Nenhum item cadastrado. Em "Novo item", cadastre o que tiver intervalo próprio (relação, pneus, lubrificação da corrente...) para ser avisado quando chegar a hora.</div>';
+                return;
+            }
+            lista.innerHTML = revisoes.map(r => {
+                const situacao = SITUACOES_MOTO[r.situacao];
+                return `<div class="col-12 col-md-6 col-xl-4">
+                    <div class="moto-revisao situacao-${r.situacao}">
+                        <div class="moto-revisao-cabecalho">
+                            <strong>${escapeHtml(r.descricao)}</strong>
+                            <span class="badge ${situacao.classe}">${situacao.texto}</span>
+                        </div>
+                        <div class="moto-revisao-linhas">${linhasRevisaoMoto(r).map(l => `<div>${l}</div>`).join('')}</div>
+                        <div class="moto-revisao-acoes">
+                            <button type="button" class="btn btn-sm btn-outline-success" data-realizar-revisao-moto="${r.id}">Feita</button>
+                            <button type="button" class="btn btn-sm btn-outline-secondary" data-editar-revisao-moto="${r.id}">Editar</button>
+                        </div>
+                    </div>
+                </div>`;
+            }).join('');
+        }
+
+        function renderizarAbastecimentosMoto(abastecimentos) {
+            const total = abastecimentos.length;
+            document.getElementById('moto-contador').textContent =
+                total === 1 ? '1 abastecimento' : `${total} abastecimentos`;
+            const corpo = document.getElementById('moto-abastecimentos');
+            if (!total) {
+                corpo.innerHTML = '<tr><td colspan="6" class="text-muted">Nenhum abastecimento lançado.</td></tr>';
+                return;
+            }
+            corpo.innerHTML = abastecimentos.map(a => {
+                const rendimento = a.kmPorLitro != null ? formatarNumero(a.kmPorLitro, 1)
+                    : !a.tanqueCheio ? '<span class="small-muted">parcial</span>' : '<span class="small-muted">—</span>';
+                const observacao = a.observacao ? ` title="${escapeHtml(a.observacao)}"` : '';
+                return `<tr data-abastecimento-moto="${a.id}"${observacao}>
+                    <td>${formatarDataISO(a.data)}</td>
+                    <td class="text-end">${Number(a.quilometragem).toLocaleString('pt-BR')}</td>
+                    <td class="text-end">${formatarNumero(a.litros, 2)}</td>
+                    <td class="text-end d-none d-sm-table-cell">${formatarNumero(a.valorLitro, 2)}</td>
+                    <td class="text-end">${formatarNumero(a.valorTotal, 2)}</td>
+                    <td class="text-end fw-semibold">${rendimento}</td>
+                </tr>`;
+            }).join('');
+        }
+
+        function criarGraficoMotoRendimento(abastecimentos) {
+            if (graficoMotoRendimento) { graficoMotoRendimento.destroy(); graficoMotoRendimento = null; }
+            const pontos = abastecimentos.filter(a => a.kmPorLitro != null).reverse();
+            // Um ponto só não é tendência.
+            if (pontos.length < 2) {
+                hide('moto-grafico-card');
+                return;
+            }
+            show('moto-grafico-card');
+            const opcoes = opcoesPadraoComDatalabels('Rendimento de cada tanque (km/l)', v => formatarNumero(v, 1));
+            opcoes.plugins.legend.display = false;
+            graficoMotoRendimento = new Chart(document.getElementById('moto-rendimento'), {
+                type: 'line',
+                data: {
+                    labels: pontos.map(a => formatarDataISO(a.data).slice(0, 5)),
+                    datasets: [{
+                        label: 'km/l',
+                        data: pontos.map(a => Number(a.kmPorLitro)),
+                        borderWidth: 2,
+                        tension: 0.2,
+                        fill: false
+                    }]
+                },
+                options: {
+                    ...opcoes,
+                    scales: {
+                        x: { ticks: { padding: 10 } },
+                        y: { ticks: { padding: 10 }, grace: '10%' }
+                    }
+                }
+            });
+        }
+
+        // ----- Abastecimento -----
+
+        // Dos três valores da bomba, o que não foi digitado por último é calculado a
+        // partir dos outros dois. Começa calculando o total (litros e preço primeiro).
+        function calcularValoresMoto(idEditado) {
+            motoOrdemCalculo = [...motoOrdemCalculo.filter(id => id !== idEditado), idEditado].slice(-2);
+            if (motoOrdemCalculo.length < 2) return;
+            const alvo = CAMPOS_CALCULO_MOTO.find(id => !motoOrdemCalculo.includes(id));
+            const valor = id => parseMoedaBR(document.getElementById(id).value);
+            const litros = valor('moto-ab-litros');
+            const preco = valor('moto-ab-valor-litro');
+            const total = valor('moto-ab-total');
+            const conhecidos = motoOrdemCalculo.map(valor);
+            if (conhecidos.some(v => !(v > 0))) return;
+
+            const campo = document.getElementById(alvo);
+            if (alvo === 'moto-ab-total') campo.value = moedaMoto(litros * preco);
+            if (alvo === 'moto-ab-litros') campo.value = decimal3Moto(total / preco);
+            if (alvo === 'moto-ab-valor-litro') campo.value = decimal3Moto(total / litros);
+            marcarCampo(campo, null);
+        }
+
+        function abrirAbastecimentoMoto(id) {
+            const abastecimento = id ? motoPainel.abastecimentos.find(a => String(a.id) === String(id)) : null;
+            motoAbastecimentoEmEdicao = abastecimento;
+            motoOrdemCalculo = ['moto-ab-litros', 'moto-ab-valor-litro'];
+            const form = document.getElementById('form-moto-abastecimento');
+            form.reset();
+            form.querySelectorAll('[data-tipo]').forEach(input => marcarCampo(input, null));
+            hide('moto-abastecimento-alerta');
+
+            document.getElementById('modal-moto-abastecimento-label').textContent =
+                abastecimento ? `Abastecimento de ${formatarDataISO(abastecimento.data)}` : 'Novo abastecimento';
+            document.getElementById('moto-ab-excluir').classList.toggle('hidden', !abastecimento);
+            document.getElementById('moto-ab-data').value = abastecimento ? formatarDataISO(abastecimento.data) : hojeBRMoto();
+            document.getElementById('moto-ab-km').value = abastecimento ? abastecimento.quilometragem : '';
+            document.getElementById('moto-ab-litros').value = abastecimento ? decimal3Moto(abastecimento.litros) : '';
+            document.getElementById('moto-ab-valor-litro').value = abastecimento ? decimal3Moto(abastecimento.valorLitro) : '';
+            document.getElementById('moto-ab-total').value = abastecimento ? moedaMoto(abastecimento.valorTotal) : '';
+            document.getElementById('moto-ab-cheio').checked = abastecimento ? abastecimento.tanqueCheio : true;
+            document.getElementById('moto-ab-observacao').value = abastecimento?.observacao || '';
+
+            bootstrap.Modal.getOrCreateInstance(document.getElementById('modal-moto-abastecimento')).show();
+        }
+
+        function validarFormularioMoto(form) {
+            let primeiroInvalido = null;
+            form.querySelectorAll('input[data-tipo]').forEach(input => {
+                const mensagem = validarCampo(input);
+                marcarCampo(input, mensagem);
+                if (mensagem && !primeiroInvalido) primeiroInvalido = input;
+            });
+            primeiroInvalido?.focus();
+            return !primeiroInvalido;
+        }
+
+        async function salvarAbastecimentoMoto() {
+            const form = document.getElementById('form-moto-abastecimento');
+            if (!validarFormularioMoto(form)) return;
+
+            const valor = id => document.getElementById(id).value.trim();
+            const corpo = {
+                data: isoDeDataBRMoto(valor('moto-ab-data')),
+                quilometragem: Number(valor('moto-ab-km')),
+                litros: parseMoedaBR(valor('moto-ab-litros')),
+                valorLitro: parseMoedaBR(valor('moto-ab-valor-litro')),
+                valorTotal: parseMoedaBR(valor('moto-ab-total')),
+                tanqueCheio: document.getElementById('moto-ab-cheio').checked,
+                observacao: valor('moto-ab-observacao') || null
+            };
+            const botao = document.getElementById('moto-ab-salvar');
+            botao.disabled = true;
+            try {
+                if (motoAbastecimentoEmEdicao) {
+                    await apiRequest({ url: `${MOTO_URL}/abastecimentos/${motoAbastecimentoEmEdicao.id}`, method: 'PUT', body: corpo });
+                } else {
+                    await apiRequest({ url: `${MOTO_URL}/abastecimentos`, method: 'POST', body: corpo });
+                }
+                bootstrap.Modal.getInstance(document.getElementById('modal-moto-abastecimento')).hide();
+                await carregarSomenteMoto();
+                mostrarAlertaMoto(`Abastecimento de ${formatarDataISO(corpo.data)} salvo.`);
+            } catch (error) {
+                mostrarAlertaModalMoto('moto-abastecimento-alerta', error.message || 'Erro ao salvar o abastecimento.');
+            } finally {
+                botao.disabled = false;
+            }
+        }
+
+        async function excluirAbastecimentoMoto() {
+            const abastecimento = motoAbastecimentoEmEdicao;
+            if (!abastecimento) return;
+            if (!confirm(`Excluir o abastecimento de ${formatarDataISO(abastecimento.data)} (${formatarKmMoto(abastecimento.quilometragem)})?`)) return;
+            try {
+                await apiRequest({ url: `${MOTO_URL}/abastecimentos/${abastecimento.id}`, method: 'DELETE' });
+                bootstrap.Modal.getInstance(document.getElementById('modal-moto-abastecimento')).hide();
+                await carregarSomenteMoto();
+                mostrarAlertaMoto(`Abastecimento de ${formatarDataISO(abastecimento.data)} excluído.`);
+            } catch (error) {
+                mostrarAlertaModalMoto('moto-abastecimento-alerta', error.message || 'Erro ao excluir o abastecimento.');
+            }
+        }
+
+        // ----- Revisão -----
+
+        function preencherHistoricoRevisaoMoto(revisao) {
+            const historico = revisao?.realizacoes || [];
+            document.getElementById('moto-rv-historico').classList.toggle('hidden', !revisao);
+            document.getElementById('moto-rv-realizacoes').innerHTML = historico.length
+                ? historico.map(r => {
+                    const detalhes = [formatarKmMoto(r.quilometragem), r.valor != null ? formatarMoedaBR(r.valor) : '']
+                        .filter(Boolean).join(' · ');
+                    const observacao = r.observacao ? `<div class="small-muted">${escapeHtml(r.observacao)}</div>` : '';
+                    return `<li class="list-group-item d-flex justify-content-between align-items-center gap-2">
+                        <div><strong>${formatarDataISO(r.data)}</strong> · ${detalhes}${observacao}</div>
+                        <button type="button" class="btn btn-sm btn-outline-danger" data-remover-realizacao-moto="${r.id}">Remover</button>
+                    </li>`;
+                }).join('')
+                : '<li class="list-group-item text-muted">Nenhuma vez registrada. Use "Feita" no card quando fizer.</li>';
+        }
+
+        async function abrirRevisaoMoto(id) {
+            let revisao = null;
+            if (id) {
+                try {
+                    revisao = await apiRequest({ url: `${MOTO_URL}/revisoes/${id}` });
+                } catch (error) {
+                    mostrarAlertaMoto(error.message || 'Erro ao abrir a revisão.', 'danger');
+                    return;
+                }
+            }
+            motoRevisaoEmEdicao = revisao;
+            const form = document.getElementById('form-moto-revisao');
+            form.reset();
+            form.querySelectorAll('[data-tipo]').forEach(input => marcarCampo(input, null));
+            hide('moto-revisao-alerta');
+
+            document.getElementById('modal-moto-revisao-label').textContent = revisao ? revisao.descricao : 'Novo item';
+            document.getElementById('moto-rv-excluir').classList.toggle('hidden', !revisao);
+            document.getElementById('moto-rv-descricao').value = revisao?.descricao || '';
+            document.getElementById('moto-rv-intervalo-km').value = revisao?.intervaloKm ?? '';
+            document.getElementById('moto-rv-intervalo-meses').value = revisao?.intervaloMeses ?? '';
+            document.getElementById('moto-rv-inicio-data').value = revisao ? formatarDataISO(revisao.inicioData) : hojeBRMoto();
+            document.getElementById('moto-rv-inicio-km').value = revisao ? revisao.inicioQuilometragem : (motoPainel?.quilometragemAtual ?? '');
+            document.getElementById('moto-rv-observacao').value = revisao?.observacao || '';
+            // Com histórico, o ponto de partida só vale enquanto não houver nenhuma realização.
+            const temHistorico = Boolean(revisao?.realizacoes?.length);
+            document.getElementById('moto-rv-inicio-titulo').textContent =
+                temHistorico ? 'Ponto de partida (antes do histórico)' : 'Feita pela última vez em';
+            document.getElementById('moto-rv-inicio-ajuda').textContent = temHistorico
+                ? 'Só é usado se o histórico abaixo ficar vazio.'
+                : 'É daqui que a contagem começa. Depois, cada vez registrada em "Feita" passa a valer.';
+            preencherHistoricoRevisaoMoto(revisao);
+
+            bootstrap.Modal.getOrCreateInstance(document.getElementById('modal-moto-revisao')).show();
+        }
+
+        async function salvarRevisaoMoto() {
+            const form = document.getElementById('form-moto-revisao');
+            if (!validarFormularioMoto(form)) return;
+            const valor = id => document.getElementById(id).value.trim();
+            const numero = id => valor(id) === '' ? null : Number(valor(id));
+            const corpo = {
+                descricao: valor('moto-rv-descricao'),
+                intervaloKm: numero('moto-rv-intervalo-km'),
+                intervaloMeses: numero('moto-rv-intervalo-meses'),
+                inicioData: isoDeDataBRMoto(valor('moto-rv-inicio-data')),
+                inicioQuilometragem: numero('moto-rv-inicio-km'),
+                observacao: valor('moto-rv-observacao') || null
+            };
+            if (corpo.intervaloKm == null && corpo.intervaloMeses == null) {
+                marcarCampo(document.getElementById('moto-rv-intervalo-km'), 'Informe km ou meses.');
+                document.getElementById('moto-rv-intervalo-km').focus();
+                return;
+            }
+            const botao = document.getElementById('moto-rv-salvar');
+            botao.disabled = true;
+            try {
+                if (motoRevisaoEmEdicao) {
+                    await apiRequest({ url: `${MOTO_URL}/revisoes/${motoRevisaoEmEdicao.id}`, method: 'PUT', body: corpo });
+                } else {
+                    await apiRequest({ url: `${MOTO_URL}/revisoes`, method: 'POST', body: corpo });
+                }
+                bootstrap.Modal.getInstance(document.getElementById('modal-moto-revisao')).hide();
+                await carregarSomenteMoto();
+                mostrarAlertaMoto(`Revisão "${corpo.descricao}" salva.`);
+            } catch (error) {
+                mostrarAlertaModalMoto('moto-revisao-alerta', error.message || 'Erro ao salvar a revisão.');
+            } finally {
+                botao.disabled = false;
+            }
+        }
+
+        async function excluirRevisaoMoto() {
+            const revisao = motoRevisaoEmEdicao;
+            if (!revisao) return;
+            if (!confirm(`Excluir a revisão "${revisao.descricao}" e todo o histórico dela?`)) return;
+            try {
+                await apiRequest({ url: `${MOTO_URL}/revisoes/${revisao.id}`, method: 'DELETE' });
+                bootstrap.Modal.getInstance(document.getElementById('modal-moto-revisao')).hide();
+                await carregarSomenteMoto();
+                mostrarAlertaMoto(`Revisão "${revisao.descricao}" excluída.`);
+            } catch (error) {
+                mostrarAlertaModalMoto('moto-revisao-alerta', error.message || 'Erro ao excluir a revisão.');
+            }
+        }
+
+        async function removerRealizacaoMoto(realizacaoId) {
+            const revisao = motoRevisaoEmEdicao;
+            const realizacao = revisao?.realizacoes.find(r => String(r.id) === String(realizacaoId));
+            if (!realizacao || !confirm(`Remover a realização de ${formatarDataISO(realizacao.data)}?`)) return;
+            try {
+                await apiRequest({ url: `${MOTO_URL}/revisoes/${revisao.id}/realizacoes/${realizacao.id}`, method: 'DELETE' });
+                motoRevisaoEmEdicao = await apiRequest({ url: `${MOTO_URL}/revisoes/${revisao.id}` });
+                preencherHistoricoRevisaoMoto(motoRevisaoEmEdicao);
+                mostrarAlertaModalMoto('moto-revisao-alerta', `Realização de ${formatarDataISO(realizacao.data)} removida.`, 'success');
+                await carregarSomenteMoto();
+            } catch (error) {
+                mostrarAlertaModalMoto('moto-revisao-alerta', error.message || 'Erro ao remover a realização.');
+            }
+        }
+
+        // ----- Plano do fabricante -----
+
+        const TOLERANCIA_PLANO_MOTO = {
+            OK: { texto: 'No prazo', classe: 'text-bg-success' },
+            ATRASADA: { texto: 'Atrasada', classe: 'text-bg-danger' },
+            ANTECIPADA: { texto: 'Antecipada', classe: 'text-bg-warning' }
+        };
+
+        function preencherHistoricoPlanoMoto(plano) {
+            const realizadas = plano?.realizadas || [];
+            document.getElementById('moto-pl-historico').classList.toggle('hidden', !plano);
+            // Só a última sai: a numeração não pode ficar com buraco.
+            document.getElementById('moto-pl-realizadas').innerHTML = realizadas.length
+                ? realizadas.map((r, i) => {
+                    const tolerancia = TOLERANCIA_PLANO_MOTO[r.tolerancia];
+                    const detalhes = [formatarDataISO(r.data), formatarKmMoto(r.quilometragem), r.valor != null ? formatarMoedaBR(r.valor) : '']
+                        .filter(Boolean).join(' · ');
+                    const observacao = r.observacao ? `<div class="small-muted">${escapeHtml(r.observacao)}</div>` : '';
+                    const remover = i === 0
+                        ? `<button type="button" class="btn btn-sm btn-outline-danger" data-remover-plano-moto="${r.id}">Remover</button>` : '';
+                    return `<li class="list-group-item d-flex justify-content-between align-items-center gap-2">
+                        <div><strong>${r.numero}ª</strong> <span class="badge ${tolerancia.classe}">${tolerancia.texto}</span><div>${detalhes}</div>
+                            <div class="small-muted">Marco: ${formatarKmMoto(r.marcoQuilometragem)} ou ${formatarDataISO(r.marcoData)}</div>${observacao}</div>
+                        ${remover}
+                    </li>`;
+                }).join('')
+                : '<li class="list-group-item text-muted">Nenhuma registrada. Use "Feita" no card quando fizer.</li>';
+        }
+
+        function abrirPlanoMoto() {
+            const plano = motoPainel?.plano;
+            const form = document.getElementById('form-moto-plano');
+            form.reset();
+            form.querySelectorAll('[data-tipo]').forEach(input => marcarCampo(input, null));
+            hide('moto-plano-alerta');
+            document.getElementById('moto-pl-data').value = plano ? formatarDataISO(plano.dataEntrega) : hojeBRMoto();
+            document.getElementById('moto-pl-km').value = plano ? plano.kmEntrega : (motoPainel?.quilometragemAtual ?? 0);
+            preencherHistoricoPlanoMoto(plano);
+            bootstrap.Modal.getOrCreateInstance(document.getElementById('modal-moto-plano')).show();
+        }
+
+        async function salvarPlanoMoto() {
+            const form = document.getElementById('form-moto-plano');
+            if (!validarFormularioMoto(form)) return;
+            const corpo = {
+                dataEntrega: isoDeDataBRMoto(document.getElementById('moto-pl-data').value),
+                kmEntrega: Number(document.getElementById('moto-pl-km').value.trim())
+            };
+            const botao = document.getElementById('moto-pl-salvar');
+            botao.disabled = true;
+            try {
+                await apiRequest({ url: `${MOTO_URL}/moto`, method: 'PUT', body: corpo });
+                bootstrap.Modal.getInstance(document.getElementById('modal-moto-plano')).hide();
+                await carregarSomenteMoto();
+                mostrarAlertaMoto(`Entrega salva: ${formatarDataISO(corpo.dataEntrega)}, ${formatarKmMoto(corpo.kmEntrega)}.`);
+            } catch (error) {
+                mostrarAlertaModalMoto('moto-plano-alerta', error.message || 'Erro ao salvar a entrega.');
+            } finally {
+                botao.disabled = false;
+            }
+        }
+
+        async function removerRevisaoPlanoMoto(id) {
+            const revisao = motoPainel?.plano?.realizadas.find(r => String(r.id) === String(id));
+            if (!revisao || !confirm(`Remover a ${revisao.numero}ª revisão (${formatarDataISO(revisao.data)})?`)) return;
+            try {
+                await apiRequest({ url: `${MOTO_URL}/plano/realizacoes/${revisao.id}`, method: 'DELETE' });
+                await carregarSomenteMoto();
+                preencherHistoricoPlanoMoto(motoPainel.plano);
+                mostrarAlertaModalMoto('moto-plano-alerta', `${revisao.numero}ª revisão removida.`, 'success');
+            } catch (error) {
+                mostrarAlertaModalMoto('moto-plano-alerta', error.message || 'Erro ao remover a revisão.');
+            }
+        }
+
+        // ----- Revisão feita -----
+
+        // id null = a próxima revisão do plano do fabricante.
+        function abrirRealizacaoMoto(id) {
+            const plano = motoPainel.plano;
+            const revisao = id == null
+                ? (plano ? { plano: true, descricao: `${plano.numero}ª revisão` } : null)
+                : motoPainel.revisoes.find(r => String(r.id) === String(id));
+            if (!revisao) return;
+            motoRevisaoRealizando = revisao;
+            const form = document.getElementById('form-moto-realizacao');
+            form.reset();
+            form.querySelectorAll('[data-tipo]').forEach(input => marcarCampo(input, null));
+            hide('moto-realizacao-alerta');
+            document.getElementById('modal-moto-realizacao-label').textContent = `${revisao.descricao} feita`;
+            document.getElementById('moto-re-data').value = hojeBRMoto();
+            document.getElementById('moto-re-km').value = motoPainel.quilometragemAtual ?? '';
+            bootstrap.Modal.getOrCreateInstance(document.getElementById('modal-moto-realizacao')).show();
+        }
+
+        async function salvarRealizacaoMoto() {
+            const form = document.getElementById('form-moto-realizacao');
+            if (!validarFormularioMoto(form)) return;
+            const revisao = motoRevisaoRealizando;
+            const valor = id => document.getElementById(id).value.trim();
+            const corpo = {
+                data: isoDeDataBRMoto(valor('moto-re-data')),
+                quilometragem: Number(valor('moto-re-km')),
+                valor: valor('moto-re-valor') ? parseMoedaBR(valor('moto-re-valor')) : null,
+                observacao: valor('moto-re-observacao') || null
+            };
+            const botao = document.getElementById('moto-re-salvar');
+            botao.disabled = true;
+            try {
+                const url = revisao.plano ? `${MOTO_URL}/plano/realizacoes` : `${MOTO_URL}/revisoes/${revisao.id}/realizacoes`;
+                await apiRequest({ url, method: 'POST', body: corpo });
+                bootstrap.Modal.getInstance(document.getElementById('modal-moto-realizacao')).hide();
+                await carregarSomenteMoto();
+                mostrarAlertaMoto(`${revisao.descricao}: registrada em ${formatarDataISO(corpo.data)}.`);
+            } catch (error) {
+                mostrarAlertaModalMoto('moto-realizacao-alerta', error.message || 'Erro ao registrar.');
+            } finally {
+                botao.disabled = false;
+            }
+        }
+
+        document.getElementById('btn-novo-abastecimento-moto').addEventListener('click', () => abrirAbastecimentoMoto(null));
+        document.getElementById('btn-nova-revisao-moto').addEventListener('click', () => abrirRevisaoMoto(null));
+        document.getElementById('moto-abastecimentos').addEventListener('click', event => {
+            const linha = event.target.closest('[data-abastecimento-moto]');
+            if (linha) abrirAbastecimentoMoto(linha.dataset.abastecimentoMoto);
+        });
+        document.getElementById('moto-revisoes').addEventListener('click', event => {
+            const feita = event.target.closest('[data-realizar-revisao-moto]');
+            if (feita) return abrirRealizacaoMoto(feita.dataset.realizarRevisaoMoto);
+            const editar = event.target.closest('[data-editar-revisao-moto]');
+            if (editar) abrirRevisaoMoto(editar.dataset.editarRevisaoMoto);
+        });
+        document.getElementById('moto-plano').addEventListener('click', event => {
+            const botao = event.target.closest('[data-plano-moto]');
+            if (!botao) return;
+            if (botao.dataset.planoMoto === 'feita') abrirRealizacaoMoto(null);
+            else abrirPlanoMoto();
+        });
+        document.getElementById('moto-pl-realizadas').addEventListener('click', event => {
+            const remover = event.target.closest('[data-remover-plano-moto]');
+            if (remover) removerRevisaoPlanoMoto(remover.dataset.removerPlanoMoto);
+        });
+        document.getElementById('form-moto-plano').addEventListener('submit', event => {
+            event.preventDefault();
+            salvarPlanoMoto();
+        });
+        document.getElementById('moto-rv-realizacoes').addEventListener('click', event => {
+            const remover = event.target.closest('[data-remover-realizacao-moto]');
+            if (remover) removerRealizacaoMoto(remover.dataset.removerRealizacaoMoto);
+        });
+        // A máscara do campo roda antes, no laço compartilhado dos formulários.
+        document.getElementById('form-moto-abastecimento').addEventListener('input', event => {
+            if (event.target.hasAttribute('data-calculo-moto')) calcularValoresMoto(event.target.id);
+        });
+        document.getElementById('form-moto-abastecimento').addEventListener('submit', event => {
+            event.preventDefault();
+            salvarAbastecimentoMoto();
+        });
+        document.getElementById('form-moto-revisao').addEventListener('submit', event => {
+            event.preventDefault();
+            salvarRevisaoMoto();
+        });
+        document.getElementById('form-moto-realizacao').addEventListener('submit', event => {
+            event.preventDefault();
+            salvarRealizacaoMoto();
+        });
+        document.getElementById('moto-ab-excluir').addEventListener('click', excluirAbastecimentoMoto);
+        document.getElementById('moto-rv-excluir').addEventListener('click', excluirRevisaoMoto);
+
+        // ============================================
         // PONTO (espelho de ponto mensal, ponto-service)
         // ============================================
         // As horas chegam em minutos, com sinal, como o sistema de ponto da empresa
@@ -13834,7 +14918,7 @@
         const PERFIL_ADMIN = 'ROLE_ADMIN';
         const NOMES_PERFIS = {
             ROLE_ADMIN: 'Administração', ROLE_GASTOS: 'Gastos', ROLE_SAUDE: 'Saúde', ROLE_ENERGIA: 'Energia', ROLE_ENERGIA_LEITURA: 'Energia (leitura)',
-            ROLE_REMEDIOS: 'Remédios', ROLE_SALARIO: 'Salário', ROLE_SUPERMERCADO: 'Supermercado', ROLE_PONTO: 'Ponto', ROLE_LIVROS: 'Livros', ROLE_MAE: 'Mãe'
+            ROLE_REMEDIOS: 'Remédios', ROLE_SALARIO: 'Salário', ROLE_SUPERMERCADO: 'Supermercado', ROLE_PONTO: 'Ponto', ROLE_LIVROS: 'Livros', ROLE_MAE: 'Mãe', ROLE_MOTO: 'Moto'
         };
         // Perfis que não fazem sentido juntos: marcar um desmarca os outros do grupo.
         const PERFIS_EXCLUSIVOS = [['ROLE_ENERGIA', 'ROLE_ENERGIA_LEITURA']];
