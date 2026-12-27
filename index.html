@@ -10,6 +10,7 @@
     <script src="https://cdn.jsdelivr.net/npm/chart.js@4.6.1"></script>
     <script src="https://cdn.jsdelivr.net/npm/chartjs-plugin-datalabels@2.2.0"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/jspdf@2.5.2/dist/jspdf.umd.min.js"></script>
 
     <style>
         :root {
@@ -525,6 +526,90 @@
                 padding-left: 6px;
                 padding-right: 6px;
             }
+        }
+
+        /* ----- Pai ----- */
+        @media (max-width: 575.98px) {
+            .pai-acoes {
+                width: 100%;
+            }
+
+            .pai-acoes > * {
+                flex: 1 1 0;
+            }
+        }
+
+        .pai-medicamento {
+            display: flex;
+            flex-direction: column;
+            height: 100%;
+            padding: 12px;
+            border: 1px solid #e6e8eb;
+            border-left-width: 4px;
+            border-radius: 14px;
+            background: #fff;
+            transition: box-shadow .3s;
+        }
+
+        .pai-medicamento.situacao-ACABOU { border-left-color: #dc3545; }
+        .pai-medicamento.situacao-COMPRAR { border-left-color: #fd7e14; }
+        .pai-medicamento.situacao-EM_BREVE { border-left-color: #ffc107; }
+        .pai-medicamento.situacao-OK { border-left-color: #198754; }
+        .pai-medicamento.situacao-SUSPENSO { border-left-color: #adb5bd; background: #f8f9fa; }
+
+        .pai-medicamento.pai-destaque {
+            box-shadow: 0 0 0 3px rgba(13, 110, 253, .35);
+        }
+
+        .badge.pai-badge-comprar {
+            background: #fd7e14;
+            color: #fff;
+        }
+
+        .pai-cabecalho {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            gap: 8px;
+            margin-bottom: 4px;
+        }
+
+        .pai-linhas {
+            font-size: .875rem;
+            color: #495057;
+            font-variant-numeric: tabular-nums;
+            flex: 1 1 auto;
+        }
+
+        .pai-botoes {
+            display: flex;
+            gap: 6px;
+            margin-top: 10px;
+        }
+
+        .pai-botoes .btn {
+            flex: 1 1 0;
+            padding-left: 4px;
+            padding-right: 4px;
+        }
+
+        .pai-comprar li {
+            display: flex;
+            gap: 8px;
+            align-items: baseline;
+            padding: 6px 0;
+            border-top: 1px solid #f1f3f5;
+            cursor: pointer;
+        }
+
+        .pai-comprar li:first-child {
+            border-top: 0;
+            padding-top: 0;
+        }
+
+        .pai-comprar .badge {
+            flex: 0 0 auto;
+            min-width: 72px;
         }
 
         /* Flex em coluna: um <button> com height 100% centraliza o conteúdo na vertical,
@@ -1206,6 +1291,11 @@
           <li class="nav-item" role="presentation">
             <button class="nav-link" id="mae-tab" data-perfil="ROLE_MAE" data-bs-toggle="tab" data-bs-target="#tab-mae" type="button" role="tab">
                 <svg class="icone-aba" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M9 5a3 3 0 1 1-6 0 3 3 0 0 1 6 0m-9 8c0 1 1 1 1 1h10s1 0 1-1-1-4-6-4-6 3-6 4m13.5-8.09c1.387-1.425 4.855 1.07 0 4.277-4.854-3.207-1.387-5.702 0-4.276Z"/></svg>Mãe
+            </button>
+          </li>
+          <li class="nav-item" role="presentation">
+            <button class="nav-link" id="pai-tab" data-perfil="ROLE_PAI" data-bs-toggle="tab" data-bs-target="#tab-pai" type="button" role="tab">
+                <svg class="icone-aba" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M7 6h2v2h2v2H9v2H7v-2H5V8h2z"/><path d="M2 1a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v2a1 1 0 0 1-1 1v10.5a1.5 1.5 0 0 1-1.5 1.5h-7A1.5 1.5 0 0 1 3 14.5V4a1 1 0 0 1-1-1zm2 3v10.5a.5.5 0 0 0 .5.5h7a.5.5 0 0 0 .5-.5V4zM3 3h10V1H3z"/></svg>Pai
             </button>
           </li>
           <li class="nav-item" role="presentation">
@@ -1989,6 +2079,35 @@
                     <span class="small-muted" id="mae-contador"></span>
                 </div>
                 <div id="mae-dias" class="row g-3"></div>
+            </div>
+
+            <!-- ABA PAI -->
+            <div class="tab-pane fade" id="tab-pai" role="tabpanel" aria-labelledby="pai-tab">
+                <div id="pai-alerta" class="alert hidden" role="alert"></div>
+
+                <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+                    <div>
+                        <h5 class="mb-0">Medicamentos do pai</h5>
+                        <div class="small-muted" id="pai-contador"></div>
+                    </div>
+                    <div class="d-flex gap-2 pai-acoes">
+                        <button id="pai-exportar-estoque" class="btn btn-outline-primary" type="button" disabled>Exportar estoque</button>
+                        <button id="btn-novo-medicamento-pai" class="btn btn-primary" type="button">Novo medicamento</button>
+                    </div>
+                </div>
+
+                <div class="card mb-4">
+                    <div class="card-body">
+                        <div class="d-flex justify-content-between align-items-center gap-2 mb-2">
+                            <h6 class="mb-0">O que comprar</h6>
+                            <button type="button" class="btn btn-sm btn-outline-primary" id="pai-exportar-pdf" disabled>Exportar PDF</button>
+                        </div>
+                        <ul class="list-unstyled mb-0 pai-comprar" id="pai-comprar"></ul>
+                    </div>
+                </div>
+
+                <div id="pai-medicamentos" class="row g-3 mb-3"></div>
+                <div class="small-muted">O estoque é estimado a partir da última conferência: a posologia é descontada a cada dia e as compras somam. "Comprar até" é o dia em que o estoque acaba menos a folga do medicamento.</div>
             </div>
 
             <!-- ABA MOTO -->
@@ -3223,6 +3342,287 @@
         </div>
     </div>
 
+    <!-- MODAIS DO PAI -->
+    <div class="modal fade" id="modal-pai-medicamento" tabindex="-1" aria-labelledby="modal-pai-medicamento-label" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-scrollable">
+            <form class="modal-content form-validado" id="form-pai-medicamento" novalidate>
+                <div class="modal-header">
+                    <h5 class="modal-title" id="modal-pai-medicamento-label">Novo medicamento</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Fechar"></button>
+                </div>
+                <div class="modal-body">
+                    <div id="pai-medicamento-alerta" class="alert hidden" role="alert"></div>
+                    <div class="row g-3 mb-1">
+                        <div class="col-7">
+                            <label for="pai-md-nome" class="form-label">Nome</label>
+                            <input type="text" class="form-control" id="pai-md-nome" data-tipo="texto" maxlength="100" placeholder="Ex.: Losartana" autocomplete="off">
+                            <div class="invalid-feedback"></div>
+                        </div>
+                        <div class="col-5">
+                            <label for="pai-md-concentracao" class="form-label">Concentração</label>
+                            <input type="text" class="form-control" id="pai-md-concentracao" maxlength="50" placeholder="50 mg" autocomplete="off">
+                            <div class="invalid-feedback"></div>
+                        </div>
+                    </div>
+                    <div class="row g-3 mb-1">
+                        <div class="col-6">
+                            <label for="pai-md-unidade" class="form-label">Unidade</label>
+                            <input type="text" class="form-control" id="pai-md-unidade" data-tipo="texto" maxlength="20" list="pai-unidades" autocomplete="off">
+                            <datalist id="pai-unidades">
+                                <option value="comprimido"></option>
+                                <option value="cápsula"></option>
+                                <option value="gota"></option>
+                                <option value="ml"></option>
+                                <option value="sachê"></option>
+                                <option value="ampola"></option>
+                                <option value="adesivo"></option>
+                                <option value="jato"></option>
+                            </datalist>
+                            <div class="invalid-feedback"></div>
+                        </div>
+                        <div class="col-6">
+                            <label for="pai-md-por-caixa" class="form-label">Por caixa/frasco</label>
+                            <input type="text" class="form-control" id="pai-md-por-caixa" data-tipo="quantidade" data-positivo data-vazio="Informe." inputmode="decimal" maxlength="11" autocomplete="off">
+                            <div class="invalid-feedback"></div>
+                        </div>
+                    </div>
+                    <div class="fw-semibold mb-1 mt-2">Posologia</div>
+                    <div class="row g-3 mb-1">
+                        <div class="col-4">
+                            <label for="pai-md-dose" class="form-label">Dose</label>
+                            <input type="text" class="form-control" id="pai-md-dose" data-tipo="quantidade" data-positivo data-vazio="Informe." inputmode="decimal" maxlength="11" autocomplete="off">
+                            <div class="invalid-feedback"></div>
+                        </div>
+                        <div class="col-4">
+                            <label for="pai-md-vezes" class="form-label">Vezes</label>
+                            <input type="text" class="form-control" id="pai-md-vezes" data-tipo="inteiro" data-minimo="1" data-maximo="24" data-vazio="Informe." inputmode="numeric" maxlength="2" autocomplete="off">
+                            <div class="invalid-feedback"></div>
+                        </div>
+                        <div class="col-4">
+                            <label for="pai-md-intervalo" class="form-label">A cada (dias)</label>
+                            <input type="text" class="form-control" id="pai-md-intervalo" data-tipo="inteiro" data-minimo="1" data-maximo="365" data-vazio="Informe." inputmode="numeric" maxlength="3" autocomplete="off">
+                            <div class="invalid-feedback"></div>
+                        </div>
+                    </div>
+                    <div class="small-muted mb-3" id="pai-md-posologia-texto">Ex.: 1 comprimido, 2 vezes, a cada 1 dia. Meio comprimido é 0,5; uma vez por semana é a cada 7 dias.</div>
+                    <div class="row g-3 mb-1">
+                        <div class="col-5">
+                            <label for="pai-md-horarios" class="form-label">Horários</label>
+                            <input type="text" class="form-control" id="pai-md-horarios" maxlength="100" placeholder="8h e 20h" autocomplete="off">
+                            <div class="invalid-feedback"></div>
+                        </div>
+                        <div class="col-7">
+                            <label for="pai-md-instrucoes" class="form-label">Instruções</label>
+                            <input type="text" class="form-control" id="pai-md-instrucoes" maxlength="500" placeholder="Em jejum, após o almoço..." autocomplete="off">
+                            <div class="invalid-feedback"></div>
+                        </div>
+                    </div>
+                    <div class="form-check form-switch mb-3 mt-2">
+                        <input class="form-check-input" type="checkbox" role="switch" id="pai-md-controlado">
+                        <label class="form-check-label" for="pai-md-controlado">Controlado: cada compra gasta uma receita</label>
+                    </div>
+                    <div class="row g-3 mb-1 align-items-start">
+                        <div class="col-4">
+                            <label for="pai-md-folga" class="form-label">Folga (dias)</label>
+                            <input type="text" class="form-control" id="pai-md-folga" data-tipo="inteiro" data-minimo="0" data-maximo="90" data-vazio="Informe." inputmode="numeric" maxlength="2" autocomplete="off">
+                            <div class="invalid-feedback"></div>
+                        </div>
+                        <div class="col-8 small-muted pt-md-4">Quantos dias antes de acabar ela quer comprar: dá tempo de achar na farmácia e de pedir a receita.</div>
+                    </div>
+                    <div id="pai-md-estoque-grupo">
+                        <div class="fw-semibold mb-1 mt-2">Estoque agora</div>
+                        <div class="row g-3 mb-1">
+                            <div class="col-5">
+                                <label for="pai-md-estoque" class="form-label" id="pai-md-estoque-rotulo">Quantidade</label>
+                                <input type="text" class="form-control" id="pai-md-estoque" data-tipo="quantidade" data-vazio="Informe." inputmode="decimal" maxlength="11" autocomplete="off">
+                                <div class="invalid-feedback"></div>
+                            </div>
+                            <div class="col-7">
+                                <label for="pai-md-estoque-data" class="form-label">Contado em</label>
+                                <div class="campo-data">
+                                <div class="input-group">
+                                    <input type="text" class="form-control" id="pai-md-estoque-data" data-tipo="data" placeholder="dd/mm/aaaa" inputmode="numeric" maxlength="10" autocomplete="off">
+                                    <button type="button" class="btn btn-outline-secondary botao-calendario" data-calendario aria-label="Abrir calendário" aria-expanded="false"></button>
+                                </div>
+                                <div class="mini-calendario hidden" role="dialog" aria-label="Escolher data"></div>
+                                <div class="invalid-feedback"></div>
+                            </div>
+                            </div>
+                        </div>
+                        <div class="small-muted mb-3">Conte as unidades soltas, não as caixas: 1 caixa e meia de 30 são 45.</div>
+                    </div>
+                    <div id="pai-md-ativo-grupo" class="hidden">
+                        <div class="form-check form-switch mb-1 mt-2">
+                            <input class="form-check-input" type="checkbox" role="switch" id="pai-md-ativo">
+                            <label class="form-check-label" for="pai-md-ativo">Em uso</label>
+                        </div>
+                        <div class="small-muted mb-3">Suspenso não é descontado do estoque nem entra no que comprar.</div>
+                    </div>
+                    <div>
+                        <label for="pai-md-observacao" class="form-label">Observação</label>
+                        <input type="text" class="form-control" id="pai-md-observacao" maxlength="500" autocomplete="off">
+                    </div>
+                    <div id="pai-md-historico" class="mt-4 hidden">
+                        <h6>Compras</h6>
+                        <ul class="list-group" id="pai-md-compras"></ul>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-outline-danger me-auto hidden" id="pai-md-excluir">Excluir</button>
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
+                    <button type="submit" class="btn btn-primary" id="pai-md-salvar">Salvar</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <div class="modal fade" id="modal-pai-compra" tabindex="-1" aria-labelledby="modal-pai-compra-label" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-scrollable">
+            <form class="modal-content form-validado" id="form-pai-compra" novalidate>
+                <div class="modal-header">
+                    <h5 class="modal-title" id="modal-pai-compra-label">Compra</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Fechar"></button>
+                </div>
+                <div class="modal-body">
+                    <div id="pai-compra-alerta" class="alert hidden" role="alert"></div>
+                    <div class="row g-3 mb-1">
+                        <div class="col-7">
+                            <label for="pai-cp-data" class="form-label">Data</label>
+                            <div class="campo-data">
+                                <div class="input-group">
+                                    <input type="text" class="form-control" id="pai-cp-data" data-tipo="data" placeholder="dd/mm/aaaa" inputmode="numeric" maxlength="10" autocomplete="off">
+                                    <button type="button" class="btn btn-outline-secondary botao-calendario" data-calendario aria-label="Abrir calendário" aria-expanded="false"></button>
+                                </div>
+                                <div class="mini-calendario hidden" role="dialog" aria-label="Escolher data"></div>
+                                <div class="invalid-feedback"></div>
+                            </div>
+                        </div>
+                        <div class="col-5">
+                            <label for="pai-cp-caixas" class="form-label">Caixas</label>
+                            <input type="text" class="form-control" id="pai-cp-caixas" data-tipo="inteiro-opcional" data-minimo="1" data-maximo="1000" inputmode="numeric" maxlength="4" autocomplete="off">
+                            <div class="invalid-feedback"></div>
+                        </div>
+                    </div>
+                    <div class="row g-3 mb-1">
+                        <div class="col-6">
+                            <label for="pai-cp-quantidade" class="form-label" id="pai-cp-quantidade-rotulo">Unidades</label>
+                            <input type="text" class="form-control" id="pai-cp-quantidade" data-tipo="quantidade" data-positivo data-vazio="Informe." inputmode="decimal" maxlength="11" autocomplete="off">
+                            <div class="invalid-feedback"></div>
+                        </div>
+                        <div class="col-6">
+                            <label for="pai-cp-valor" class="form-label">Valor (R$)</label>
+                            <input type="text" class="form-control" id="pai-cp-valor" data-tipo="moeda-opcional" inputmode="numeric" maxlength="12" autocomplete="off">
+                            <div class="invalid-feedback"></div>
+                        </div>
+                    </div>
+                    <div id="pai-cp-receita-grupo" class="mb-3 hidden">
+                        <label for="pai-cp-receita" class="form-label">Receita retida</label>
+                        <select class="form-select" id="pai-cp-receita"></select>
+                        <div class="invalid-feedback"></div>
+                        <div class="small-muted mt-1" id="pai-cp-receita-ajuda"></div>
+                    </div>
+                    <div>
+                        <label for="pai-cp-observacao" class="form-label">Observação</label>
+                        <input type="text" class="form-control" id="pai-cp-observacao" maxlength="500" placeholder="Farmácia, genérico..." autocomplete="off">
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
+                    <button type="submit" class="btn btn-primary" id="pai-cp-salvar">Registrar</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <div class="modal fade" id="modal-pai-estoque" tabindex="-1" aria-labelledby="modal-pai-estoque-label" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-scrollable">
+            <form class="modal-content form-validado" id="form-pai-estoque" novalidate>
+                <div class="modal-header">
+                    <h5 class="modal-title" id="modal-pai-estoque-label">Conferir estoque</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Fechar"></button>
+                </div>
+                <div class="modal-body">
+                    <div id="pai-estoque-alerta" class="alert hidden" role="alert"></div>
+                    <p class="mb-3" id="pai-es-estimativa"></p>
+                    <div class="row g-3 mb-1">
+                        <div class="col-5">
+                            <label for="pai-es-quantidade" class="form-label" id="pai-es-quantidade-rotulo">Há agora</label>
+                            <input type="text" class="form-control" id="pai-es-quantidade" data-tipo="quantidade" data-vazio="Informe." inputmode="decimal" maxlength="11" autocomplete="off">
+                            <div class="invalid-feedback"></div>
+                        </div>
+                        <div class="col-7">
+                            <label for="pai-es-data" class="form-label">Contado em</label>
+                            <div class="campo-data">
+                                <div class="input-group">
+                                    <input type="text" class="form-control" id="pai-es-data" data-tipo="data" placeholder="dd/mm/aaaa" inputmode="numeric" maxlength="10" autocomplete="off">
+                                    <button type="button" class="btn btn-outline-secondary botao-calendario" data-calendario aria-label="Abrir calendário" aria-expanded="false"></button>
+                                </div>
+                                <div class="mini-calendario hidden" role="dialog" aria-label="Escolher data"></div>
+                                <div class="invalid-feedback"></div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="small-muted">Conte o que há no armário. O cálculo recomeça daqui: compras com data anterior já estão na contagem.</div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
+                    <button type="submit" class="btn btn-primary" id="pai-es-salvar">Salvar</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <div class="modal fade" id="modal-pai-receitas" tabindex="-1" aria-labelledby="modal-pai-receitas-label" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-scrollable">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="modal-pai-receitas-label">Receitas</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Fechar"></button>
+                </div>
+                <div class="modal-body">
+                    <div id="pai-receitas-alerta" class="alert hidden" role="alert"></div>
+                    <form class="form-validado" id="form-pai-receita" novalidate>
+                        <div class="fw-semibold mb-1" id="pai-rc-titulo">Nova receita</div>
+                        <div class="row g-3 mb-1">
+                            <div class="col-6">
+                                <label for="pai-rc-emissao" class="form-label">Emissão</label>
+                                <div class="campo-data">
+                                <div class="input-group">
+                                    <input type="text" class="form-control" id="pai-rc-emissao" data-tipo="data" placeholder="dd/mm/aaaa" inputmode="numeric" maxlength="10" autocomplete="off">
+                                    <button type="button" class="btn btn-outline-secondary botao-calendario" data-calendario aria-label="Abrir calendário" aria-expanded="false"></button>
+                                </div>
+                                <div class="mini-calendario hidden" role="dialog" aria-label="Escolher data"></div>
+                                <div class="invalid-feedback"></div>
+                            </div>
+                            </div>
+                            <div class="col-6">
+                                <label for="pai-rc-medico" class="form-label">Médico</label>
+                                <input type="text" class="form-control" id="pai-rc-medico" maxlength="100" autocomplete="off">
+                                <div class="invalid-feedback"></div>
+                            </div>
+                        </div>
+                        <div class="row g-3 mb-1">
+                            <div class="col-12">
+                                <label for="pai-rc-observacao" class="form-label">Observação</label>
+                                <input type="text" class="form-control" id="pai-rc-observacao" maxlength="500" autocomplete="off">
+                                <div class="invalid-feedback"></div>
+                            </div>
+                        </div>
+                        <div class="d-flex justify-content-end gap-2">
+                            <button type="button" class="btn btn-outline-secondary hidden" id="pai-rc-cancelar">Cancelar</button>
+                            <button type="submit" class="btn btn-primary" id="pai-rc-salvar">Adicionar</button>
+                        </div>
+                    </form>
+                    <h6 class="mt-4">Receitas</h6>
+                    <ul class="list-group" id="pai-rc-lista"></ul>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Fechar</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
     <!-- MODAL NOVA FOLHA DE SALARIO -->
     <div class="modal fade" id="modal-itens-folha" tabindex="-1" aria-labelledby="modal-itens-folha-label" aria-hidden="true">
         <div class="modal-dialog modal-xl modal-dialog-scrollable">
@@ -4251,6 +4651,15 @@
         let motoRevisaoRealizando = null;
         let motoOrdemCalculo = [];
         let graficoMotoRendimento = null;
+
+        const PAI_URL = `${API_BASE}/pai-service`;
+        // Painel da aba Pai (GET painel), o medicamento aberto no modal de cadastro (null ao
+        // incluir), o medicamento dos modais de compra, estoque e receitas, a receita sendo
+        // editada. Ficam aqui porque limparDashboard() roda na carga da página.
+        let paiPainel = null;
+        let paiMedicamentoEmEdicao = null;
+        let paiMedicamentoAberto = null;
+        let paiReceitaEmEdicao = null;
 
         const USUARIOS_URL = `${API_BASE}/autenticacao-service/usuarios`;
         const PERFIS_URL = `${API_BASE}/autenticacao-service/perfis`;
@@ -5398,6 +5807,9 @@
 
             // Moto
             limparAbaMoto();
+
+            // Pai
+            limparAbaPai();
 
             // Administração
             limparAbaAdministracao();
@@ -6687,6 +7099,7 @@
             'tab-livros': () => carregarLivrosDashboard(),
             'tab-mae': () => carregarMaeDashboard(),
             'tab-moto': () => carregarMotoDashboard(),
+            'tab-pai': () => carregarPaiDashboard(),
             'tab-administracao': () => carregarAdministracao(0)
         };
 
@@ -7041,6 +7454,13 @@
                     if (!valor) return input.dataset.vazio || 'Informe o valor.';
                     if (!/^\d{1,3},\d{3}$/.test(valor)) return 'Valor inválido.';
                     if (parseMoedaBR(valor) <= 0) return 'Maior que zero.';
+                    return null;
+
+                // Quantidades da aba Pai (dose, estoque, unidades por caixa): até duas casas, com vírgula.
+                case 'quantidade':
+                    if (!valor) return input.dataset.vazio || 'Informe a quantidade.';
+                    if (!/^\d{1,8}(,\d{1,2})?$/.test(valor)) return 'Até duas casas.';
+                    if (input.hasAttribute('data-positivo') && Number(valor.replace(',', '.')) <= 0) return 'Maior que zero.';
                     return null;
 
                 // Pressão arterial da aba Mãe, como as cuidadoras anotam: "13/8".
@@ -9129,7 +9549,7 @@
         });
 
         // Máscaras e validação campo a campo valem para todos os formulários de cadastro.
-        ['form-livro', 'form-mae', 'form-moto-abastecimento', 'form-moto-revisao', 'form-moto-plano', 'form-moto-realizacao', 'form-novo-acompanhamento', 'form-remedio', 'form-sintoma', 'form-nova-folha', 'form-item-folha', 'form-admin-usuario', 'form-troca-senha', ...FORMULARIOS_GASTOS].forEach(idFormulario => {
+        ['form-livro', 'form-mae', 'form-moto-abastecimento', 'form-moto-revisao', 'form-moto-plano', 'form-moto-realizacao', 'form-pai-medicamento', 'form-pai-compra', 'form-pai-estoque', 'form-pai-receita', 'form-novo-acompanhamento', 'form-remedio', 'form-sintoma', 'form-nova-folha', 'form-item-folha', 'form-admin-usuario', 'form-troca-senha', ...FORMULARIOS_GASTOS].forEach(idFormulario => {
             const form = document.getElementById(idFormulario);
 
             form.addEventListener('input', function(event) {
@@ -9143,6 +9563,8 @@
                     input.value = mascararMoedaBR(input.value);
                 } else if (input.dataset.tipo === 'decimal3') {
                     input.value = mascararDecimal3(input.value);
+                } else if (input.dataset.tipo === 'quantidade') {
+                    input.value = mascararQuantidadePai(input.value);
                 } else if (input.dataset.tipo === 'pa') {
                     input.value = mascararPressaoMae(input.value);
                 } else if (input.dataset.tipo === 'temperatura') {
@@ -14448,6 +14870,900 @@
         document.getElementById('moto-rv-excluir').addEventListener('click', excluirRevisaoMoto);
 
         // ============================================
+        // PAI (medicamentos do pai da Camila, pai-service)
+        // ============================================
+        // Uma chamada (GET painel) traz tudo já calculado pelo serviço: o estoque de hoje, quando
+        // acaba, até quando comprar e a situação das receitas. Os dados são de quem tem ROLE_PAI,
+        // não de um usuário. Aqui só se formata; depois de qualquer gravação o painel inteiro é
+        // pedido de novo.
+
+        const SITUACOES_PAI = {
+            ACABOU: { texto: 'Acabou', classe: 'text-bg-danger' },
+            COMPRAR: { texto: 'Comprar', classe: 'pai-badge-comprar' },
+            EM_BREVE: { texto: 'Em breve', classe: 'text-bg-warning' },
+            OK: { texto: 'Em dia', classe: 'text-bg-success' },
+            SUSPENSO: { texto: 'Suspenso', classe: 'text-bg-secondary' }
+        };
+        const SITUACOES_RECEITA_PAI = {
+            DISPONIVEL: { texto: 'Disponível', classe: 'text-bg-success' },
+            USADA: { texto: 'Usada', classe: 'text-bg-secondary' }
+        };
+
+        function mostrarAlertaPai(mensagem, tipo = 'success') {
+            mostrarAlertaModalPai('pai-alerta', mensagem, tipo);
+        }
+
+        function mostrarAlertaModalPai(id, mensagem, tipo = 'danger') {
+            const alerta = document.getElementById(id);
+            alerta.className = `alert alert-${tipo}`;
+            alerta.textContent = mensagem;
+            show(id);
+            sumirSeSucesso(alerta);
+        }
+
+        // Até duas casas, com vírgula; o ponto vira vírgula (teclado do iPhone em outro idioma).
+        function mascararQuantidadePai(valor) {
+            const limpo = valor.replace(/\./g, ',').replace(/[^\d,]/g, '');
+            const [inteiro, ...resto] = limpo.split(',');
+            return resto.length ? `${inteiro.slice(0, 8)},${resto.join('').slice(0, 2)}` : inteiro.slice(0, 8);
+        }
+
+        function numeroPai(texto) {
+            return Number(String(texto).trim().replace(',', '.'));
+        }
+
+        // 0,5 / 1 / 2,25: sem casas sobrando.
+        function formatarQuantidadePai(valor) {
+            return Number(valor).toLocaleString('pt-BR', { maximumFractionDigits: 2 });
+        }
+
+        function campoQuantidadePai(valor) {
+            return valor == null ? '' : formatarQuantidadePai(valor).replace(/\./g, '');
+        }
+
+        // "comprimido" → "comprimidos" a partir de 2; unidades sem vogal no fim (ml, mg, UI) não mudam.
+        function unidadePai(unidade, quantidade) {
+            return Math.abs(Number(quantidade)) >= 2 && /[aeiouáéíóúâêôãõ]$/i.test(unidade) ? `${unidade}s` : unidade;
+        }
+
+        function quantidadeComUnidadePai(quantidade, unidade) {
+            return `${formatarQuantidadePai(quantidade)} ${unidadePai(unidade, quantidade)}`;
+        }
+
+        // O serviço arredonda as caixas para uma casa: um resto de frasco (10 gotas de 400) dá 0,0.
+        function textoCaixasPai(m) {
+            const caixas = Number(m.embalagensAtuais);
+            if (caixas === 0 && Number(m.estoqueAtual) > 0) return 'menos de 0,1 caixa';
+            return `${formatarNumero(caixas, 1)} ${caixas >= 2 ? 'caixas' : 'caixa'}`;
+        }
+
+        function textoPosologiaPai(m) {
+            const frequencia = m.intervaloDias === 1 ? `${m.vezes}× ao dia` : `${m.vezes}× a cada ${m.intervaloDias} dias`;
+            return `${quantidadeComUnidadePai(m.dose, m.unidade)}, ${frequencia}`;
+        }
+
+        function nomePai(m) {
+            return m.concentracao ? `${m.nome} ${m.concentracao}` : m.nome;
+        }
+
+        function isoDeDataBRPai(texto) {
+            const data = parseDataBR(texto.trim());
+            return `${data.getFullYear()}-${String(data.getMonth() + 1).padStart(2, '0')}-${String(data.getDate()).padStart(2, '0')}`;
+        }
+
+        function diasEntrePai(de, ate) {
+            const utc = iso => { const [a, m, d] = iso.split('-').map(Number); return Date.UTC(a, m - 1, d); };
+            return Math.round((utc(ate) - utc(de)) / 86400000);
+        }
+
+        // dd/mm no ano corrente, dd/mm/aaaa fora dele.
+        function dataCurtaPai(iso) {
+            const completa = formatarDataISO(iso);
+            return paiPainel && iso.slice(0, 4) === paiPainel.hoje.slice(0, 4) ? completa.slice(0, 5) : completa;
+        }
+
+        function hojeBRPai() {
+            return paiPainel ? formatarDataISO(paiPainel.hoje) : new Date().toLocaleDateString('pt-BR');
+        }
+
+        function medicamentoPai(id) {
+            return paiPainel?.medicamentos.find(m => String(m.id) === String(id)) || null;
+        }
+
+        function limparAbaPai() {
+            paiPainel = null;
+            document.getElementById('pai-contador').textContent = '';
+            document.getElementById('pai-comprar').innerHTML = '<li class="text-muted">Nenhum dado carregado.</li>';
+            document.getElementById('pai-medicamentos').innerHTML = '';
+            document.getElementById('pai-exportar-pdf').disabled = true;
+            document.getElementById('pai-exportar-estoque').disabled = true;
+        }
+
+        async function carregarPaiDashboard() {
+            paiPainel = await apiRequest({ url: `${PAI_URL}/painel` });
+            renderizarPai();
+        }
+
+        async function carregarSomentePai() {
+            try {
+                await carregarPaiDashboard();
+            } catch (error) {
+                console.error(error);
+                if (String(error.message || '').includes('Sessão expirada')) {
+                    limparSessaoCompleta();
+                    mostrarLogin();
+                    setLoginError('Sua sessão expirou. Faça login novamente.');
+                    return;
+                }
+                mostrarAlertaPai(error.message || 'Erro ao carregar os medicamentos.', 'danger');
+            }
+        }
+
+        function renderizarPai() {
+            const { resumo, medicamentos } = paiPainel;
+            const suspensos = medicamentos.length - resumo.emUso;
+            document.getElementById('pai-contador').textContent = !medicamentos.length ? ''
+                : `${resumo.emUso} em uso` + (suspensos ? ` · ${suspensos} ${suspensos === 1 ? 'suspenso' : 'suspensos'}` : '');
+            document.getElementById('pai-exportar-estoque').disabled = !medicamentos.length;
+            renderizarComprarPai(medicamentos);
+            renderizarMedicamentosPai(medicamentos);
+        }
+
+        function textoDiasPai(dias) {
+            return dias > 1 ? `em ${dias} dias` : dias === 1 ? 'amanhã' : 'hoje';
+        }
+
+        // Com a data limite no passado (a folga é maior que o estoque que restava, ou ninguém
+        // comprou), a data vencida não ajuda: o que importa é quando o estoque acaba.
+        function textoComprarPai(m) {
+            if (m.situacao === 'ACABOU') return 'acabou: comprar já';
+            const dias = diasEntrePai(paiPainel.hoje, m.comprarAte);
+            if (dias > 1) return `comprar até ${dataCurtaPai(m.comprarAte)} · em ${dias} dias`;
+            if (dias === 1) return `comprar até amanhã, ${dataCurtaPai(m.comprarAte)}`;
+            if (dias === 0) return 'comprar hoje';
+            return `comprar já · acaba em ${dataCurtaPai(m.acabaEm)}, ${textoDiasPai(m.diasRestantes)}`;
+        }
+
+        function textoReceitaAlertaPai(m) {
+            return m.alertaReceita === 'SEM_RECEITA' ? 'Sem receita: peça ao médico' : '';
+        }
+
+        // O que precisa de atenção: estoque que acaba nos próximos dias (o serviço decide) e
+        // receitas que faltam para a próxima compra. A tela e o PDF usam a mesma lista.
+        function itensComprarPai(medicamentos) {
+            return medicamentos.filter(m => ['ACABOU', 'COMPRAR', 'EM_BREVE'].includes(m.situacao) || m.alertaReceita);
+        }
+
+        function renderizarComprarPai(medicamentos) {
+            const lista = document.getElementById('pai-comprar');
+            const itens = itensComprarPai(medicamentos);
+            document.getElementById('pai-exportar-pdf').disabled = !itens.length;
+            if (!medicamentos.length) {
+                lista.innerHTML = '<li class="text-muted">Cadastre os medicamentos em "Novo medicamento" com a posologia e quanto há em estoque: aqui aparece o que comprar e até quando.</li>';
+                return;
+            }
+            if (!itens.length) {
+                lista.innerHTML = '<li class="text-success">Nada para comprar nos próximos 7 dias.</li>';
+                return;
+            }
+            lista.innerHTML = itens.map(m => {
+                const situacao = SITUACOES_PAI[m.situacao];
+                const receita = textoReceitaAlertaPai(m);
+                return `<li data-ir-medicamento-pai="${m.id}">
+                    <span class="badge ${situacao.classe}">${situacao.texto}</span>
+                    <div>
+                        <strong>${escapeHtml(nomePai(m))}</strong> · ${textoComprarPai(m)}
+                        ${receita ? `<div class="text-danger small">${receita}</div>` : ''}
+                    </div>
+                </li>`;
+            }).join('');
+        }
+
+        function linhaReceitaPai(m) {
+            if (!m.controlado || !m.ativo) return '';
+            const alerta = textoReceitaAlertaPai(m);
+            if (m.alertaReceita === 'SEM_RECEITA') return `<div class="text-danger">${alerta}</div>`;
+            const proxima = m.proximaReceita;
+            if (!proxima) return '<div class="small-muted">Sem receita (peça antes da próxima compra)</div>';
+            const quantas = m.receitasDisponiveis === 1 ? '1 receita disponível' : `${m.receitasDisponiveis} receitas disponíveis`;
+            return `<div>${quantas}</div>`;
+        }
+
+        function renderizarMedicamentosPai(medicamentos) {
+            const area = document.getElementById('pai-medicamentos');
+            if (!medicamentos.length) {
+                area.innerHTML = '';
+                return;
+            }
+            area.innerHTML = medicamentos.map(m => {
+                const situacao = SITUACOES_PAI[m.situacao];
+                const detalhes = [m.horarios, m.instrucoes].filter(Boolean).map(escapeHtml).join(' · ');
+                const estoque = `Estoque: ${quantidadeComUnidadePai(m.estoqueAtual, m.unidade)} (${textoCaixasPai(m)})`;
+                const conferido = `${m.estoqueAutomatico ? 'Ajustado' : 'Conferido'} em ${dataCurtaPai(m.estoqueData)}`
+                    + (m.ultimaCompra ? ` · última compra ${dataCurtaPai(m.ultimaCompra)}` : '');
+                const linhas = m.ativo ? [
+                    `<div>${textoPosologiaPai(m)}</div>`,
+                    detalhes ? `<div class="small-muted">${detalhes}</div>` : '',
+                    `<div class="mt-1">${estoque}</div>`,
+                    `<div>Dura ${m.diasRestantes} ${m.diasRestantes === 1 ? 'dia' : 'dias'}, até ${dataCurtaPai(m.acabaEm)}</div>`,
+                    `<div class="fw-semibold">${textoComprarPai(m).replace(/^./, c => c.toUpperCase())}</div>`,
+                    linhaReceitaPai(m),
+                    `<div class="small-muted mt-1">${conferido}</div>`
+                ] : [
+                    `<div>${textoPosologiaPai(m)}</div>`,
+                    `<div class="mt-1">${estoque}</div>`,
+                    `<div class="small-muted mt-1">Suspenso: não é descontado nem entra no que comprar.</div>`
+                ];
+                const receitas = m.controlado
+                    ? `<button type="button" class="btn btn-sm btn-outline-secondary" data-receitas-pai="${m.id}">Receitas</button>` : '';
+                const comprei = m.ativo
+                    ? `<button type="button" class="btn btn-sm btn-outline-success" data-comprar-pai="${m.id}">Comprei</button>` : '';
+                return `<div class="col-12 col-md-6 col-xl-4">
+                    <div class="pai-medicamento situacao-${m.situacao}" id="pai-medicamento-${m.id}">
+                        <div class="pai-cabecalho">
+                            <div><strong>${escapeHtml(nomePai(m))}</strong>${m.controlado ? ' <span class="badge text-bg-light border">Controlado</span>' : ''}</div>
+                            <span class="badge ${situacao.classe}">${situacao.texto}</span>
+                        </div>
+                        <div class="pai-linhas">${linhas.join('')}</div>
+                        <div class="pai-botoes">
+                            ${comprei}
+                            <button type="button" class="btn btn-sm btn-outline-secondary" data-estoque-pai="${m.id}">Conferir</button>
+                            ${receitas}
+                            <button type="button" class="btn btn-sm btn-outline-secondary" data-editar-pai="${m.id}">Editar</button>
+                        </div>
+                    </div>
+                </div>`;
+            }).join('');
+        }
+
+        function irParaMedicamentoPai(id) {
+            const card = document.getElementById(`pai-medicamento-${id}`);
+            if (!card) return;
+            card.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            card.classList.add('pai-destaque');
+            setTimeout(() => card.classList.remove('pai-destaque'), 1600);
+        }
+
+        function validarFormularioPai(form) {
+            let primeiroInvalido = null;
+            form.querySelectorAll('input[data-tipo]').forEach(input => {
+                if (input.closest('.hidden')) return;
+                const mensagem = validarCampo(input);
+                marcarCampo(input, mensagem);
+                if (mensagem && !primeiroInvalido) primeiroInvalido = input;
+            });
+            primeiroInvalido?.focus();
+            return !primeiroInvalido;
+        }
+
+        function limparFormularioPai(form) {
+            form.reset();
+            form.querySelectorAll('[data-tipo]').forEach(input => marcarCampo(input, null));
+        }
+
+        // ----- Medicamento -----
+
+        function atualizarRotulosMedicamentoPai() {
+            const unidade = document.getElementById('pai-md-unidade').value.trim().toLowerCase();
+            document.getElementById('pai-md-estoque-rotulo').textContent = unidade ? `${unidadePai(unidade, 2)}`.replace(/^./, c => c.toUpperCase()) : 'Quantidade';
+            const dose = numeroPai(document.getElementById('pai-md-dose').value);
+            const vezes = Number(document.getElementById('pai-md-vezes').value);
+            const intervalo = Number(document.getElementById('pai-md-intervalo').value);
+            const texto = document.getElementById('pai-md-posologia-texto');
+            if (unidade && dose > 0 && vezes > 0 && intervalo > 0) {
+                const porDia = dose * vezes / intervalo;
+                texto.textContent = `${textoPosologiaPai({ dose, vezes, intervaloDias: intervalo, unidade })}: ${formatarQuantidadePai(Math.round(porDia * 100) / 100)} por dia em média.`;
+            } else {
+                texto.textContent = 'Ex.: 1 comprimido, 2 vezes, a cada 1 dia. Meio comprimido é 0,5; uma vez por semana é a cada 7 dias.';
+            }
+        }
+
+        function preencherComprasMedicamentoPai(m) {
+            document.getElementById('pai-md-historico').classList.toggle('hidden', !m);
+            if (!m) return;
+            document.getElementById('pai-md-compras').innerHTML = m.compras.length
+                ? m.compras.map(c => {
+                    const detalhes = [
+                        c.embalagens ? `${c.embalagens} ${c.embalagens === 1 ? 'caixa' : 'caixas'}` : '',
+                        quantidadeComUnidadePai(c.quantidade, m.unidade),
+                        c.valor != null ? formatarMoedaBR(c.valor) : '',
+                        c.receitaEmissao ? `receita de ${formatarDataISO(c.receitaEmissao)}` : ''
+                    ].filter(Boolean).join(' · ');
+                    const notas = [
+                        c.observacao ? escapeHtml(c.observacao) : '',
+                        c.contaNoEstoque ? '' : 'já estava na contagem do estoque'
+                    ].filter(Boolean).join(' · ');
+                    return `<li class="list-group-item d-flex justify-content-between align-items-center gap-2">
+                        <div><strong>${formatarDataISO(c.data)}</strong> · ${detalhes}${notas ? `<div class="small-muted">${notas}</div>` : ''}</div>
+                        <button type="button" class="btn btn-sm btn-outline-danger" data-remover-compra-pai="${c.id}">Remover</button>
+                    </li>`;
+                }).join('')
+                : '<li class="list-group-item text-muted">Nenhuma compra registrada. Use "Comprei" no card.</li>';
+        }
+
+        function abrirMedicamentoPai(id) {
+            const m = id ? medicamentoPai(id) : null;
+            paiMedicamentoEmEdicao = m;
+            const form = document.getElementById('form-pai-medicamento');
+            limparFormularioPai(form);
+            hide('pai-medicamento-alerta');
+
+            const valor = (campo, v) => { document.getElementById(campo).value = v ?? ''; };
+            document.getElementById('modal-pai-medicamento-label').textContent = m ? nomePai(m) : 'Novo medicamento';
+            document.getElementById('pai-md-excluir').classList.toggle('hidden', !m);
+            valor('pai-md-nome', m?.nome);
+            valor('pai-md-concentracao', m?.concentracao);
+            valor('pai-md-unidade', m ? m.unidade : 'comprimido');
+            valor('pai-md-por-caixa', m ? campoQuantidadePai(m.unidadesPorEmbalagem) : '');
+            valor('pai-md-dose', m ? campoQuantidadePai(m.dose) : '1');
+            valor('pai-md-vezes', m ? m.vezes : '1');
+            valor('pai-md-intervalo', m ? m.intervaloDias : '1');
+            valor('pai-md-horarios', m?.horarios);
+            valor('pai-md-instrucoes', m?.instrucoes);
+            document.getElementById('pai-md-controlado').checked = Boolean(m?.controlado);
+            valor('pai-md-folga', m ? m.folgaDias : '7');
+            valor('pai-md-estoque', '');
+            valor('pai-md-estoque-data', hojeBRPai());
+            document.getElementById('pai-md-estoque-grupo').classList.toggle('hidden', Boolean(m));
+            document.getElementById('pai-md-ativo-grupo').classList.toggle('hidden', !m);
+            document.getElementById('pai-md-ativo').checked = m ? m.ativo : true;
+            valor('pai-md-observacao', m?.observacao);
+            atualizarRotulosMedicamentoPai();
+            preencherComprasMedicamentoPai(m);
+
+            bootstrap.Modal.getOrCreateInstance(document.getElementById('modal-pai-medicamento')).show();
+        }
+
+        async function salvarMedicamentoPai() {
+            const form = document.getElementById('form-pai-medicamento');
+            if (!validarFormularioPai(form)) return;
+            const valor = id => document.getElementById(id).value.trim();
+            const m = paiMedicamentoEmEdicao;
+            const corpo = {
+                nome: valor('pai-md-nome'),
+                concentracao: valor('pai-md-concentracao') || null,
+                unidade: valor('pai-md-unidade'),
+                unidadesPorEmbalagem: numeroPai(valor('pai-md-por-caixa')),
+                dose: numeroPai(valor('pai-md-dose')),
+                vezes: Number(valor('pai-md-vezes')),
+                intervaloDias: Number(valor('pai-md-intervalo')),
+                horarios: valor('pai-md-horarios') || null,
+                instrucoes: valor('pai-md-instrucoes') || null,
+                controlado: document.getElementById('pai-md-controlado').checked,
+                folgaDias: Number(valor('pai-md-folga')),
+                ativo: m ? document.getElementById('pai-md-ativo').checked : true,
+                observacao: valor('pai-md-observacao') || null
+            };
+            if (!m) {
+                corpo.estoqueQuantidade = numeroPai(valor('pai-md-estoque'));
+                corpo.estoqueData = isoDeDataBRPai(valor('pai-md-estoque-data'));
+            }
+            const botao = document.getElementById('pai-md-salvar');
+            botao.disabled = true;
+            try {
+                if (m) {
+                    await apiRequest({ url: `${PAI_URL}/medicamentos/${m.id}`, method: 'PUT', body: corpo });
+                } else {
+                    await apiRequest({ url: `${PAI_URL}/medicamentos`, method: 'POST', body: corpo });
+                }
+                bootstrap.Modal.getInstance(document.getElementById('modal-pai-medicamento')).hide();
+                await carregarSomentePai();
+                mostrarAlertaPai(`${nomePai(corpo)} salvo.`);
+            } catch (error) {
+                mostrarAlertaModalPai('pai-medicamento-alerta', error.message || 'Erro ao salvar o medicamento.');
+            } finally {
+                botao.disabled = false;
+            }
+        }
+
+        async function excluirMedicamentoPai() {
+            const m = paiMedicamentoEmEdicao;
+            if (!m) return;
+            if (!confirm(`Excluir ${nomePai(m)} com todas as compras e receitas? Para parar de usar sem perder o histórico, desligue "Em uso".`)) return;
+            try {
+                await apiRequest({ url: `${PAI_URL}/medicamentos/${m.id}`, method: 'DELETE' });
+                bootstrap.Modal.getInstance(document.getElementById('modal-pai-medicamento')).hide();
+                await carregarSomentePai();
+                mostrarAlertaPai(`${nomePai(m)} excluído.`);
+            } catch (error) {
+                mostrarAlertaModalPai('pai-medicamento-alerta', error.message || 'Erro ao excluir o medicamento.');
+            }
+        }
+
+        async function removerCompraPai(compraId) {
+            const m = paiMedicamentoEmEdicao;
+            const compra = m?.compras.find(c => String(c.id) === String(compraId));
+            if (!compra || !confirm(`Remover a compra de ${formatarDataISO(compra.data)}? O estoque perde as ${quantidadeComUnidadePai(compra.quantidade, m.unidade)}.`)) return;
+            try {
+                await apiRequest({ url: `${PAI_URL}/medicamentos/${m.id}/compras/${compra.id}`, method: 'DELETE' });
+                await carregarSomentePai();
+                paiMedicamentoEmEdicao = medicamentoPai(m.id);
+                preencherComprasMedicamentoPai(paiMedicamentoEmEdicao);
+                mostrarAlertaModalPai('pai-medicamento-alerta', `Compra de ${formatarDataISO(compra.data)} removida.`, 'success');
+            } catch (error) {
+                mostrarAlertaModalPai('pai-medicamento-alerta', error.message || 'Erro ao remover a compra.');
+            }
+        }
+
+        // ----- Compra -----
+
+        function preencherReceitasCompraPai() {
+            const m = paiMedicamentoAberto;
+            const grupo = document.getElementById('pai-cp-receita-grupo');
+            const select = document.getElementById('pai-cp-receita');
+            const ajuda = document.getElementById('pai-cp-receita-ajuda');
+            grupo.classList.toggle('hidden', !m.controlado);
+            select.classList.remove('is-invalid');
+            if (!m.controlado) return;
+            const validas = m.receitas.filter(r => r.situacao === 'DISPONIVEL')
+                .sort((a, b) => a.emissao.localeCompare(b.emissao) || a.id - b.id);
+            select.innerHTML = validas.length
+                ? validas.map(r => `<option value="${r.id}">Emitida em ${formatarDataISO(r.emissao)}${r.medico ? ` · ${escapeHtml(r.medico)}` : ''}</option>`).join('')
+                : '<option value="">Nenhuma receita disponível</option>';
+            select.disabled = !validas.length;
+            ajuda.textContent = validas.length
+                ? 'A farmácia retém a receita: ela deixa de ficar disponível.'
+                : 'Cadastre a receita em "Receitas" no card antes de registrar a compra.';
+            ajuda.classList.toggle('text-danger', !validas.length);
+        }
+
+        function abrirCompraPai(id) {
+            const m = medicamentoPai(id);
+            if (!m) return;
+            paiMedicamentoAberto = m;
+            const form = document.getElementById('form-pai-compra');
+            limparFormularioPai(form);
+            hide('pai-compra-alerta');
+            document.getElementById('modal-pai-compra-label').textContent = `Compra: ${nomePai(m)}`;
+            document.getElementById('pai-cp-quantidade-rotulo').textContent = unidadePai(m.unidade, 2).replace(/^./, c => c.toUpperCase());
+            document.getElementById('pai-cp-data').value = hojeBRPai();
+            document.getElementById('pai-cp-caixas').value = '1';
+            document.getElementById('pai-cp-quantidade').value = campoQuantidadePai(m.unidadesPorEmbalagem);
+            preencherReceitasCompraPai();
+            bootstrap.Modal.getOrCreateInstance(document.getElementById('modal-pai-compra')).show();
+        }
+
+        // Caixas × unidades por caixa preenche as unidades, que continuam editáveis.
+        function calcularUnidadesCompraPai() {
+            const caixas = Number(document.getElementById('pai-cp-caixas').value.trim());
+            if (!(caixas > 0) || !paiMedicamentoAberto) return;
+            const campo = document.getElementById('pai-cp-quantidade');
+            campo.value = campoQuantidadePai(Math.round(caixas * paiMedicamentoAberto.unidadesPorEmbalagem * 100) / 100);
+            marcarCampo(campo, null);
+        }
+
+        async function salvarCompraPai() {
+            const form = document.getElementById('form-pai-compra');
+            if (!validarFormularioPai(form)) return;
+            const m = paiMedicamentoAberto;
+            const valor = id => document.getElementById(id).value.trim();
+            const select = document.getElementById('pai-cp-receita');
+            if (m.controlado && !select.value) {
+                select.classList.add('is-invalid');
+                select.nextElementSibling.textContent = 'Escolha a receita.';
+                return;
+            }
+            const corpo = {
+                data: isoDeDataBRPai(valor('pai-cp-data')),
+                embalagens: valor('pai-cp-caixas') ? Number(valor('pai-cp-caixas')) : null,
+                quantidade: numeroPai(valor('pai-cp-quantidade')),
+                valor: valor('pai-cp-valor') ? parseMoedaBR(valor('pai-cp-valor')) : null,
+                receitaId: m.controlado ? Number(select.value) : null,
+                observacao: valor('pai-cp-observacao') || null
+            };
+            const botao = document.getElementById('pai-cp-salvar');
+            botao.disabled = true;
+            try {
+                await apiRequest({ url: `${PAI_URL}/medicamentos/${m.id}/compras`, method: 'POST', body: corpo });
+                bootstrap.Modal.getInstance(document.getElementById('modal-pai-compra')).hide();
+                await carregarSomentePai();
+                mostrarAlertaPai(`Compra de ${nomePai(m)} registrada: ${quantidadeComUnidadePai(corpo.quantidade, m.unidade)}.`);
+            } catch (error) {
+                mostrarAlertaModalPai('pai-compra-alerta', error.message || 'Erro ao registrar a compra.');
+            } finally {
+                botao.disabled = false;
+            }
+        }
+
+        // ----- Estoque -----
+
+        function abrirEstoquePai(id) {
+            const m = medicamentoPai(id);
+            if (!m) return;
+            paiMedicamentoAberto = m;
+            const form = document.getElementById('form-pai-estoque');
+            limparFormularioPai(form);
+            hide('pai-estoque-alerta');
+            document.getElementById('modal-pai-estoque-label').textContent = `Conferir: ${nomePai(m)}`;
+            document.getElementById('pai-es-estimativa').innerHTML =
+                `Pelo cálculo, hoje há <strong>${quantidadeComUnidadePai(m.estoqueAtual, m.unidade)}</strong>. Se a contagem der diferente, informe o que há.`;
+            document.getElementById('pai-es-quantidade-rotulo').textContent = unidadePai(m.unidade, 2).replace(/^./, c => c.toUpperCase());
+            document.getElementById('pai-es-data').value = hojeBRPai();
+            bootstrap.Modal.getOrCreateInstance(document.getElementById('modal-pai-estoque')).show();
+        }
+
+        async function salvarEstoquePai() {
+            const form = document.getElementById('form-pai-estoque');
+            if (!validarFormularioPai(form)) return;
+            const m = paiMedicamentoAberto;
+            const corpo = {
+                quantidade: numeroPai(document.getElementById('pai-es-quantidade').value),
+                data: isoDeDataBRPai(document.getElementById('pai-es-data').value)
+            };
+            const botao = document.getElementById('pai-es-salvar');
+            botao.disabled = true;
+            try {
+                await apiRequest({ url: `${PAI_URL}/medicamentos/${m.id}/estoque`, method: 'PUT', body: corpo });
+                bootstrap.Modal.getInstance(document.getElementById('modal-pai-estoque')).hide();
+                await carregarSomentePai();
+                mostrarAlertaPai(`Estoque de ${nomePai(m)}: ${quantidadeComUnidadePai(corpo.quantidade, m.unidade)} em ${formatarDataISO(corpo.data)}.`);
+            } catch (error) {
+                mostrarAlertaModalPai('pai-estoque-alerta', error.message || 'Erro ao salvar o estoque.');
+            } finally {
+                botao.disabled = false;
+            }
+        }
+
+        // ----- Receitas -----
+
+        function renderizarReceitasPai() {
+            const m = paiMedicamentoAberto;
+            document.getElementById('pai-rc-lista').innerHTML = m.receitas.length
+                ? m.receitas.map(r => {
+                    const situacao = SITUACOES_RECEITA_PAI[r.situacao];
+                    const uso = r.situacao === 'USADA' ? `Usada na compra de ${formatarDataISO(r.compraData)}` : 'Ainda não usada';
+                    const extras = [r.medico, r.observacao].filter(Boolean).map(escapeHtml).join(' · ');
+                    const remover = r.situacao === 'USADA'
+                        ? '<button type="button" class="btn btn-sm btn-outline-danger" disabled title="Exclua a compra antes">Remover</button>'
+                        : `<button type="button" class="btn btn-sm btn-outline-danger" data-remover-receita-pai="${r.id}">Remover</button>`;
+                    return `<li class="list-group-item d-flex justify-content-between align-items-center gap-2">
+                        <div>
+                            <span class="badge ${situacao.classe}">${situacao.texto}</span>
+                            Emitida em <strong>${formatarDataISO(r.emissao)}</strong>
+                            <div class="small-muted">${uso}${extras ? ` · ${extras}` : ''}</div>
+                        </div>
+                        <div class="d-flex gap-2">
+                            <button type="button" class="btn btn-sm btn-outline-secondary" data-editar-receita-pai="${r.id}">Editar</button>
+                            ${remover}
+                        </div>
+                    </li>`;
+                }).join('')
+                : '<li class="list-group-item text-muted">Nenhuma receita cadastrada.</li>';
+        }
+
+        function prepararFormularioReceitaPai(receita) {
+            paiReceitaEmEdicao = receita;
+            const form = document.getElementById('form-pai-receita');
+            limparFormularioPai(form);
+            const hoje = paiPainel.hoje;
+            document.getElementById('pai-rc-titulo').textContent = receita ? `Editar receita de ${formatarDataISO(receita.emissao)}` : 'Nova receita';
+            document.getElementById('pai-rc-emissao').value = formatarDataISO(receita ? receita.emissao : hoje);
+            document.getElementById('pai-rc-medico').value = receita?.medico || '';
+            document.getElementById('pai-rc-observacao').value = receita?.observacao || '';
+            document.getElementById('pai-rc-salvar').textContent = receita ? 'Salvar' : 'Adicionar';
+            document.getElementById('pai-rc-cancelar').classList.toggle('hidden', !receita);
+        }
+
+        function abrirReceitasPai(id) {
+            const m = medicamentoPai(id);
+            if (!m) return;
+            paiMedicamentoAberto = m;
+            hide('pai-receitas-alerta');
+            document.getElementById('modal-pai-receitas-label').textContent = `Receitas: ${nomePai(m)}`;
+            prepararFormularioReceitaPai(null);
+            renderizarReceitasPai();
+            bootstrap.Modal.getOrCreateInstance(document.getElementById('modal-pai-receitas')).show();
+        }
+
+        async function recarregarReceitasPai(mensagem) {
+            await carregarSomentePai();
+            paiMedicamentoAberto = medicamentoPai(paiMedicamentoAberto.id) || paiMedicamentoAberto;
+            renderizarReceitasPai();
+            mostrarAlertaModalPai('pai-receitas-alerta', mensagem, 'success');
+        }
+
+        async function salvarReceitaPai() {
+            const form = document.getElementById('form-pai-receita');
+            if (!validarFormularioPai(form)) return;
+            const m = paiMedicamentoAberto;
+            const valor = id => document.getElementById(id).value.trim();
+            const corpo = {
+                emissao: isoDeDataBRPai(valor('pai-rc-emissao')),
+                medico: valor('pai-rc-medico') || null,
+                observacao: valor('pai-rc-observacao') || null
+            };
+            const receita = paiReceitaEmEdicao;
+            const botao = document.getElementById('pai-rc-salvar');
+            botao.disabled = true;
+            try {
+                if (receita) {
+                    await apiRequest({ url: `${PAI_URL}/medicamentos/${m.id}/receitas/${receita.id}`, method: 'PUT', body: corpo });
+                } else {
+                    await apiRequest({ url: `${PAI_URL}/medicamentos/${m.id}/receitas`, method: 'POST', body: corpo });
+                }
+                prepararFormularioReceitaPai(null);
+                await recarregarReceitasPai(`Receita de ${formatarDataISO(corpo.emissao)} salva.`);
+            } catch (error) {
+                mostrarAlertaModalPai('pai-receitas-alerta', error.message || 'Erro ao salvar a receita.');
+            } finally {
+                botao.disabled = false;
+            }
+        }
+
+        async function removerReceitaPai(receitaId) {
+            const m = paiMedicamentoAberto;
+            const receita = m?.receitas.find(r => String(r.id) === String(receitaId));
+            if (!receita || !confirm(`Remover a receita de ${formatarDataISO(receita.emissao)}?`)) return;
+            try {
+                await apiRequest({ url: `${PAI_URL}/medicamentos/${m.id}/receitas/${receita.id}`, method: 'DELETE' });
+                if (paiReceitaEmEdicao?.id === receita.id) prepararFormularioReceitaPai(null);
+                await recarregarReceitasPai(`Receita de ${formatarDataISO(receita.emissao)} removida.`);
+            } catch (error) {
+                mostrarAlertaModalPai('pai-receitas-alerta', error.message || 'Erro ao remover a receita.');
+            }
+        }
+
+        // ----- PDFs (o que comprar e estoque) -----
+
+        // A4 em retrato, em mm. As fontes padrão do jsPDF (Helvetica) cobrem os acentos do
+        // português; travessão e outros símbolos fora do WinAnsi ficam de fora.
+        const PDF_PAI = { margem: 15, linha: 4.6 };
+
+        function prazoPdfPai(m) {
+            if (m.situacao === 'ACABOU') return ['Já (acabou)'];
+            const dias = diasEntrePai(paiPainel.hoje, m.comprarAte);
+            if (dias < 0) return ['Já, acaba em', formatarDataISO(m.acabaEm)];
+            return [formatarDataISO(m.comprarAte), textoDiasPai(dias)];
+        }
+
+        function receitaPdfPai(m) {
+            if (!m.controlado) return { linhas: ['Não precisa'] };
+            if (!m.receitasDisponiveis) return { linhas: ['Sem receita:', 'pedir ao médico'], alerta: m.ativo };
+            return { linhas: [m.receitasDisponiveis === 1 ? '1 disponível' : `${m.receitasDisponiveis} disponíveis`] };
+        }
+
+        function medicamentoPdfPai(m, comHorarios) {
+            const extra = [textoPosologiaPai(m)];
+            if (comHorarios && m.horarios) extra.push(m.horarios);
+            if (comHorarios && m.instrucoes) extra.push(m.instrucoes);
+            return { linhas: [nomePai(m)], negrito: true, extra };
+        }
+
+        // Cada linha é uma lista de células { linhas, negrito, extra (texto menor, cinza), alerta (vermelho) };
+        // o texto é quebrado na largura da coluna.
+        function arquivoTabelaPdfPai({ titulo, colunas, linhas, rodape, nomeArquivo }) {
+            const { jsPDF } = window.jspdf;
+            const doc = new jsPDF({ unit: 'mm', format: 'a4' });
+            const { margem, linha } = PDF_PAI;
+            const larguraUtil = 210 - 2 * margem;
+            let y = margem + 4;
+
+            doc.setFont('helvetica', 'bold');
+            doc.setFontSize(16);
+            doc.text(titulo, margem, y);
+            y += 6;
+            doc.setFont('helvetica', 'normal');
+            doc.setFontSize(10);
+            doc.setTextColor(110);
+            doc.text(`Medicamentos do pai · ${formatarDataISO(paiPainel.hoje)}`, margem, y);
+            doc.setTextColor(0);
+            y += 8;
+
+            const cabecalho = () => {
+                doc.setFillColor(241, 243, 245);
+                doc.rect(margem, y - 4.5, larguraUtil, 7, 'F');
+                doc.setFont('helvetica', 'bold');
+                doc.setFontSize(9.5);
+                let x = margem + 2;
+                colunas.forEach(c => { doc.text(c.titulo, x, y); x += c.largura; });
+                doc.setFont('helvetica', 'normal');
+                y += 6;
+            };
+            cabecalho();
+
+            linhas.forEach(celulas => {
+                const quebradas = celulas.map((c, i) => {
+                    const largura = colunas[i].largura - 3;
+                    doc.setFont('helvetica', c.negrito ? 'bold' : 'normal');
+                    doc.setFontSize(10);
+                    const texto = c.linhas.flatMap(t => doc.splitTextToSize(t, largura));
+                    doc.setFont('helvetica', 'normal');
+                    doc.setFontSize(8.5);
+                    const extra = (c.extra || []).flatMap(t => doc.splitTextToSize(t, largura));
+                    return { ...c, texto, extraTexto: extra };
+                });
+                const altura = Math.max(...quebradas.map(c => c.texto.length + c.extraTexto.length)) * linha + 3;
+                if (y + altura > 297 - margem) {
+                    doc.addPage();
+                    y = margem + 4;
+                    cabecalho();
+                }
+                let x = margem + 2;
+                quebradas.forEach((c, i) => {
+                    let yc = y;
+                    doc.setFont('helvetica', c.negrito ? 'bold' : 'normal');
+                    doc.setFontSize(10);
+                    if (c.alerta) doc.setTextColor(200, 35, 51);
+                    c.texto.forEach(t => { doc.text(t, x, yc); yc += linha; });
+                    doc.setTextColor(0);
+                    doc.setFont('helvetica', 'normal');
+                    doc.setFontSize(8.5);
+                    doc.setTextColor(110);
+                    c.extraTexto.forEach(t => { doc.text(t, x, yc); yc += linha; });
+                    doc.setTextColor(0);
+                    x += colunas[i].largura;
+                });
+                y += altura;
+                doc.setDrawColor(222, 226, 230);
+                doc.line(margem, y - 4, margem + larguraUtil, y - 4);
+            });
+
+            if (rodape) {
+                y += 2;
+                if (y > 297 - margem) { doc.addPage(); y = margem + 4; }
+                doc.setFontSize(8.5);
+                doc.setTextColor(110);
+                doc.text(doc.splitTextToSize(rodape, larguraUtil), margem, y);
+            }
+
+            return new File([doc.output('blob')], nomeArquivo, { type: 'application/pdf' });
+        }
+
+        const RODAPE_PDF_PAI = 'Estoque estimado a partir da última conferência, descontando a posologia de cada dia. "Comprar até" é o dia em que acaba menos a folga do medicamento.';
+
+        function arquivoComprarPdfPai(itens) {
+            return arquivoTabelaPdfPai({
+                titulo: 'O que comprar',
+                colunas: [
+                    { titulo: 'Medicamento', largura: 62 },
+                    { titulo: 'Situação', largura: 22 },
+                    { titulo: 'Comprar até', largura: 34 },
+                    { titulo: 'Estoque hoje', largura: 32 },
+                    { titulo: 'Receita', largura: 30 }
+                ],
+                linhas: itens.map(m => [
+                    medicamentoPdfPai(m, false),
+                    { linhas: [SITUACOES_PAI[m.situacao].texto] },
+                    { linhas: prazoPdfPai(m) },
+                    { linhas: [quantidadeComUnidadePai(m.estoqueAtual, m.unidade)] },
+                    receitaPdfPai(m)
+                ]),
+                rodape: RODAPE_PDF_PAI,
+                nomeArquivo: `o-que-comprar-${paiPainel.hoje}.pdf`
+            });
+        }
+
+        // Todos os medicamentos, na ordem da tela (os suspensos no fim).
+        function arquivoEstoquePdfPai(medicamentos) {
+            const caixas = m => `${textoCaixasPai(m)} de ${formatarQuantidadePai(m.unidadesPorEmbalagem)}`;
+            return arquivoTabelaPdfPai({
+                titulo: 'Estoque de medicamentos',
+                colunas: [
+                    { titulo: 'Medicamento', largura: 58 },
+                    { titulo: 'Estoque hoje', largura: 34 },
+                    { titulo: 'Dura até', largura: 28 },
+                    { titulo: 'Comprar até', largura: 30 },
+                    { titulo: 'Receita', largura: 30 }
+                ],
+                linhas: medicamentos.map(m => [
+                    medicamentoPdfPai(m, true),
+                    { linhas: [quantidadeComUnidadePai(m.estoqueAtual, m.unidade)], extra: [caixas(m)] },
+                    m.ativo
+                        ? { linhas: [formatarDataISO(m.acabaEm)], extra: [`${m.diasRestantes} ${m.diasRestantes === 1 ? 'dia' : 'dias'}`] }
+                        : { linhas: ['Suspenso'] },
+                    m.ativo ? { linhas: prazoPdfPai(m), alerta: ['ACABOU', 'COMPRAR'].includes(m.situacao) } : { linhas: ['-'] },
+                    receitaPdfPai(m)
+                ]),
+                rodape: RODAPE_PDF_PAI,
+                nomeArquivo: `estoque-medicamentos-${paiPainel.hoje}.pdf`
+            });
+        }
+
+        function baixarArquivoPai(arquivo) {
+            const url = URL.createObjectURL(arquivo);
+            const link = document.createElement('a');
+            link.href = url;
+            link.download = arquivo.name;
+            document.body.appendChild(link);
+            link.click();
+            link.remove();
+            setTimeout(() => URL.revokeObjectURL(url), 60000);
+        }
+
+        // No celular abre o compartilhar (WhatsApp, Arquivos...); no computador baixa. O arquivo
+        // é feito sem await antes do share: no Safari, esperar perde a ativação do clique.
+        function entregarPdfPai(arquivo, titulo) {
+            const celular = window.matchMedia('(pointer: coarse)').matches;
+            if (celular && navigator.canShare?.({ files: [arquivo] })) {
+                navigator.share({ files: [arquivo], title: titulo }).catch(error => {
+                    if (error.name !== 'AbortError') baixarArquivoPai(arquivo);
+                });
+                return;
+            }
+            baixarArquivoPai(arquivo);
+        }
+
+        function pdfDisponivelPai() {
+            if (window.jspdf) return true;
+            mostrarAlertaPai('Não foi possível carregar o gerador de PDF. Recarregue a página.', 'danger');
+            return false;
+        }
+
+        function exportarComprarPdfPai() {
+            const itens = paiPainel ? itensComprarPai(paiPainel.medicamentos) : [];
+            if (!itens.length) {
+                mostrarAlertaPai('Nada para comprar nos próximos 7 dias.', 'warning');
+                return;
+            }
+            if (!pdfDisponivelPai()) return;
+            entregarPdfPai(arquivoComprarPdfPai(itens), 'O que comprar');
+        }
+
+        function exportarEstoquePdfPai() {
+            const medicamentos = paiPainel?.medicamentos || [];
+            if (!medicamentos.length) {
+                mostrarAlertaPai('Nenhum medicamento cadastrado.', 'warning');
+                return;
+            }
+            if (!pdfDisponivelPai()) return;
+            entregarPdfPai(arquivoEstoquePdfPai(medicamentos), 'Estoque de medicamentos');
+        }
+
+        document.getElementById('btn-novo-medicamento-pai').addEventListener('click', () => abrirMedicamentoPai(null));
+        document.getElementById('pai-exportar-pdf').addEventListener('click', exportarComprarPdfPai);
+        document.getElementById('pai-exportar-estoque').addEventListener('click', exportarEstoquePdfPai);
+        document.getElementById('pai-comprar').addEventListener('click', event => {
+            const item = event.target.closest('[data-ir-medicamento-pai]');
+            if (item) irParaMedicamentoPai(item.dataset.irMedicamentoPai);
+        });
+        document.getElementById('pai-medicamentos').addEventListener('click', event => {
+            const botao = event.target.closest('button');
+            if (!botao) return;
+            if (botao.dataset.comprarPai) abrirCompraPai(botao.dataset.comprarPai);
+            else if (botao.dataset.estoquePai) abrirEstoquePai(botao.dataset.estoquePai);
+            else if (botao.dataset.receitasPai) abrirReceitasPai(botao.dataset.receitasPai);
+            else if (botao.dataset.editarPai) abrirMedicamentoPai(botao.dataset.editarPai);
+        });
+        document.getElementById('pai-md-compras').addEventListener('click', event => {
+            const remover = event.target.closest('[data-remover-compra-pai]');
+            if (remover) removerCompraPai(remover.dataset.removerCompraPai);
+        });
+        document.getElementById('pai-rc-lista').addEventListener('click', event => {
+            const editar = event.target.closest('[data-editar-receita-pai]');
+            if (editar) {
+                prepararFormularioReceitaPai(paiMedicamentoAberto.receitas.find(r => String(r.id) === editar.dataset.editarReceitaPai));
+                document.getElementById('pai-rc-emissao').focus();
+                return;
+            }
+            const remover = event.target.closest('[data-remover-receita-pai]');
+            if (remover) removerReceitaPai(remover.dataset.removerReceitaPai);
+        });
+        // As máscaras dos campos rodam antes, no laço compartilhado dos formulários.
+        document.getElementById('form-pai-medicamento').addEventListener('input', atualizarRotulosMedicamentoPai);
+        document.getElementById('form-pai-compra').addEventListener('input', event => {
+            if (event.target.id === 'pai-cp-caixas') calcularUnidadesCompraPai();
+        });
+        document.getElementById('pai-rc-cancelar').addEventListener('click', () => prepararFormularioReceitaPai(null));
+        document.getElementById('pai-cp-receita').addEventListener('change', event => event.target.classList.remove('is-invalid'));
+        document.getElementById('form-pai-medicamento').addEventListener('submit', event => {
+            event.preventDefault();
+            salvarMedicamentoPai();
+        });
+        document.getElementById('form-pai-compra').addEventListener('submit', event => {
+            event.preventDefault();
+            salvarCompraPai();
+        });
+        document.getElementById('form-pai-estoque').addEventListener('submit', event => {
+            event.preventDefault();
+            salvarEstoquePai();
+        });
+        document.getElementById('form-pai-receita').addEventListener('submit', event => {
+            event.preventDefault();
+            salvarReceitaPai();
+        });
+        document.getElementById('pai-md-excluir').addEventListener('click', excluirMedicamentoPai);
+
+        // ============================================
         // PONTO (espelho de ponto mensal, ponto-service)
         // ============================================
         // As horas chegam em minutos, com sinal, como o sistema de ponto da empresa
@@ -14918,7 +16234,7 @@
         const PERFIL_ADMIN = 'ROLE_ADMIN';
         const NOMES_PERFIS = {
             ROLE_ADMIN: 'Administração', ROLE_GASTOS: 'Gastos', ROLE_SAUDE: 'Saúde', ROLE_ENERGIA: 'Energia', ROLE_ENERGIA_LEITURA: 'Energia (leitura)',
-            ROLE_REMEDIOS: 'Remédios', ROLE_SALARIO: 'Salário', ROLE_SUPERMERCADO: 'Supermercado', ROLE_PONTO: 'Ponto', ROLE_LIVROS: 'Livros', ROLE_MAE: 'Mãe', ROLE_MOTO: 'Moto'
+            ROLE_REMEDIOS: 'Remédios', ROLE_SALARIO: 'Salário', ROLE_SUPERMERCADO: 'Supermercado', ROLE_PONTO: 'Ponto', ROLE_LIVROS: 'Livros', ROLE_MAE: 'Mãe', ROLE_MOTO: 'Moto', ROLE_PAI: 'Pai'
         };
         // Perfis que não fazem sentido juntos: marcar um desmarca os outros do grupo.
         const PERFIS_EXCLUSIVOS = [['ROLE_ENERGIA', 'ROLE_ENERGIA_LEITURA']];
